@@ -5,7 +5,11 @@ import 'dart:typed_data';
 import 'digit_templates.dart';
 import 'glyphs.dart';
 
-/// A reference shape for one digit.
+/// Template label for shapes that look like digits but are not: the "T" of
+/// time-out cards.
+const notADigit = 10;
+
+/// A reference shape for one digit, or for [notADigit].
 class DigitTemplate {
   const DigitTemplate(this.digit, this.features);
 
@@ -60,7 +64,7 @@ class DigitMatch {
 class DigitClassifier {
   DigitClassifier({
     List<DigitTemplate>? templates,
-    this.maxDistance = 0.065,
+    this.maxDistance = 0.075,
     this.minConfidence = 0.45,
   }) : _builtIn = templates ?? _defaultTemplates;
 
@@ -72,12 +76,12 @@ class DigitClassifier {
   final _learned = <DigitTemplate>[];
 
   /// Glyphs further than this from every template are not digits. Real
-  /// digits land around 0.01-0.055; logos and letters around 0.075 and up.
+  /// digits land around 0.01-0.07, even squashed by an angle; cards, words
+  /// and "T"s are caught by other checks before distance matters.
   final double maxDistance;
 
-  /// Glyphs that look about as much like two different digits are rejected.
-  /// Real digits score 0.55 and up; a time-out card's "T" scores about 0.35
-  /// as a 7.
+  /// Glyphs that look about as much like two different digits are rejected,
+  /// unless the shape matches a reference very closely (see [classify]).
   final double minConfidence;
 
   /// At most this many learned shapes are kept per digit.
@@ -100,7 +104,7 @@ class DigitClassifier {
   /// counter is known to be, a digit is by far the likeliest thing to see,
   /// even when the angle makes it a poor match (a "1" a few pixels wide).
   DigitMatch? classify(GlyphFeatures glyph, {bool lenient = false}) {
-    final best = List<double>.filled(10, double.infinity);
+    final best = List<double>.filled(notADigit + 1, double.infinity);
     for (final t in _builtIn) {
       final d = _distance(glyph, t.features);
       if (d < best[t.digit]) best[t.digit] = d;
@@ -111,17 +115,25 @@ class DigitClassifier {
       if (d < best[t.digit]) best[t.digit] = d;
     }
     var first = 0;
-    for (var i = 1; i < 10; i++) {
+    for (var i = 1; i < best.length; i++) {
       if (best[i] < best[first]) first = i;
     }
+    // Closer to a "T" than to any digit: a time-out card.
+    if (first == notADigit) return null;
     var second = first == 0 ? 1 : 0;
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < best.length; i++) {
       if (i != first && best[i] < best[second]) second = i;
     }
     final d1 = best[first], d2 = best[second];
     if (d1 > maxDistance * (lenient ? 1.6 : 1)) return null;
     final confidence = d2 <= 0 ? 0.0 : (1 - d1 / d2).clamp(0.0, 1.0);
-    if (confidence < (lenient ? 0.3 : minConfidence)) return null;
+    // A very close match is trusted with a smaller lead over the next digit:
+    // some fonts' 6 sits near their 5 and 8, yet matches its own reference
+    // almost exactly. Cards and letters never match that closely.
+    final closeMatch = d1 <= 0.04;
+    if (confidence < (lenient || closeMatch ? 0.3 : minConfidence)) {
+      return null;
+    }
     return DigitMatch(first, d1, confidence);
   }
 

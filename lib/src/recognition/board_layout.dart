@@ -8,7 +8,11 @@ import 'text_observation.dart';
 
 /// Where one counter sits on the straightened board.
 class LayoutSlot {
-  const LayoutSlot({required this.center, required this.height});
+  const LayoutSlot({
+    required this.center,
+    required this.height,
+    this.brightInk,
+  });
 
   /// Normalized board coordinates.
   final Offset center;
@@ -16,7 +20,16 @@ class LayoutSlot {
   /// Height of the digits, as a fraction of the board height.
   final double height;
 
-  Map<String, double> toJson() => {'x': center.dx, 'y': center.dy, 'h': height};
+  /// Light digits on dark cards (true) or dark on light (false). Counters of
+  /// one board can differ: white points on blue, red sets on white.
+  final bool? brightInk;
+
+  Map<String, Object?> toJson() => {
+    'x': center.dx,
+    'y': center.dy,
+    'h': height,
+    'brightInk': brightInk,
+  };
 
   static LayoutSlot fromJson(Map<String, dynamic> json) => LayoutSlot(
     center: Offset(
@@ -24,6 +37,7 @@ class LayoutSlot {
       (json['y'] as num).toDouble(),
     ),
     height: (json['h'] as num).toDouble(),
+    brightInk: json['brightInk'] as bool?,
   );
 }
 
@@ -59,8 +73,11 @@ class BoardLayout {
   final LayoutSlot? leftSets;
   final LayoutSlot? rightSets;
 
-  /// Light digits on dark cards (true) or dark digits on light cards.
+  /// Colour scheme of layouts saved before counters had their own.
   final bool brightInk;
+
+  /// The colour schemes the counters use: what each frame must be read as.
+  Set<bool> get polarities => {for (final s in slots) s.brightInk ?? brightInk};
 
   bool get hasSets => leftSets != null;
 
@@ -122,14 +139,36 @@ class BoardLayout {
     bool inPoints(TextObservation d) =>
         points.$1.box.contains(d.box.center) ||
         points.$2.box.contains(d.box.center);
-    final sets = pair(
-      digits.where((d) => !inPoints(d)).toList()
-        ..sort((a, b) => b.box.height.compareTo(a.box.height)),
-      (d) => d.box.height < pointsHeight * 0.85,
-    );
+    // Set counters: of the smaller digits, the pair that best looks like two
+    // counters, clearly read and alike in size. Taller is not better here:
+    // time-out cards and logos below the points can be bigger than the set
+    // digits, but are read with far less confidence.
+    (TextObservation, TextObservation)? sets;
+    var bestScore = 0.0;
+    final small = [
+      for (final d in digits)
+        if (!inPoints(d) && d.box.height < pointsHeight * 0.85) d,
+    ];
+    for (var i = 0; i < small.length; i++) {
+      for (var j = i + 1; j < small.length; j++) {
+        final a = small[i], b = small[j];
+        if (!matching(a, b)) continue;
+        final alike =
+            math.min(a.box.height, b.box.height) /
+            math.max(a.box.height, b.box.height);
+        final score = math.min(a.confidence, b.confidence) * alike;
+        if (score > bestScore) {
+          bestScore = score;
+          sets = a.box.center.dx < b.box.center.dx ? (a, b) : (b, a);
+        }
+      }
+    }
 
-    LayoutSlot slot(TextObservation o) =>
-        LayoutSlot(center: o.box.center, height: o.box.height);
+    LayoutSlot slot(TextObservation o) => LayoutSlot(
+      center: o.box.center,
+      height: o.box.height,
+      brightInk: o.brightInk,
+    );
 
     return BoardLayout(
       aspectRatio: aspectRatio,
@@ -194,6 +233,8 @@ class BoardLayout {
     LayoutSlot? best;
     var bestDistance = double.infinity;
     for (final s in slots) {
+      final scheme = s.brightInk ?? brightInk;
+      if (o.brightInk != null && o.brightInk != scheme) continue;
       // Digits on one card are the same height, at any angle. Card edges
       // (a thin bright line the height of the whole card) are taller.
       final sizeRatio = o.box.height / s.height;

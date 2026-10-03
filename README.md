@@ -29,11 +29,19 @@ proportions. When it's filmed from the side, its true width is recovered
 from the perspective and the camera's field of view
 (`ScannerConfig.cameraFieldOfView`). In tests, boards read reliably up to 60°
 off-axis with a loosely placed outline, and up to 70° when the corners are
-exact. Light-on-dark and dark-on-light cards are both handled; the colours are
-chosen automatically during setup. Each digit is matched against reference
-shapes from 324 fonts (`tool/render_font_digits.swift`,
-`tool/build_digit_templates.dart`). Every confirmed score also teaches the
-reader that board's own digit shapes.
+exact.
+
+Every frame is read in both colour schemes, light digits on dark cards and
+dark digits on light cards, and each counter keeps the scheme it uses. Boards
+mix them: a Butterfly board has white points on blue and red sets on white
+cards. Shapes that are not digits are rejected before matching: blank cards
+(a rectangle with a digit cut out of it), the letters of logos like
+"BUTTERFLY" (three or more same-height shapes in a tight row), the edges of
+card stacks, and time-out "T" cards, which have their own reference class.
+
+Each digit is matched against reference shapes from 265 fonts
+(`tool/render_font_digits.swift`, `tool/build_digit_templates.dart`). Every
+confirmed score also teaches the reader that board's own digit shapes.
 
 **Validation.** A new score is accepted only if it is one legal step from the
 current score and the reading stays the same for **1 second**
@@ -168,7 +176,10 @@ dart tool/score_server.dart        # test API on :8080, live page at http://<mac
 cd example && flutter run          # demo app (set the endpoint to the server above)
 ```
 
-Real board images used as tests live in `test/fixtures/`.
+Real board images used as tests live in `test/fixtures/`, including frames
+from a real match on a Butterfly board (`butterfly_game_*`), filmed from the
+stands at 8-10x zoom.
 
-Status: tested on iOS (iPhone 14) with a JOOLA board. Android shares all the
+Status: tested on iOS (iPhone 14) with a JOOLA board at home and frames
+from a Butterfly board at a match. Android shares all the
 code but hasn't been run on a device yet.

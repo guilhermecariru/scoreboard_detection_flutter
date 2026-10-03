@@ -29,7 +29,8 @@ List<TextObservation> groupCharacters(
       // Horizontal distances in units of board height, like the heights.
       final gap = (g.box.left - last.box.right) * aspectRatio;
       // Digits printed on one card are the same height.
-      if (sizeRatio > 0.8 &&
+      if (g.brightInk == last.brightInk &&
+          sizeRatio > 0.8 &&
           sizeRatio < 1.25 &&
           overlap > h * 0.5 &&
           gap < h * maxGap &&
@@ -54,6 +55,7 @@ List<TextObservation> groupCharacters(
               box: group
                   .map((g) => g.box)
                   .reduce((a, b) => a.expandToInclude(b)),
+              brightInk: group.first.brightInk,
             ),
   ];
 }

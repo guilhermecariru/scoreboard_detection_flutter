@@ -160,7 +160,7 @@ class Blob {
 
 /// The shape of one glyph, ready to compare against digit templates.
 class GlyphFeatures {
-  const GlyphFeatures(this.grid, this.aspect, this.holes);
+  const GlyphFeatures(this.grid, this.aspect, this.holes, [this.solidity = 0]);
 
   /// Ink coverage of each cell of a [glyphGridWidth] x [glyphGridHeight]
   /// grid stretched over the glyph's bounding box, 0 to 1.
@@ -171,6 +171,11 @@ class GlyphFeatures {
 
   /// Enclosed background regions: 1 for 0, 6, 9 (and some 4s), 2 for 8.
   final int holes;
+
+  /// Share of the bounding box covered by the shape with its holes filled
+  /// in. A card with a digit cut out of it covers all of it (about 1); a
+  /// real digit never does (an oval 0 is about 0.8).
+  final double solidity;
 }
 
 GlyphFeatures glyphFeatures(Int32List labels, int w, Blob blob) {
@@ -230,7 +235,13 @@ GlyphFeatures glyphFeatures(Int32List labels, int w, Blob blob) {
       raw[gy * glyphGridWidth + gx] = hits / (samples * samples);
     }
   }
-  return GlyphFeatures(_blur(raw), bw / bh, _countHoles(labels, w, blob));
+  final (holes, enclosed) = _countHoles(labels, w, blob);
+  return GlyphFeatures(
+    _blur(raw),
+    bw / bh,
+    holes,
+    (blob.area + enclosed) / (blob.width * blob.height),
+  );
 }
 
 /// 3x3 box blur, so a pixel of misalignment costs little.
@@ -256,11 +267,13 @@ Float32List _blur(Float32List g) {
 
 /// Counts background regions inside the blob's box that do not reach the
 /// box edge, ignoring specks.
-int _countHoles(Int32List labels, int w, Blob blob) {
+/// Holes (enclosed background regions, ignoring specks) and the total area
+/// of all enclosed background.
+(int, int) _countHoles(Int32List labels, int w, Blob blob) {
   final bw = blob.width, bh = blob.height;
   final seen = Uint8List(bw * bh);
   final minArea = math.max(4, (bw * bh * 0.01).round());
-  var holes = 0;
+  var holes = 0, enclosed = 0;
   final stack = <int>[];
   for (var start = 0; start < bw * bh; start++) {
     if (seen[start] != 0) continue;
@@ -286,7 +299,10 @@ int _countHoles(Int32List labels, int w, Blob blob) {
         stack.add(j);
       }
     }
-    if (!touchesEdge && area >= minArea) holes++;
+    if (!touchesEdge) {
+      enclosed += area;
+      if (area >= minArea) holes++;
+    }
   }
-  return holes;
+  return (holes, enclosed);
 }

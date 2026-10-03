@@ -15,7 +15,6 @@ import '../recognition/text_observation.dart';
 import '../sinks/score_sink.dart';
 import '../validation/score_validator.dart';
 import '../vision/digit_reader.dart';
-import '../vision/gray_image.dart';
 import '../vision/warp.dart';
 
 class ScannerConfig {
@@ -380,13 +379,21 @@ class ScoreboardScannerController extends ChangeNotifier {
       ),
     );
     final scanning = _phase == ScannerPhase.scanning;
-    final digits = scanning
-        ? _reader.read(
-            board,
-            brightInk: _layout!.brightInk,
-            near: _layout!.isAtCounter,
-          )
-        : _readEitherPolarity(board);
+    final DigitReading digits;
+    if (scanning) {
+      // Only the colour schemes this board's counters use.
+      final schemes = _layout!.polarities;
+      digits = schemes.length == 1
+          ? _reader.read(
+              board,
+              brightInk: schemes.single,
+              near: _layout!.isAtCounter,
+            )
+          : _reader.readAll(board, near: _layout!.isAtCounter);
+    } else {
+      // Unknown board: every counter may use either scheme.
+      digits = _reader.readAll(board);
+    }
     watch.stop();
 
     final boardPng = stats.processedFrames % (scanning ? 10 : 3) == 0
@@ -426,7 +433,7 @@ class ScoreboardScannerController extends ChangeNotifier {
       final detected = BoardLayout.detect(
         glyphs,
         digits.aspectRatio,
-        brightInk: digits.brightInk,
+        brightInk: digits.brightInk ?? true,
       );
       if (detected != null) {
         _detectedLayout = detected;
@@ -451,25 +458,6 @@ class ScoreboardScannerController extends ChangeNotifier {
       );
     }
     _notify();
-  }
-
-  /// While setting up, the card colours are unknown: read the board as
-  /// light-on-dark and as dark-on-light, and keep whichever gives a usable
-  /// layout (with set counters, if possible) and clearer digits.
-  DigitReading _readEitherPolarity(GrayImage board) {
-    final light = _reader.read(board, brightInk: true);
-    final dark = _reader.read(board, brightInk: false);
-    int rank(DigitReading r) {
-      final layout = BoardLayout.detect([
-        for (final g in r.glyphs) g.observation,
-      ], r.aspectRatio);
-      if (layout == null) return 0;
-      return layout.hasSets ? 2 : 1;
-    }
-
-    final (rl, rd) = (rank(light), rank(dark));
-    if (rl != rd) return rl > rd ? light : dark;
-    return light.score >= dark.score ? light : dark;
   }
 
   /// A confirmed score tells which digit every glyph on the board is: keep

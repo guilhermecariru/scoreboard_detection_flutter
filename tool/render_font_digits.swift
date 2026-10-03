@@ -1,10 +1,12 @@
-// Renders the digits 0-9 of every installed font as black/white PGM images,
+// Renders the digits 0-9 of every installed font, plus "T" (the letter of
+// time-out cards, which must not be read as a 1), as black/white PGM images:
 // the raw material for lib/src/vision/digit_templates.dart.
 //
 //   swift tool/render_font_digits.swift <output dir> [extra font files...]
 //   dart tool/build_digit_templates.dart <output dir>
 //
-// Writes <output dir>/<PostScript name>/<digit>.pgm, white ink on black.
+// Writes <output dir>/<PostScript name>/<digit>.pgm and T.pgm, white ink on
+// black.
 
 import AppKit
 import CoreText
@@ -37,7 +39,7 @@ for name in NSFontManager.shared.availableFonts {
   guard let font = NSFont(name: name, size: size) else { continue }
   // Fonts without Latin digits fall back to another font; skip those.
   let ctFont = font as CTFont
-  var chars = Array("0123456789".utf16)
+  var chars = Array("0123456789T".utf16)
   var glyphs = [CGGlyph](repeating: 0, count: chars.count)
   guard CTFontGetGlyphsForCharacters(ctFont, &chars, &glyphs, chars.count),
     !glyphs.contains(0)
@@ -59,7 +61,8 @@ for name in NSFontManager.shared.availableFonts {
     var pgm = Data("P5\n\(canvas) \(canvas)\n255\n".utf8)
     // A bitmap context stores its top row first, like PGM.
     pgm.append(UnsafeBufferPointer(start: data, count: canvas * canvas))
-    try pgm.write(to: dir.appendingPathComponent("\(i).pgm"))
+    let name = i < 10 ? "\(i)" : "T"
+    try pgm.write(to: dir.appendingPathComponent("\(name).pgm"))
   }
   rendered += 1
 }

@@ -6,6 +6,7 @@ class TextObservation {
     required this.text,
     required this.confidence,
     required this.box,
+    this.brightInk,
   });
 
   final String text;
@@ -16,6 +17,10 @@ class TextObservation {
   /// Position on the board, normalized: (0, 0) top-left, (1, 1) bottom-right.
   final Rect box;
 
+  /// Light digit on a dark card (true) or dark on light (false); null when
+  /// unknown.
+  final bool? brightInk;
+
   Map<String, Object?> toJson() => {
     'text': text,
     'confidence': confidence,
@@ -23,6 +28,7 @@ class TextObservation {
     'y': box.top,
     'w': box.width,
     'h': box.height,
+    'brightInk': brightInk,
   };
 
   @override
