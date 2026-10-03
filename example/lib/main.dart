@@ -63,8 +63,19 @@ class _HomePageState extends State<HomePage> {
   ScoreboardCalibration? _calibration;
 
   @override
+  void initState() {
+    super.initState();
+    // Saved settings load a moment after start; show them when they do.
+    _settings.addListener(_refresh);
+  }
+
+  void _refresh() => setState(() {});
+
+  @override
   void dispose() {
-    _settings.dispose();
+    _settings
+      ..removeListener(_refresh)
+      ..dispose();
     super.dispose();
   }
 

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:scoreboard_detection/scoreboard_detection.dart';
 
 /// Settings for testing this build: where scores go, and match recording.
+/// Kept across app restarts.
 class DevSettings extends ChangeNotifier {
   bool sendToApi = true;
   String endpoint = 'http://192.168.1.117:8080/score';
@@ -13,15 +15,38 @@ class DevSettings extends ChangeNotifier {
   /// Folder of recorded matches; also visible in the Files app.
   Directory? logs;
 
+  /// Where the switches are saved; out of the Files app's sight.
+  File? _file;
+
   Future<void> load() async {
     final documents = await getApplicationDocumentsDirectory();
     logs = Directory('${documents.path}/match_logs');
+    final support = await getApplicationSupportDirectory();
+    _file = File('${support.path}/dev_settings.json');
+    try {
+      final saved = jsonDecode(await _file!.readAsString()) as Map;
+      sendToApi = saved['sendToApi'] as bool? ?? sendToApi;
+      endpoint = saved['endpoint'] as String? ?? endpoint;
+      record = saved['record'] as bool? ?? record;
+    } catch (_) {
+      // First run, or an unreadable file: keep the defaults.
+    }
     notifyListeners();
   }
 
   void update(VoidCallback change) {
     change();
     notifyListeners();
+    final file = _file;
+    if (file == null) return;
+    file.parent.createSync(recursive: true);
+    file.writeAsStringSync(
+      jsonEncode({
+        'sendToApi': sendToApi,
+        'endpoint': endpoint,
+        'record': record,
+      }),
+    );
   }
 }
 
@@ -99,7 +124,7 @@ class _DebugPageState extends State<DebugPage> {
               enabled: s.sendToApi,
               keyboardType: TextInputType.url,
               autocorrect: false,
-              onChanged: (v) => s.endpoint = v.trim(),
+              onChanged: (v) => s.update(() => s.endpoint = v.trim()),
               decoration: InputDecoration(
                 labelText: t.endpoint,
                 border: const OutlineInputBorder(),
