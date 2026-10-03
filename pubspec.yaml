@@ -1,0 +1,20 @@
+name: scoreboard_detection
+description: "Reads a table tennis flip-card scoreboard through the phone camera and streams validated score changes."
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.13.5
+  flutter: '>=3.3.0'
+
+dependencies:
+  camera: ^0.12.1
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  wakelock_plus: ^1.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
