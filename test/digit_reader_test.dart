@@ -80,39 +80,42 @@ void main() {
     }
   });
 
-  for (final MapEntry(key: name, value: expected) in fixtures.entries) {
-    test('reads $name', () {
-      final board = GrayImage.fromPgm(
-        File('test/fixtures/$name').readAsBytesSync(),
-      );
-      final watch = Stopwatch()..start();
-      final readings = [
-        reader.read(board, brightInk: true),
-        reader.read(board, brightInk: false),
-      ];
-      watch.stop();
-      for (final r in readings) {
-        // ignore: avoid_print
-        print(
-          '$name bright=${r.brightInk}: ${r.numbers.map((n) => '"${n.text}" '
-              'h=${n.box.height.toStringAsFixed(2)} '
-              'c=${n.confidence.toStringAsFixed(2)}').join(', ')}',
+  final templates = DigitReader(useNetwork: false);
+  for (final (how, reader) in [('network', reader), ('templates', templates)]) {
+    for (final MapEntry(key: name, value: expected) in fixtures.entries) {
+      test('reads $name ($how)', () {
+        final board = GrayImage.fromPgm(
+          File('test/fixtures/$name').readAsBytesSync(),
         );
-      }
-      // ignore: avoid_print
-      print('  both polarities in ${watch.elapsedMilliseconds} ms');
-
-      final best = readings.reduce((a, b) {
-        final la = BoardLayout.detect(glyphsOf(a), a.aspectRatio);
-        final lb = BoardLayout.detect(glyphsOf(b), b.aspectRatio);
-        if ((la?.hasSets ?? false) != (lb?.hasSets ?? false)) {
-          return (la?.hasSets ?? false) ? a : b;
+        final watch = Stopwatch()..start();
+        final readings = [
+          reader.read(board, brightInk: true),
+          reader.read(board, brightInk: false),
+        ];
+        watch.stop();
+        for (final r in readings) {
+          // ignore: avoid_print
+          print(
+            '$name bright=${r.brightInk}: ${r.numbers.map((n) => '"${n.text}" '
+                'h=${n.box.height.toStringAsFixed(2)} '
+                'c=${n.confidence.toStringAsFixed(2)}').join(', ')}',
+          );
         }
-        return a.score >= b.score ? a : b;
+        // ignore: avoid_print
+        print('  both polarities in ${watch.elapsedMilliseconds} ms');
+
+        final best = readings.reduce((a, b) {
+          final la = BoardLayout.detect(glyphsOf(a), a.aspectRatio);
+          final lb = BoardLayout.detect(glyphsOf(b), b.aspectRatio);
+          if ((la?.hasSets ?? false) != (lb?.hasSets ?? false)) {
+            return (la?.hasSets ?? false) ? a : b;
+          }
+          return a.score >= b.score ? a : b;
+        });
+        final layout = BoardLayout.detect(glyphsOf(best), best.aspectRatio);
+        expect(layout, isNotNull, reason: 'no layout found');
+        expect(layout!.read(glyphsOf(best)).score, expected);
       });
-      final layout = BoardLayout.detect(glyphsOf(best), best.aspectRatio);
-      expect(layout, isNotNull, reason: 'no layout found');
-      expect(layout!.read(glyphsOf(best)).score, expected);
-    });
+    }
   }
 }

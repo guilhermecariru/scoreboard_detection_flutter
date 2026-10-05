@@ -137,6 +137,17 @@ class DigitClassifier {
     return DigitMatch(first, d1, confidence);
   }
 
+  /// Distance to the closest digit template, whatever the digit.
+  double nearestDistance(GlyphFeatures glyph) {
+    var best = double.infinity;
+    for (final t in _builtIn) {
+      if (t.digit == notADigit) continue;
+      final d = _distance(glyph, t.features);
+      if (d < best) best = d;
+    }
+    return best;
+  }
+
   static double _distance(GlyphFeatures a, GlyphFeatures b) {
     final ga = a.grid, gb = b.grid;
     var sum = 0.0;

@@ -11,6 +11,7 @@ dependencies:
   camera: ^0.12.1
   flutter:
     sdk: flutter
+  flutter_litert: ^3.9.3
   http: ^1.6.0
   wakelock_plus: ^1.8.1
 
@@ -18,3 +19,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    # The counter reader (tool/train/export_tflite.py); see
+    # ScoreboardScannerController.loadCounterReader.
+    - assets/counter_reader.tflite

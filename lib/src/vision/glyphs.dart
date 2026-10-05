@@ -10,16 +10,18 @@ const glyphGridHeight = 24;
 /// Marks the pixels that are digit ink: brighter than their surroundings for
 /// white-on-dark cards ([brightInk]), darker for dark-on-light cards.
 ///
-/// A pixel is ink when it is on the ink side of the global (Otsu) threshold
-/// and also stands out from its local neighbourhood, which keeps uneven
-/// lighting and glare from merging digits with the card.
+/// A pixel is ink when it stands out by [contrast] from the mean of its
+/// neighbourhood, a square reaching 1/[window] of the image height each
+/// way. Comparing locally keeps uneven lighting and glare from merging
+/// digits with the card. (A whole-board threshold on top of it used to
+/// lose digits on cards about as bright as the board's frame.)
 Uint8List binarize(
   GrayImage image, {
   required bool brightInk,
   int contrast = 15,
+  int window = 6,
 }) {
   final w = image.width, h = image.height, px = image.pixels;
-  final otsu = otsuThreshold(image);
 
   // Integral image for local means.
   final integral = Int32List((w + 1) * (h + 1));
@@ -30,7 +32,7 @@ Uint8List binarize(
       integral[(y + 1) * (w + 1) + x + 1] = integral[y * (w + 1) + x + 1] + row;
     }
   }
-  final r = math.max(8, h ~/ 6);
+  final r = math.max(8, h ~/ window);
   final mask = Uint8List(w * h);
   for (var y = 0; y < h; y++) {
     final y0 = math.max(0, y - r), y1 = math.min(h, y + r + 1);
@@ -43,40 +45,11 @@ Uint8List binarize(
           integral[y0 * (w + 1) + x0];
       final mean = sum / ((x1 - x0) * (y1 - y0));
       final p = px[y * w + x];
-      final ink = brightInk
-          ? p >= otsu && p - mean > contrast
-          : p <= otsu && mean - p > contrast;
+      final ink = brightInk ? p - mean > contrast : mean - p > contrast;
       if (ink) mask[y * w + x] = 1;
     }
   }
   return mask;
-}
-
-int otsuThreshold(GrayImage image) {
-  final hist = List<int>.filled(256, 0);
-  for (final p in image.pixels) {
-    hist[p]++;
-  }
-  final total = image.pixels.length;
-  var sumAll = 0.0;
-  for (var i = 0; i < 256; i++) {
-    sumAll += i * hist[i];
-  }
-  var sumB = 0.0, weightB = 0, best = 0.0, threshold = 128;
-  for (var t = 0; t < 256; t++) {
-    weightB += hist[t];
-    if (weightB == 0) continue;
-    final weightF = total - weightB;
-    if (weightF == 0) break;
-    sumB += t * hist[t];
-    final meanB = sumB / weightB, meanF = (sumAll - sumB) / weightF;
-    final between = weightB * weightF * (meanB - meanF) * (meanB - meanF);
-    if (between > best) {
-      best = between;
-      threshold = t;
-    }
-  }
-  return threshold;
 }
 
 /// A connected group of ink pixels.

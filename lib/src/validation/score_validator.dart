@@ -268,6 +268,16 @@ class ScoreValidator {
   /// Finds the legal step from [from] that produces [to], and whether the
   /// board was mirrored on the way.
   _Match? _match(BoardScore from, BoardScore to) {
+    // A step that gives [to] as it is beats one that gives it mirrored:
+    // from 2-2, 2-3 is a point to the right, not a point to the left with
+    // the cards swapped.
+    for (final step in _steps(from)) {
+      if (step.type != ScoreEventType.sideSwap &&
+          step.result == to &&
+          step.result.mirrored() != to) {
+        return (step: step, mirrored: false, guessed: false);
+      }
+    }
     for (final step in _steps(from)) {
       final plain = step.result == to;
       final mirror = step.result.mirrored() == to;

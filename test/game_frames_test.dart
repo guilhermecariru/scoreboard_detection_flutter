@@ -21,16 +21,22 @@ final frames = {
 };
 
 void main() {
-  for (final MapEntry(key: name, value: expected) in frames.entries) {
-    test('reads $name', () {
-      final board = GrayImage.fromPgm(
-        File('test/fixtures/$name').readAsBytesSync(),
-      );
-      final reading = DigitReader().readAll(board);
-      final glyphs = [for (final g in reading.glyphs) g.observation];
-      final layout = BoardLayout.detect(glyphs, reading.aspectRatio);
-      expect(layout?.hasSets, isTrue, reason: 'read ${reading.numbers.map((n) => n.text)}');
-      expect(layout!.read(glyphs).score, expected);
-    });
+  // The network reads digits by default; the font templates remain
+  // selectable (ScannerConfig.useDigitNetwork), so both must read these.
+  for (final useNetwork in [true, false]) {
+    final reader = DigitReader(useNetwork: useNetwork);
+    final how = useNetwork ? 'network' : 'templates';
+    for (final MapEntry(key: name, value: expected) in frames.entries) {
+      test('reads $name ($how)', () {
+        final board = GrayImage.fromPgm(
+          File('test/fixtures/$name').readAsBytesSync(),
+        );
+        final reading = reader.readAll(board);
+        final glyphs = [for (final g in reading.glyphs) g.observation];
+        final layout = BoardLayout.detect(glyphs, reading.aspectRatio);
+        expect(layout?.hasSets, isTrue, reason: 'read ${reading.numbers.map((n) => n.text)}');
+        expect(layout!.read(glyphs).score, expected);
+      });
+    }
   }
 }

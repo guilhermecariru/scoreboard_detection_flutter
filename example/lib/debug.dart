@@ -12,6 +12,10 @@ class DevSettings extends ChangeNotifier {
   String endpoint = 'http://192.168.1.117:8080/score';
   bool record = true;
 
+  /// Read whole counters with the counter reader and weigh them over time
+  /// (on), or read single digits as before (off).
+  bool counterReader = true;
+
   /// Folder of recorded matches; also visible in the Files app.
   Directory? logs;
 
@@ -28,6 +32,7 @@ class DevSettings extends ChangeNotifier {
       sendToApi = saved['sendToApi'] as bool? ?? sendToApi;
       endpoint = saved['endpoint'] as String? ?? endpoint;
       record = saved['record'] as bool? ?? record;
+      counterReader = saved['counterReader'] as bool? ?? counterReader;
     } catch (_) {
       // First run, or an unreadable file: keep the defaults.
     }
@@ -45,6 +50,7 @@ class DevSettings extends ChangeNotifier {
         'sendToApi': sendToApi,
         'endpoint': endpoint,
         'record': record,
+        'counterReader': counterReader,
       }),
     );
   }
@@ -137,6 +143,16 @@ class _DebugPageState extends State<DebugPage> {
               subtitle: Text(t.recordHint),
               value: s.record,
               onChanged: (v) => s.update(() => s.record = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Counter reader (new)'),
+              subtitle: const Text(
+                'Reads whole counters in colour and weighs them over time. '
+                'Off: single digits, as before.',
+              ),
+              value: s.counterReader,
+              onChanged: (v) => s.update(() => s.counterReader = v),
             ),
             const Divider(height: 32),
             Text(t.matches, style: Theme.of(context).textTheme.titleMedium),

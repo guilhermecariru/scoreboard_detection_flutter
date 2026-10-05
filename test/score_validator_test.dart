@@ -71,6 +71,16 @@ void main() {
     expect(e.timing.estimatedLatency, const Duration(milliseconds: 250));
   });
 
+  test('a point from a tie is a point, not a side swap', () {
+    final f = Feeder()..start(s(2, 2, 0, 0));
+    final playerAOnLeft = f.validator.playerAOnLeft;
+    final e = f.show(s(2, 3, 0, 0), frames: 3).single;
+    expect(e.type, ScoreEventType.point);
+    expect(e.side, BoardSide.right);
+    expect(e.mirrored, isFalse);
+    expect(f.validator.playerAOnLeft, playerAOnLeft);
+  });
+
   test('an impossible jump is held back, then accepted as a resync', () {
     final f = Feeder()..start(s(1, 3, 0, 0));
     expect(f.show(s(5, 3, 0, 0), frames: 10), isEmpty);

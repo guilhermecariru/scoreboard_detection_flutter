@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:scoreboard_detection/scoreboard_detection.dart';
 
+import 'benchmark.dart';
 import 'debug.dart';
 
 void main() => runApp(const ExampleApp());
@@ -67,6 +69,16 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     // Saved settings load a moment after start; show them when they do.
     _settings.addListener(_refresh);
+    unawaited(_runPendingBenchmark());
+  }
+
+  /// A recorded match placed on the phone to be run as a benchmark (see
+  /// [BenchmarkPage]) starts by itself.
+  Future<void> _runPendingBenchmark() async {
+    final config = await BenchmarkPage.pending();
+    if (config == null || !mounted) return;
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => BenchmarkPage(config: config)));
   }
 
   void _refresh() => setState(() {});
@@ -81,11 +93,16 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _openScanner() async {
     final s = _settings;
+    final counterModel = s.counterReader
+        ? await ScoreboardScannerController.loadCounterReader()
+        : null;
+    if (!mounted) return;
     final calibration = await Navigator.of(context).push<ScoreboardCalibration>(
       MaterialPageRoute(
         builder: (_) => ScannerPage(
           endpoint: s.sendToApi ? Uri.tryParse(s.endpoint) : null,
           recordTo: s.record ? s.logs : null,
+          counterModel: counterModel,
           calibration: _calibration,
           showTutorial: !_tutorialSeen,
           onTutorialClosed: () => _tutorialSeen = true,
@@ -165,9 +182,13 @@ class ScannerPage extends StatefulWidget {
     this.onTutorialClosed,
     this.language,
     this.onLanguageChanged,
+    this.counterModel,
   });
 
   final Uri? endpoint;
+
+  /// The counter reader, or null to read single digits.
+  final Uint8List? counterModel;
 
   /// Folder to record the match in, as it would be sent in production.
   final Directory? recordTo;
@@ -189,6 +210,7 @@ class _ScannerPageState extends State<ScannerPage> {
       ? null
       : RecordingScoreSink(directory: widget.recordTo!);
   late final _controller = ScoreboardScannerController(
+    config: ScannerConfig(counterModel: widget.counterModel),
     sinks: [?_sink, ?_recorder],
     calibration: widget.calibration,
   );

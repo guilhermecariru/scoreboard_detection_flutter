@@ -15,4 +15,5 @@ export 'src/sinks/http_score_sink.dart';
 export 'src/sinks/recording_score_sink.dart';
 export 'src/sinks/score_sink.dart';
 export 'src/time/lisbon_time.dart';
+export 'src/validation/score_tracker.dart';
 export 'src/validation/score_validator.dart';
