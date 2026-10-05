@@ -1,0 +1,60 @@
+Current student artifact verification
+Date: 2026-10-05 (Europe/Lisbon)
+Runtime implementation baseline: commit 1b40edac424ac4438cbfce286ec158fbaf9191b5
+
+The documentation update does not change the training or inference implementation.
+The following checks used the existing checkpoint and bundled export, without
+retraining or reconverting either artifact.
+
+Python environment package versions used for verification:
+  torch: 2.13.0
+  numpy: 2.5.3
+  ai-edge-litert: 2.2.0
+  litert-torch: 0.9.4
+  ai-edge-quantizer: 0.9.0
+These describe the verification environment; the original export environment
+was not independently archived with the model.
+
+Training checkpoint:
+  path: .ml/models/counters/pod_runs/student_repvit32.pt
+  arch: repvit
+  width: 32
+  grey: false
+  parameters: 2636129 (unfused training model)
+  bytes: 10722267
+  SHA-256: 8c1cc64d76c6cbe3365bb56b7a57b7e8e483aded180d9dfb5b8575a0718c0d57
+  Model state loaded successfully into the current RepViTNet implementation.
+
+Bundled LiteRT export:
+  path: assets/counter_reader.tflite
+  identical file: .ml/models/counters/student_repvit32_fp16.tflite
+  bytes: 5336332
+  SHA-256: bb7ecf4f24dadcb6d17d298ae28bc6b07ced7f21c189f1779a52a49b3d56f65e
+  input: float32 [4, 40, 80, 3]
+  output: float32 [4, 41]
+  Interpreter: ai-edge-litert, CPU / XNNPACK, 2 threads.
+
+Conversion consistency check:
+  Inputs: numpy.random.default_rng(0).integers(
+      0, 256, (64, 3, 40, 80), dtype=numpy.uint8)
+  Reference: export_tflite.reference(checkpoint_model, crops, grey=False)
+  Fused network: export_tflite.Deployed(
+      train_counters.fuse_for_phone(checkpoint_model), grey=False)
+  Bundled export: export_tflite.run_tflite(interpreter, crops)
+
+  Fused vs checkpoint:
+    maximum absolute probability difference: 2.5033951e-06
+    mean absolute probability difference: 3.654667e-08
+    same top class: 64/64
+    assertion: maximum difference < 1e-4 (passed)
+
+  Bundled FP16 export vs checkpoint:
+    maximum absolute probability difference: 0.0014190674
+    mean absolute probability difference: 2.9600256e-05
+    same top class: 64/64
+    assertion: maximum difference < 1e-2 (passed)
+
+This is a consistency check on seeded random inputs, not an accuracy or latency
+benchmark on real scoreboard crops. Historical crop accuracy is preserved in
+student-training.txt and teacher-training.txt. A complete FP16 evaluation of
+those archived datasets is not included in this verification.

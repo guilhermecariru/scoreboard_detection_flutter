@@ -1,0 +1,114 @@
+real training counters: 12805 (x3)
+device cuda; train 1125125 crops (376498 unreadable), val 17163
+repvgg width 24: 3204233 parameters, 95.8 M multiply-adds per crop on the phone
+repvit width 24: 2216661 parameters
+repvit width 32: 2636129 parameters
+training set on the GPU
+epoch  1  width 24  loss 0.9520  val readable accuracy 0.8475  (582s)
+epoch  1  width 24  loss 0.8599  val readable accuracy 0.8714  (635s)
+epoch  1  width 32  loss 0.8188  val readable accuracy 0.8676  (699s)
+epoch  2  width 24  loss 0.5593  val readable accuracy 0.8737  (440s)
+epoch  2  width 24  loss 0.4684  val readable accuracy 0.8854  (441s)
+epoch  2  width 32  loss 0.4487  val readable accuracy 0.8909  (443s)
+epoch  3  width 24  loss 0.4926  val readable accuracy 0.8768  (441s)
+epoch  3  width 24  loss 0.4203  val readable accuracy 0.8873  (442s)
+epoch  3  width 32  loss 0.4021  val readable accuracy 0.8955  (444s)
+epoch  4  width 24  loss 0.4501  val readable accuracy 0.8917  (440s)
+epoch  4  width 24  loss 0.3874  val readable accuracy 0.9041  (442s)
+epoch  4  width 32  loss 0.3684  val readable accuracy 0.9066  (443s)
+epoch  5  width 24  loss 0.4161  val readable accuracy 0.8959  (440s)
+epoch  5  width 24  loss 0.3590  val readable accuracy 0.9047  (441s)
+epoch  5  width 32  loss 0.3384  val readable accuracy 0.9124  (443s)
+epoch  6  width 24  loss 0.3952  val readable accuracy 0.8971  (440s)
+epoch  6  width 24  loss 0.3404  val readable accuracy 0.9032  (441s)
+epoch  6  width 32  loss 0.3185  val readable accuracy 0.9125  (443s)
+
+saved runs/student_repvgg24.pt (val readable accuracy 0.8971)
+val.npz
+  sure >= 0.0              readable  11046: right  89.71%  wrong  4.47% (494)  not read  5.82%  | unreadable 6117: guessed  5.21%
+  sure >= 0.7              readable  11046: right  85.29%  wrong  1.32% (146)  not read 13.39%  | unreadable 6117: guessed  1.98%
+  sure >= 0.9              readable  11046: right  76.64%  wrong  0.32% (35)  not read 23.04%  | unreadable 6117: guessed  0.43%
+test.npz
+  sure >= 0.0              readable  11424: right  89.54%  wrong  4.51% (515)  not read  5.95%  | unreadable 5607: guessed  5.28%
+  sure >= 0.7              readable  11424: right  84.83%  wrong  1.37% (156)  not read 13.80%  | unreadable 5607: guessed  2.09%
+  sure >= 0.9              readable  11424: right  76.74%  wrong  0.35% (40)  not read 22.91%  | unreadable 5607: guessed  0.62%
+abm.npz
+  sure >= 0.0              readable   3145: right  93.48%  wrong  3.72% (117)  not read  2.80%
+  sure >= 0.7              readable   3145: right  90.84%  wrong  2.10% (66)  not read  7.06%
+  sure >= 0.9              readable   3145: right  85.47%  wrong  1.46% (46)  not read 13.07%
+butterfly_grey.npz
+  sure >= 0.0              readable   9120: right  93.82%  wrong  2.75% (251)  not read  3.43%
+  sure >= 0.7              readable   9120: right  90.02%  wrong  0.66% (60)  not read  9.32%
+  sure >= 0.9              readable   9120: right  86.48%  wrong  0.49% (45)  not read 13.03%
+yt_-6OLhz2Vejs.npz
+  sure >= 0.0              readable    464: right  96.12%  wrong  1.29% (6)  not read  2.59%
+  sure >= 0.7              readable    464: right  95.47%  wrong  0.00% (0)  not read  4.53%
+  sure >= 0.9              readable    464: right  94.83%  wrong  0.00% (0)  not read  5.17%
+yt_PK1UiwEmrgc.npz
+  sure >= 0.0              readable   1966: right  88.50%  wrong  3.92% (77)  not read  7.58%
+  sure >= 0.7              readable   1966: right  86.62%  wrong  0.86% (17)  not read 12.51%
+  sure >= 0.9              readable   1966: right  85.45%  wrong  0.25% (5)  not read 14.29%
+yt_UofYbd1f5Xw.npz
+  sure >= 0.0              readable    640: right  74.06%  wrong  6.09% (39)  not read 19.84%
+  sure >= 0.7              readable    640: right  72.66%  wrong  0.62% (4)  not read 26.72%
+  sure >= 0.9              readable    640: right  71.88%  wrong  0.16% (1)  not read 27.97%
+
+saved runs/student_repvit24.pt (val readable accuracy 0.9047)
+val.npz
+  sure >= 0.0              readable  11046: right  90.47%  wrong  4.24% (468)  not read  5.30%  | unreadable 6117: guessed  5.98%
+  sure >= 0.7              readable  11046: right  86.96%  wrong  1.67% (185)  not read 11.36%  | unreadable 6117: guessed  2.58%
+  sure >= 0.9              readable  11046: right  80.58%  wrong  0.56% (62)  not read 18.86%  | unreadable 6117: guessed  0.72%
+test.npz
+  sure >= 0.0              readable  11424: right  90.54%  wrong  4.05% (463)  not read  5.41%  | unreadable 5607: guessed  5.87%
+  sure >= 0.7              readable  11424: right  86.75%  wrong  1.29% (147)  not read 11.97%  | unreadable 5607: guessed  2.57%
+  sure >= 0.9              readable  11424: right  80.06%  wrong  0.53% (61)  not read 19.41%  | unreadable 5607: guessed  0.64%
+abm.npz
+  sure >= 0.0              readable   3145: right  94.47%  wrong  4.10% (129)  not read  1.43%
+  sure >= 0.7              readable   3145: right  91.86%  wrong  2.42% (76)  not read  5.72%
+  sure >= 0.9              readable   3145: right  87.73%  wrong  1.37% (43)  not read 10.91%
+butterfly_grey.npz
+  sure >= 0.0              readable   9120: right  93.49%  wrong  3.11% (284)  not read  3.40%
+  sure >= 0.7              readable   9120: right  90.27%  wrong  0.62% (57)  not read  9.10%
+  sure >= 0.9              readable   9120: right  86.39%  wrong  0.54% (49)  not read 13.07%
+yt_-6OLhz2Vejs.npz
+  sure >= 0.0              readable    464: right  96.12%  wrong  2.59% (12)  not read  1.29%
+  sure >= 0.7              readable    464: right  95.91%  wrong  0.22% (1)  not read  3.88%
+  sure >= 0.9              readable    464: right  95.26%  wrong  0.00% (0)  not read  4.74%
+yt_PK1UiwEmrgc.npz
+  sure >= 0.0              readable   1966: right  89.06%  wrong  4.93% (97)  not read  6.00%
+  sure >= 0.7              readable   1966: right  87.08%  wrong  0.92% (18)  not read 12.00%
+  sure >= 0.9              readable   1966: right  86.01%  wrong  0.31% (6)  not read 13.68%
+yt_UofYbd1f5Xw.npz
+  sure >= 0.0              readable    640: right  74.53%  wrong 11.41% (73)  not read 14.06%
+  sure >= 0.7              readable    640: right  73.28%  wrong  1.25% (8)  not read 25.47%
+  sure >= 0.9              readable    640: right  72.19%  wrong  0.62% (4)  not read 27.19%
+
+saved runs/student_repvit32.pt (val readable accuracy 0.9125)
+val.npz
+  sure >= 0.0              readable  11046: right  91.25%  wrong  3.78% (418)  not read  4.96%  | unreadable 6117: guessed  5.77%
+  sure >= 0.7              readable  11046: right  87.83%  wrong  1.57% (173)  not read 10.60%  | unreadable 6117: guessed  2.65%
+  sure >= 0.9              readable  11046: right  81.80%  wrong  0.54% (60)  not read 17.65%  | unreadable 6117: guessed  0.72%
+test.npz
+  sure >= 0.0              readable  11424: right  90.91%  wrong  3.91% (447)  not read  5.17%  | unreadable 5607: guessed  5.97%
+  sure >= 0.7              readable  11424: right  87.48%  wrong  1.45% (166)  not read 11.06%  | unreadable 5607: guessed  2.62%
+  sure >= 0.9              readable  11424: right  81.66%  wrong  0.49% (56)  not read 17.85%  | unreadable 5607: guessed  0.82%
+abm.npz
+  sure >= 0.0              readable   3145: right  95.01%  wrong  3.31% (104)  not read  1.69%
+  sure >= 0.7              readable   3145: right  93.80%  wrong  2.45% (77)  not read  3.75%
+  sure >= 0.9              readable   3145: right  90.17%  wrong  1.65% (52)  not read  8.17%
+butterfly_grey.npz
+  sure >= 0.0              readable   9120: right  93.16%  wrong  2.93% (267)  not read  3.91%
+  sure >= 0.7              readable   9120: right  90.29%  wrong  0.77% (70)  not read  8.95%
+  sure >= 0.9              readable   9120: right  87.35%  wrong  0.54% (49)  not read 12.12%
+yt_-6OLhz2Vejs.npz
+  sure >= 0.0              readable    464: right  96.34%  wrong  1.94% (9)  not read  1.72%
+  sure >= 0.7              readable    464: right  95.91%  wrong  0.00% (0)  not read  4.09%
+  sure >= 0.9              readable    464: right  95.04%  wrong  0.00% (0)  not read  4.96%
+yt_PK1UiwEmrgc.npz
+  sure >= 0.0              readable   1966: right  89.11%  wrong  6.82% (134)  not read  4.07%
+  sure >= 0.7              readable   1966: right  87.59%  wrong  1.68% (33)  not read 10.73%
+  sure >= 0.9              readable   1966: right  86.52%  wrong  0.71% (14)  not read 12.77%
+yt_UofYbd1f5Xw.npz
+  sure >= 0.0              readable    640: right  75.94%  wrong 12.66% (81)  not read 11.41%
+  sure >= 0.7              readable    640: right  74.06%  wrong  2.66% (17)  not read 23.28%
+  sure >= 0.9              readable    640: right  72.66%  wrong  0.78% (5)  not read 26.56%

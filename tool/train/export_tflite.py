@@ -17,8 +17,11 @@ Runs in its own venv (.ml/tflite-venv: Python 3.12, torch 2.13, litert-torch
 Converter: Google's litert-torch (formerly ai-edge-torch) straight from
 PyTorch; weights are then cast to float16 (or quantized to int8) with
 ai-edge-quantizer. The RepVGG blocks (and the plain blocks' batch norms) are
-folded into single 3x3 convolutions with a bias before conversion (the
-ResNet teacher converts too, with its pooling rewritten; see Pooled).
+folded into single 3x3 convolutions with a bias before conversion. The
+RepViT student's depthwise branches and batch norms are folded by
+train_counters.fuse_for_phone. The ResNet teacher converts too, with its
+pooling rewritten; see Pooled. The current bundled RepViT-32 export is
+documented in docs/current-student-model.md.
 Checkpoints from before train_counters.py saved "arch" (plain VGG, e.g.
 .ml/counters/c_w16_starter.pt) load too. A --grey model still takes all
 three channels and reads only Y.

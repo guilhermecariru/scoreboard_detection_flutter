@@ -1,0 +1,44 @@
+real training counters: 4034 (x3)
+device cuda; train 736490 crops (250682 unreadable), val 17163
+resnet width 64: 11189865 parameters
+training set on the GPU
+epoch  1  loss 1.2746  val readable accuracy 0.8230  (305s)
+epoch  2  loss 0.7321  val readable accuracy 0.8602  (147s)
+epoch  3  loss 0.6778  val readable accuracy 0.8905  (129s)
+epoch  4  loss 0.6434  val readable accuracy 0.8928  (127s)
+epoch  5  loss 0.6105  val readable accuracy 0.8860  (127s)
+epoch  6  loss 0.5738  val readable accuracy 0.9037  (127s)
+epoch  7  loss 0.5248  val readable accuracy 0.9004  (127s)
+epoch  8  loss 0.4689  val readable accuracy 0.9050  (127s)
+epoch  9  loss 0.4309  val readable accuracy 0.9040  (127s)
+epoch 10  loss 0.4161  val readable accuracy 0.9011  (127s)
+
+saved runs/teacher.pt (val readable accuracy 0.9050)
+val.npz
+  sure >= 0.0              readable  11046: right  90.50%  wrong  4.35% (480)  not read  5.15%  | unreadable 6117: guessed  6.80%
+  sure >= 0.7              readable  11046: right  86.98%  wrong  1.57% (173)  not read 11.45%  | unreadable 6117: guessed  2.89%
+  sure >= 0.9              readable  11046: right  80.48%  wrong  0.59% (65)  not read 18.93%  | unreadable 6117: guessed  1.13%
+test.npz
+  sure >= 0.0              readable  11424: right  90.19%  wrong  4.53% (517)  not read  5.29%  | unreadable 5607: guessed  6.60%
+  sure >= 0.7              readable  11424: right  86.46%  wrong  1.83% (209)  not read 11.71%  | unreadable 5607: guessed  3.23%
+  sure >= 0.9              readable  11424: right  80.39%  wrong  0.72% (82)  not read 18.89%  | unreadable 5607: guessed  1.14%
+abm.npz
+  sure >= 0.0              readable   3145: right  93.55%  wrong  4.61% (145)  not read  1.84%
+  sure >= 0.7              readable   3145: right  91.76%  wrong  2.73% (86)  not read  5.50%
+  sure >= 0.9              readable   3145: right  87.63%  wrong  1.56% (49)  not read 10.81%
+butterfly_grey.npz
+  sure >= 0.0              readable   9120: right  94.13%  wrong  2.62% (239)  not read  3.25%
+  sure >= 0.7              readable   9120: right  91.15%  wrong  0.77% (70)  not read  8.08%
+  sure >= 0.9              readable   9120: right  88.52%  wrong  0.53% (48)  not read 10.95%
+yt_-6OLhz2Vejs.npz
+  sure >= 0.0              readable    464: right  95.69%  wrong  1.72% (8)  not read  2.59%
+  sure >= 0.7              readable    464: right  95.26%  wrong  0.22% (1)  not read  4.53%
+  sure >= 0.9              readable    464: right  95.26%  wrong  0.00% (0)  not read  4.74%
+yt_PK1UiwEmrgc.npz
+  sure >= 0.0              readable   1966: right  88.05%  wrong  6.00% (118)  not read  5.95%
+  sure >= 0.7              readable   1966: right  86.47%  wrong  1.17% (23)  not read 12.36%
+  sure >= 0.9              readable   1966: right  85.50%  wrong  0.41% (8)  not read 14.09%
+yt_UofYbd1f5Xw.npz
+  sure >= 0.0              readable    640: right  74.38%  wrong 15.31% (98)  not read 10.31%
+  sure >= 0.7              readable    640: right  72.97%  wrong  2.34% (15)  not read 24.69%
+  sure >= 0.9              readable    640: right  72.34%  wrong  0.62% (4)  not read 27.03%

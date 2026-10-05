@@ -12,40 +12,57 @@ second.
 ## How it works
 
 ```
-camera frame (YUV) ─► crop the brightness plane to the board
-                  ─► undo perspective, using the camera's field of view (warp.dart)
-                  ─► find digit-shaped blobs, identify each digit (vision/)
-                  ─► assign digits to the board's counters (BoardLayout)
-                  ─► ScoreValidator: legal steps only, stable for 1 second
+camera frame (YUV) ─► crop and straighten the board, preserving colour
+                  ─► use the calibrated BoardLayout to crop each counter
+                  ─► RepViT-32 student: probabilities for 0-39 or unreadable
+                  ─► ScoreTracker: accumulate evidence and confirm score changes
                   ─► ScoreEvent ─► controller.events stream + sinks (HTTP POST)
 ```
 
-Everything runs in Dart, about 20-30 ms per frame on an iPhone 14, and
-behaves the same on iOS and Android. There is no native code and no text
-recognition engine.
+The current counter model is **RepViT width 32**, with 2,636,129 training
+parameters and a **5.09 MiB FP16-weight LiteRT model**. It has the highest
+readable synthetic validation accuracy among the three students in the
+recorded comparison: **91.25%**, with **90.91%** on the synthetic test set.
+These are per-counter crop results; confirmed match scores also depend on
+calibration, glare handling and tracking over time.
 
-**Reading digits.** The board inside the outline is straightened to its real
-proportions. When it's filmed from the side, its true width is recovered
-from the perspective and the camera's field of view
-(`ScannerConfig.cameraFieldOfView`). In tests, boards read reliably up to 60°
-off-axis with a loosely placed outline, and up to 70° when the corners are
-exact.
+See the [current student model documentation](docs/current-student-model.md)
+for the architecture, checkpoints, training and distillation recipe,
+comparisons on real boards, export commands and limitations. The original
+[student results](docs/evaluation/student-training.txt) and
+[teacher results](docs/evaluation/teacher-training.txt) are included.
 
-Every frame is read in both colour schemes, light digits on dark cards and
-dark digits on light cards, and each counter keeps the scheme it uses. Boards
-mix them: a Butterfly board has white points on blue and red sets on white
-cards. Shapes that are not digits are rejected before matching: blank cards
-(a rectangle with a digit cut out of it), the letters of logos like
-"BUTTERFLY" (three or more same-height shapes in a tight row), the edges of
-card stacks, and time-out "T" cards, which have their own reference class.
+**Reading counters.** During setup, the digit reader finds the counters and
+their positions. During scanning, the board inside the outline is
+straightened using the camera's field of view
+(`ScannerConfig.cameraFieldOfView`). Each counter becomes a 40x80 crop with
+Y, U and V channels. The student reads the whole number, including two-digit
+point scores, and returns probabilities for 0-39 and an unreadable class.
+Frames without colour use neutral U and V channels. A separate glare check
+marks washed-out crops unreadable, and the scanner can lower exposure when
+glare persists.
 
-Each digit is matched against reference shapes from 265 fonts
-(`tool/render_font_digits.swift`, `tool/build_digit_templates.dart`). Every
-confirmed score also teaches the reader that board's own digit shapes.
+The reader runs in a background Dart isolate through `flutter_litert`'s
+native LiteRT library. It requests Metal on iOS and Apple Silicon Macs, or
+OpenCL on Android, and falls back to XNNPACK on the CPU when a GPU delegate
+cannot run the model. Inference time depends on the device and selected
+backend.
 
-**Validation.** A new score is accepted only if it is one legal step from the
-current score and the reading stays the same for **1 second**
-(`ValidatorConfig.confirmAfter`):
+**Tracking.** `ScoreTracker` combines all counter probabilities with legal
+score transitions over time. The most likely board must reach a probability
+of at least 0.95 and remain supported by readable frames for the confirmation
+period (1 second by default). Corrections need more frames. Jumps that play
+could explain wait 3 seconds; less plausible jumps, such as sets changing
+mid-set, wait 8 seconds by default and need consistent, confident readings.
+An unreadable stretch contributes no direct reading of that counter.
+
+**Digit reader fallback.** Without `ScannerConfig.counterModel`, scanning
+uses the bundled digit-network ensemble and `ScoreValidator`. Setting
+`useDigitNetwork: false` selects the font-template reader, which can also
+learn a board's digit shapes from confirmed scores. If a counter model fails
+to load in the worker, it falls back to reading individual digits.
+
+The digit-only validator uses these defaults:
 
 | Change | Needs |
 | --- | --- |
@@ -55,10 +72,9 @@ current score and the reading stays the same for **1 second**
 | correction (one side −1) | 1 s, at least 5 frames |
 | anything else, e.g. 1-3 → 5-3 | must stay on the board for 3 s, then sent as `resync` |
 
-A single misread frame doesn't reset a change that is being confirmed. Reading
-the old score again does. Frames where a counter can't be read (a hand in
-front of the cards, a card mid-flip) are skipped. All thresholds are in
-`ValidatorConfig`.
+A single misread frame doesn't reset a change that the digit-only validator
+is confirming. Reading the old score again does. Its thresholds are in
+`ValidatorConfig`; the counter tracker also has `TrackerConfig` settings.
 
 **Sets.** The board's small counters for sets won (the official rules call
 them "games") are read and validated with the points. A set counter always
@@ -92,7 +108,13 @@ dependencies:
 ```
 
 ```dart
+// In your asynchronous setup, after Flutter's binding is initialized.
+final counterModel = await ScoreboardScannerController.loadCounterReader();
+if (counterModel == null) {
+  throw StateError('The bundled counter model could not be loaded');
+}
 final controller = ScoreboardScannerController(
+  config: ScannerConfig(counterModel: counterModel),
   sinks: [HttpScoreSink(endpoint: Uri.parse('https://api.example.com/score'))],
   calibration: savedCalibration, // optional, from controller.calibration.toJson()
 );
@@ -108,6 +130,10 @@ ScoreboardScanner(
 // Later
 controller.dispose();
 ```
+
+Load and pass the model bytes to enable the current student.
+`ScannerConfig()` alone selects the digit-only path. The example app loads
+the student by default; its Debug settings can switch to the digit reader.
 
 Implement `ScoreSink` to send events somewhere else (a WebSocket, your own
 state management). Only score events are ever sent.

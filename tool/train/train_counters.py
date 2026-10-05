@@ -10,11 +10,16 @@ lib/src/vision/counter_crop.dart). Output: 41 classes, the numbers 0-39
 and 40 = cannot be read (hidden, burnt out, too blurred).
 
 Architectures:
-- vgg: plain 3x3 convolutions (what the phone runs);
+- vgg: plain 3x3 convolutions and a dense classifier;
 - repvgg: the same at inference, but each convolution trained with extra
   1x1 and identity branches that fold into it afterwards (RepVGG): better
   accuracy for the same phone cost;
-- resnet: a large residual network, too slow for the phone: the teacher.
+- repvit: depthwise spatial mixers and residual 1x1 channel mixers, with
+  squeeze-excitation; width 32 is the current bundled student;
+- resnet / resnet34: larger residual networks used as teachers.
+
+The current student's artifacts, results and reproduction limits are
+documented in docs/current-student-model.md.
 
 With --teacher, the student also learns to match the teacher's
 probabilities (knowledge distillation).
