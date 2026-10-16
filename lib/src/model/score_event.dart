@@ -25,6 +25,11 @@ enum ScoreEventType {
   /// step, and stayed there long enough to be trusted. Expect a higher
   /// latency, and treat any points in between as missed.
   resync,
+
+  /// The score did not change, but whether the board still shows it did:
+  /// see [ScoreEvent.uncertain]. [ScoreEvent.confidence] is then the share
+  /// of the recent frames that read every counter and agree with the score.
+  status,
 }
 
 /// Timing information for one confirmed score change.
@@ -88,6 +93,8 @@ class ScoreEvent {
     required this.playerAOnLeft,
     required this.timing,
     required this.confidence,
+    this.uncertain = false,
+    this.reverts,
   });
 
   /// Increments by one for every event in a scanning session.
@@ -98,7 +105,8 @@ class ScoreEvent {
   /// The score now on the board.
   final BoardScore score;
 
-  /// The score before this change; null for [ScoreEventType.sync].
+  /// The score before this change; null for [ScoreEventType.sync], the
+  /// same as [score] for [ScoreEventType.status].
   final BoardScore? previous;
 
   /// The side that scored, lost a point, or won the set, on the board as it
@@ -115,8 +123,24 @@ class ScoreEvent {
 
   final ScoreTiming timing;
 
-  /// Lowest recognition confidence among the confirming frames, 0 to 1.
+  /// How clearly the confirming frames showed the new score, 0 to 1. With
+  /// the counter reader: the share of them in which every counter was read
+  /// as the new score with at least `TrackerConfig.sureReading` (the lowest
+  /// share over the counters). With the digit reader: the lowest
+  /// recognition confidence among them.
   final double confidence;
+
+  /// The board no longer confirms [score]: in the last few seconds it was
+  /// read as something else (`TrackerConfig.supportWindow`). The score
+  /// stays until a change is confirmed; a [ScoreEventType.status] event
+  /// says when this flag changes. Only the counter reader sets it.
+  final bool uncertain;
+
+  /// The [sequence] of the change this one undoes: the board went back to
+  /// the score before it within a few seconds (`TrackerConfig.revertWithin`),
+  /// so that change did not stand (a misread, or a card flipped by
+  /// mistake). Null otherwise. Only the counter reader sets it.
+  final int? reverts;
 
   /// The score from the players' point of view: player A is whoever was on
   /// the left of the board when scanning started.
@@ -141,6 +165,8 @@ class ScoreEvent {
     'players': playersJson(),
     'playerAOnLeft': playerAOnLeft,
     'confidence': double.parse(confidence.toStringAsFixed(3)),
+    'uncertain': uncertain,
+    'reverts': reverts,
     'timing': timing.toJson(),
   };
 

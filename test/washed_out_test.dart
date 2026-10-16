@@ -38,4 +38,22 @@ void main() {
     // Nothing there but dark: unreadable maybe, but not glare.
     expect(washedOut(crop(40)), isFalse);
   });
+
+  test('a washed-out counter is left unread unless the reader is sure', () {
+    Float32List reading(int value, double p) {
+      final out = Float32List(41)..fillRange(0, 41, (1 - p) / 40);
+      return out..[value] = p;
+    }
+
+    final crops = [crop(225), crop(225), crop(80, ink: 240)];
+    final read = [reading(7, 0.95), reading(7, 0.6), reading(3, 0.5)];
+    expect(dropWashedOut(crops, read), 2);
+    // Sure despite the glare: kept.
+    expect(read[0][7], closeTo(0.95, 1e-6));
+    // Unsure: "cannot read".
+    expect(read[1][40], 1);
+    expect(read[1].take(40), everyElement(0));
+    // Not washed out: kept, however unsure.
+    expect(read[2][3], closeTo(0.5, 1e-6));
+  });
 }

@@ -156,7 +156,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
     }
     final events = File('${out.path}/events.jsonl').openWrite();
     final frames = File('${out.path}/frames.tsv').openWrite()
-      ..writeln('video_ms\tphase\treading\tconfirmed\tread_ms');
+      ..writeln('video_ms\tphase\treading\tconfirmed\tread_ms\tuncertain');
     // The counter reader's output for every frame the tracker was given,
     // to replay the tracker on a computer: little-endian int32 video ms,
     // then the 41 probabilities of each of the 4 counters (left points,
@@ -174,6 +174,8 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
           'type': e.type.name,
           'score': '${e.score}',
           'previous': e.previous == null ? null : '${e.previous}',
+          'uncertain': e.uncertain,
+          'reverts': e.reverts,
         }),
       );
     });
@@ -231,6 +233,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
           controller.reading?.score ?? '',
           controller.score ?? '',
           controller.stats.recognitionTime.inMilliseconds,
+          controller.scoreUncertain ? 1 : 0,
         ].join('\t'),
       );
       _frames++;

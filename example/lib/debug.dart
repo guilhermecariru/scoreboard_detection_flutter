@@ -213,7 +213,7 @@ class MatchLogPage extends StatelessWidget {
           final sets = (r['left_sets'] ?? '').isEmpty
               ? ''
               : '  (${r['left_sets']}-${r['right_sets']})';
-          final resync = r['change'] == 'resync';
+          final resync = r['change'] == 'resync' || r['uncertain'] == 'yes';
           return ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,

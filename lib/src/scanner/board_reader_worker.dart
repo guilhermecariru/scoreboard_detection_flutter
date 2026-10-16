@@ -57,8 +57,8 @@ class BoardReadResult {
   /// The crops [counters] were read from ([counterCropYuv] layout).
   final List<Uint8List>? counterCrops;
 
-  /// How many of [counters] glare had washed out ([washedOut]): those are
-  /// given as "cannot read".
+  /// How many of [counters] glare had washed out ([washedOut]). Those the
+  /// reader was not sure of ([washedOutTrust]) are given as "cannot read".
   final int washedOut;
 
   /// The straightened board.
@@ -215,16 +215,9 @@ class BoardReaderWorker {
         );
       }
       final read = counters.probabilities(crops);
-      // A counter glare has washed out says nothing, whatever the reader
-      // makes of it.
-      var washed = 0;
-      for (var i = 0; i < crops.length; i++) {
-        if (washedOut(crops[i])) {
-          washed++;
-          read[i] = Float32List(read[i].length)
-            ..[CounterNet.unreadable] = 1;
-        }
-      }
+      // A counter glare has washed out says nothing, unless the reader is
+      // sure of it anyway.
+      final washed = dropWashedOut(crops, read);
       return BoardReadResult(
         board,
         const DigitReading(numbers: [], glyphs: [], aspectRatio: 1),

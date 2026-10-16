@@ -34,7 +34,9 @@ class ValidatorConfig {
   final int syncFrames;
 
   /// How long an illegal jump (1-3 -> 5-3) must stay on the board before it
-  /// is accepted anyway as a [ScoreEventType.resync].
+  /// is accepted anyway as a [ScoreEventType.resync]. The counter tracker
+  /// has its own (`TrackerConfig.playableJumpAfter` and
+  /// `unlikelyJumpAfter`).
   final Duration resyncAfter;
 
   /// A candidate score is forgotten if it is not read again within this time.

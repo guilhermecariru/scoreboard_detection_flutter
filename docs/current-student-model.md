@@ -240,7 +240,9 @@ reduced-precision GPU computation, which defaults to false. The plain-Dart
 RepViT student. If LiteRT cannot load, the worker falls back to the digit
 reader rather than evaluating RepViT in plain Dart.
 
-The worker overrides washed-out counter crops with the unreadable class.
+The worker overrides washed-out counter crops with the unreadable class
+unless the student gives one number a probability of at least 0.9
+(`washedOutTrust`, chosen on synthetic validation crops).
 `ScoreTracker` then combines the remaining probabilities with legal score
 transitions and confirmation rules. The scanner can also reduce camera
 exposure when glare persists.

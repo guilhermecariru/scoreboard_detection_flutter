@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -39,7 +40,7 @@ class CounterFrame {
 /// What they decide is how many frames it takes to believe an unlikely change.
 class TrackerConfig {
   const TrackerConfig({
-    this.confirmProbability = 0.95,
+    this.confirmProbability = 0.999,
     this.beamWidth = 64,
     this.pointEvery = const Duration(seconds: 20),
     this.correctionEvery = const Duration(minutes: 10),
@@ -47,16 +48,24 @@ class TrackerConfig {
     this.setsUpdateEvery = const Duration(minutes: 5),
     this.sideSwapEvery = const Duration(minutes: 30),
     this.resyncEvery = const Duration(minutes: 10),
+    this.playableJumpAfter = const Duration(seconds: 1),
     this.unlikelyJumpAfter = const Duration(seconds: 8),
+    this.correctionAfter = const Duration(seconds: 3),
+    this.revertWithin = const Duration(seconds: 20),
     this.sureReading = 0.8,
     this.sureShare = 0.6,
     this.counterMisreadRate = 0.05,
     this.frameMisreadRate = 0.1,
     this.evidenceEvery = Duration.zero,
+    this.supportWindow = const Duration(seconds: 15),
+    this.minSupport = 0.1,
+    this.minSupportFrames = 10,
+    this.supportGrace = const Duration(seconds: 2),
   });
 
   /// A score is only confirmed once the tracker is at least this sure that
-  /// the board shows it.
+  /// the board shows it. On the phone's recording of ABM-CFEA, 0.95 let
+  /// five wrong updates through in an hour and 0.999 none.
   final double confirmProbability;
 
   /// Number of scores followed one by one. The rest of the probability is
@@ -86,20 +95,40 @@ class TrackerConfig {
   /// camera missed, an umpire fixing several cards, a wrong start.
   final Duration resyncEvery;
 
+  /// How long a jump play can explain must stay the most likely before it
+  /// is confirmed: up to three points won in the same set, or a set end
+  /// the camera missed. Short, so the score catches up quickly after a few
+  /// misread seconds; [sureShare] keeps misreads out.
+  final Duration playableJumpAfter;
+
   /// How long a jump play cannot explain must stay the most likely before
   /// it is confirmed: points going down by more than a correction, more
   /// than three points at once, sets changing mid-set. Readings go wrong in
   /// streaks (a player standing in front of the board, glare) that look
-  /// exactly like such a jump, so it has to outlast them. Jumps play can
-  /// explain (a couple of points or a set end the camera missed) wait
-  /// [ValidatorConfig.resyncAfter]. Either way, see [sureShare].
+  /// exactly like such a jump, so it has to outlast them. A point or a
+  /// correction that also mirrors the cards counts as a jump too: ends
+  /// only change mid-set at 5 points in the deciding set, and then the
+  /// cards are mirrored on their own. Either way, see [sureShare].
   final Duration unlikelyJumpAfter;
+
+  /// How long a point taken back must stay the most likely before it is
+  /// confirmed. A misread digit looks exactly like a correction, and some
+  /// misreads are confident and last seconds (a Butterfly board's 1 read
+  /// as 0 for 7-11 s at a time), while real corrections are rare (one in
+  /// 426 points on the ABM-CFEA livestream). See also [sureShare].
+  final Duration correctionAfter;
+
+  /// Going back to the score before the last change within this time
+  /// means one of the two changes was wrong, so it needs [sureShare] like a
+  /// jump. The event says which change it undoes ([ScoreEvent.reverts]).
+  final Duration revertWithin;
 
   /// A frame reads a counter surely when the reader gives the counter's
   /// value at least this probability.
   final double sureReading;
 
-  /// Share of the frames backing a jump in which each counter of the new
+  /// Share of the frames backing a jump, a correction or a change that
+  /// undoes the last one ([revertWithin]) in which each counter of the new
   /// score must be read surely ([sureReading]). Streaks of misreads are
   /// mostly unsure, or sure of different things; a board that really
   /// changed is read plainly.
@@ -121,6 +150,21 @@ class TrackerConfig {
   /// seen, not on the frame rate. Zero (the default) counts every frame
   /// fully.
   final Duration evidenceEvery;
+
+  /// The confirmed score is [ScoreTracker.uncertain] when fewer than
+  /// [minSupport] of the frames of the last [supportWindow] that read every
+  /// counter read it: the board shows something else. It is only judged
+  /// while at least [minSupportFrames] such frames are in the window; a
+  /// board that cannot be seen leaves it as it was. On the phone's
+  /// recording of ABM-CFEA this flagged 92 % of the time a wrong score was
+  /// shown and 7 % of the time a right one was.
+  final Duration supportWindow;
+  final double minSupport;
+  final int minSupportFrames;
+
+  /// A score is not judged [ScoreTracker.uncertain] in its first moments:
+  /// the frames just before it was confirmed showed the score it replaced.
+  final Duration supportGrace;
 }
 
 /// A score the tracker is considering.
@@ -175,14 +219,19 @@ class TrackedScore {
 /// those frames matched it better than the runner-up. Probability alone is
 /// not enough: right after two identical misreads the filter is briefly sure
 /// of them, but they never last. Jumps that are not one legal step from the
-/// confirmed score wait [ValidatorConfig.resyncAfter], those play cannot
-/// explain [TrackerConfig.unlikelyJumpAfter], and either kind needs most of
-/// its frames to read the new score surely. Events mean the same as
-/// [ScoreValidator]'s and are classified the same way, except that
-/// [ScoreEvent.confidence] is the probability of the new score and
-/// [ScoreTiming.framesConfirmed] counts the readable frames in which it was
-/// the most likely. [ValidatorConfig.minConfidence] is not used: unsure
-/// readings simply weigh less.
+/// confirmed score wait [TrackerConfig.playableJumpAfter], those play
+/// cannot explain [TrackerConfig.unlikelyJumpAfter], corrections
+/// [TrackerConfig.correctionAfter], and these, like a change that undoes the
+/// last one, need most of their frames to read the new score surely.
+/// Events mean the same as [ScoreValidator]'s and are classified the same
+/// way, except that [ScoreTiming.framesConfirmed] counts the readable frames
+/// in which the new score was the most likely. [ValidatorConfig.minConfidence]
+/// is not used: unsure readings simply weigh less.
+///
+/// Once confirmed, a score stays until the next change, but the tracker
+/// keeps checking it against the frames: [uncertain] says when the board
+/// no longer shows it, and a [ScoreEventType.status] event when that
+/// changes.
 class ScoreTracker {
   ScoreTracker({
     this.config = const ValidatorConfig(),
@@ -252,6 +301,18 @@ class ScoreTracker {
   bool _playerAOnLeft = true;
   int _sequence = 0;
 
+  /// The score confirmed before [_confirmed], when [_confirmed] replaced it,
+  /// and the event that did.
+  int? _previousKey;
+  DateTime? _changedAt;
+  int? _changeSequence;
+
+  /// Frames of the last [TrackerConfig.supportWindow] that read every
+  /// counter, and whether they read the confirmed score; how many did.
+  final _support = ListQueue<(DateTime, bool)>();
+  int _agreeing = 0;
+  bool _uncertain = false;
+
   /// Side that has won the current set but whose sets counter has not been
   /// increased yet.
   BoardSide? _uncreditedWin;
@@ -287,6 +348,10 @@ class ScoreTracker {
   BoardScore? get confirmed => _confirmed;
   bool get playerAOnLeft => _playerAOnLeft;
 
+  /// The board no longer shows the [confirmed] score: see
+  /// [TrackerConfig.supportWindow].
+  bool get uncertain => _uncertain;
+
   /// The score waiting to be confirmed, if any (a list, like
   /// [ScoreValidator.pending]).
   List<TrackedScore> get pending => [
@@ -309,6 +374,12 @@ class ScoreTracker {
     _confirmedKey = null;
     _playerAOnLeft = true;
     _sequence = 0;
+    _previousKey = null;
+    _changedAt = null;
+    _changeSequence = null;
+    _support.clear();
+    _agreeing = 0;
+    _uncertain = false;
     _uncreditedWin = null;
     _swapGuessed = false;
   }
@@ -374,7 +445,9 @@ class ScoreTracker {
     _outsideScale /= total;
     _spread /= total;
 
-    return read ? _decide(now) : null;
+    final event = read ? _decide(now) : null;
+    final status = _judgeSupport(now);
+    return event ?? status;
   }
 
   /// Decides from the first frames whether the board has sets counters.
@@ -785,15 +858,33 @@ class ScoreTracker {
     final type = current == null
         ? ScoreEventType.sync
         : match?.step.type ?? ScoreEventType.resync;
-    final jump = type == ScoreEventType.resync && current != null;
-    final hold = !jump
-        ? (type == ScoreEventType.resync
-              ? config.resyncAfter
-              : config.confirmAfter)
-        : _playable(current, score)
-        ? config.resyncAfter
+    // Ends change mid-set only in the deciding set, with the cards mirrored
+    // on their own: a point or a correction that also mirrors them is
+    // treated like a jump.
+    final mirroredStep =
+        match != null &&
+        match.mirrored &&
+        type != ScoreEventType.setEnd &&
+        type != ScoreEventType.sideSwap;
+    final jump =
+        (type == ScoreEventType.resync && current != null) || mirroredStep;
+    var hold = !jump
+        ? config.confirmAfter
+        : _playable(current!, score)
+        ? tracking.playableJumpAfter
         : tracking.unlikelyJumpAfter;
-    if (jump && !run.sureOf(tracking.sureShare)) return null;
+    if (type == ScoreEventType.correction && hold < tracking.correctionAfter) {
+      hold = tracking.correctionAfter;
+    }
+    // Back to the score before the last change, soon after it: one of the
+    // two was wrong.
+    final reverts =
+        best.key == _previousKey &&
+        now.difference(_changedAt!) < tracking.revertWithin;
+    if ((jump || reverts || type == ScoreEventType.correction) &&
+        !run.sureOf(tracking.sureShare)) {
+      return null;
+    }
     final frames = switch (type) {
       ScoreEventType.sync || ScoreEventType.resync => config.syncFrames,
       ScoreEventType.correction => config.correctionConfirmFrames,
@@ -804,7 +895,7 @@ class ScoreTracker {
         run.support * 2 <= run.frames) {
       return null;
     }
-    return _accept(best, score, run, now, type, match);
+    return _accept(best, score, run, now, type, match, reverts: reverts);
   }
 
   ScoreEvent _accept(
@@ -813,9 +904,16 @@ class ScoreTracker {
     _Run run,
     DateTime now,
     ScoreEventType type,
-    _Match? match,
-  ) {
+    _Match? match, {
+    required bool reverts,
+  }) {
     final previous = _confirmed;
+    final sequence = ++_sequence;
+    final undone = reverts ? _changeSequence : null;
+    _previousKey = _confirmedKey;
+    _changedAt = now;
+    _changeSequence = sequence;
+    _uncertain = false;
     _confirmed = score;
     _confirmedKey = best.key;
     _run = _challenger = null;
@@ -852,19 +950,70 @@ class ScoreTracker {
         ? firstSeenAt
         : best.changedAfter;
     return ScoreEvent(
-      sequence: ++_sequence,
+      sequence: sequence,
       type: type,
       score: score,
       previous: previous,
       side: side == null ? null : (mirrored ? side.opposite : side),
       mirrored: mirrored,
       playerAOnLeft: _playerAOnLeft,
-      confidence: best.mass,
+      confidence: run.sureShare,
+      reverts: undone,
       timing: ScoreTiming(
         changedAfter: changedAfter,
         firstSeenAt: firstSeenAt,
         confirmedAt: now,
         framesConfirmed: run.frames,
+      ),
+    );
+  }
+
+  /// Notes whether this frame read the confirmed score, and returns a
+  /// [ScoreEventType.status] event when that changes whether it is
+  /// [uncertain].
+  ScoreEvent? _judgeSupport(DateTime now) {
+    final key = _confirmedKey, changedAt = _changedAt;
+    if (key == null || changedAt == null) return null;
+    var all = true, agrees = true;
+    for (var c = 0; c < _counterCount; c++) {
+      if (!_present[c] || _top[c] == CounterFrame.unreadable) {
+        all = false;
+        break;
+      }
+      if (_top[c] != _valueOf(key, c)) agrees = false;
+    }
+    if (all) {
+      _support.add((now, agrees));
+      if (agrees) _agreeing++;
+    }
+    final from = now.subtract(tracking.supportWindow);
+    while (_support.isNotEmpty && _support.first.$1.isBefore(from)) {
+      if (_support.removeFirst().$2) _agreeing--;
+    }
+    if (now.difference(changedAt) < tracking.supportGrace) return null;
+
+    final read = _support.length;
+    // Too little of the board seen to judge: as it was.
+    if (read < tracking.minSupportFrames) return null;
+    final uncertain = _agreeing < tracking.minSupport * read;
+    if (uncertain == _uncertain) return null;
+    _uncertain = uncertain;
+    final score = _confirmed!;
+    return ScoreEvent(
+      sequence: ++_sequence,
+      type: ScoreEventType.status,
+      score: score,
+      previous: score,
+      side: null,
+      mirrored: false,
+      playerAOnLeft: _playerAOnLeft,
+      confidence: read == 0 ? 0 : _agreeing / read,
+      uncertain: uncertain,
+      timing: ScoreTiming(
+        changedAfter: now,
+        firstSeenAt: now,
+        confirmedAt: now,
+        framesConfirmed: _agreeing,
       ),
     );
   }
@@ -1098,6 +1247,18 @@ class _Run {
       if (seen & 1 << c != 0) _seen[c]++;
       if (read & 1 << c != 0) _sure[c]++;
     }
+  }
+
+  /// The lowest share, over the counters, of the frames that had a counter
+  /// and read it surely as [key]'s value; 0 if no frame had any.
+  double get sureShare {
+    double? lowest;
+    for (var c = 0; c < 4; c++) {
+      if (_seen[c] == 0) continue;
+      final share = _sure[c] / _seen[c];
+      if (lowest == null || share < lowest) lowest = share;
+    }
+    return lowest ?? 0;
   }
 
   /// Whether each counter was read surely in at least [share] of the frames

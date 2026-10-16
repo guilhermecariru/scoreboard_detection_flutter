@@ -39,8 +39,9 @@ straightened using the camera's field of view
 Y, U and V channels. The student reads the whole number, including two-digit
 point scores, and returns probabilities for 0-39 and an unreadable class.
 Frames without colour use neutral U and V channels. A separate glare check
-marks washed-out crops unreadable, and the scanner can lower exposure when
-glare persists.
+marks washed-out crops unreadable unless the student gives one number a
+probability of at least 0.9, and the scanner can lower exposure when glare
+persists.
 
 The reader runs in a background Dart isolate through `flutter_litert`'s
 native LiteRT library. It requests Metal on iOS and Apple Silicon Macs, or
@@ -50,11 +51,25 @@ backend.
 
 **Tracking.** `ScoreTracker` combines all counter probabilities with legal
 score transitions over time. The most likely board must reach a probability
-of at least 0.95 and remain supported by readable frames for the confirmation
-period (1 second by default). Corrections need more frames. Jumps that play
-could explain wait 3 seconds; less plausible jumps, such as sets changing
-mid-set, wait 8 seconds by default and need consistent, confident readings.
-An unreadable stretch contributes no direct reading of that counter.
+of at least 0.999 and remain supported by readable frames for the
+confirmation period (1 second by default). Corrections wait 3 seconds,
+because a misread digit looks exactly like one. Jumps that play could
+explain wait 1 second; less plausible jumps, such as sets changing mid-set
+or a point that also mirrors the cards, wait 8 seconds. Jumps, corrections
+and any change back to the previous score within 20 seconds also need
+consistent, confident readings. An unreadable stretch contributes no direct
+reading of that counter. The settings are in `TrackerConfig`.
+
+**Unconfirmed scores.** A confirmed score stays until the next change, but
+the tracker keeps checking it against the board. It is marked uncertain
+when fewer than 10% of the last 15 seconds' frames that read every counter
+agree with it: the board shows something else. A board that cannot be seen
+leaves the mark as it was. The scanner then shows the score in amber,
+`controller.scoreUncertain` is true, and the sinks get a `status` event;
+another follows when the board shows the score again. On a phone recording
+of a real match, the mark covered 92% of the time a wrong score was on
+screen and 7% of the time a right one was, with 32 `status` events in the
+hour.
 
 **Digit reader fallback.** Without `ScannerConfig.counterModel`, scanning
 uses the bundled digit-network ensemble and `ScoreValidator`. Setting
@@ -173,6 +188,8 @@ permissions. For a plain-HTTP endpoint, also set
   "players": {"A": {"points": 5, "sets": 1}, "B": {"points": 3, "sets": 0}},
   "playerAOnLeft": true,
   "confidence": 0.93,
+  "uncertain": false,
+  "reverts": null,
   "timing": {
     "changedAfter": "2026-10-03T12:00:00.000Z",
     "firstSeenAt": "2026-10-03T12:00:00.100Z",
@@ -189,10 +206,25 @@ permissions. For a plain-HTTP endpoint, also set
 ```
 
 `type` is one of `sync`, `point`, `correction`, `setEnd`, `setsUpdate`,
-`sideSwap`, `resync`. `sets` is `null` for boards without set counters.
-Every event carries the full board, so a server that only keeps the latest
-state can ignore `type`. Requests are sent in order. If one fails while a
-newer event is already waiting, the failed one is dropped.
+`sideSwap`, `resync`, `status`. `sets` is `null` for boards without set
+counters. Every event carries the full board, so a server that only keeps
+the latest state can ignore `type`.
+
+- `confidence` is how clearly the confirming frames showed the new score:
+  with the counter reader, the share of them that read every counter
+  surely (probability 0.8 or more); with the digit reader, the lowest
+  recognition confidence.
+- `uncertain` is true while the board no longer confirms the score (see
+  *Unconfirmed scores*). A `status` event repeats the board when only this
+  flag changes; its `confidence` is the share of recent frames that agree
+  with the score.
+- `reverts` is the `sequence` of an earlier change this one undoes: the
+  board went back to the score before it within 20 seconds, so that point
+  (or correction) did not stand. A server that counts points should drop
+  it. It is `null` otherwise.
+
+Requests are sent in order. If one fails while a newer event is already
+waiting, the failed one is dropped.
 
 ## Development
 

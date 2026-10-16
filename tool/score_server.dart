@@ -113,7 +113,9 @@ void _print(Map<String, Object?> e) {
     ' detect ${timing['estimatedLatencyMs']} ms'
     ' · network ${e['networkMs']} ms'
     ' · end-to-end ${e['endToEndMs']} ms'
-    ' · conf ${e['confidence']}',
+    ' · conf ${e['confidence']}'
+    '${e['uncertain'] == true ? ' · UNCONFIRMED' : ''}'
+    '${e['reverts'] == null ? '' : ' · undoes #${e['reverts']}'}',
   );
 }
 
@@ -133,6 +135,7 @@ const _page = '''<!doctype html>
   th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #333; font-size: 14px; }
   th { color: #888; font-weight: 500; }
   .resync { color: #fc6; }
+  .uncertain { color: #fc6; }
 </style>
 </head>
 <body>
@@ -150,11 +153,16 @@ const _page = '''<!doctype html>
     const e = JSON.parse(m.data);
     const b = e.board;
     document.getElementById('score').textContent = b.left.points + ' : ' + b.right.points;
+    document.getElementById('score').className = e.uncertain ? 'uncertain' : '';
     document.getElementById('sets').textContent =
       b.left.sets == null ? '' : 'sets ' + b.left.sets + ' : ' + b.right.sets;
     const row = document.createElement('tr');
-    if (e.type === 'resync') row.className = 'resync';
-    for (const v of [e.sequence, e.type + (e.side ? ' ' + e.side : ''), fmt(b),
+    if (e.type === 'resync' || e.uncertain) row.className = 'resync';
+    const what = e.type === 'status'
+      ? (e.uncertain ? 'unconfirmed' : 'confirmed again')
+      : e.type + (e.side ? ' ' + e.side : '') +
+        (e.reverts == null ? '' : ' (undoes #' + e.reverts + ')');
+    for (const v of [e.sequence, what, fmt(b),
         e.timing.estimatedLatencyMs, e.networkMs, e.endToEndMs, e.confidence]) {
       const td = document.createElement('td');
       td.textContent = v ?? '';

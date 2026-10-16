@@ -48,6 +48,10 @@ class Camera {
   /// rest are 80-99 %, as the phone's reader on a clear board).
   final double unsureRate;
   final events = <ScoreEvent>[];
+
+  /// [ScoreEventType.status] events, kept apart from the score changes in
+  /// [events] and in what [show] and [hide] return.
+  final statuses = <ScoreEvent>[];
   var clock = DateTime.utc(2026, 10, 4, 12);
   var frames = 0;
 
@@ -90,7 +94,12 @@ class Camera {
       clock = clock.add(interval);
       frames++;
       final e = tracker.add(frame());
-      if (e != null) produced.add(e);
+      if (e == null) continue;
+      if (e.type == ScoreEventType.status) {
+        statuses.add(e);
+      } else {
+        produced.add(e);
+      }
     }
     events.addAll(produced);
     return produced;
@@ -178,6 +187,23 @@ class Camera {
 
 typedef Expected = (ScoreEventType, BoardScore);
 
+/// How long a change must stay before it is confirmed.
+Duration holdFor(ScoreEventType type) => type == ScoreEventType.correction
+    ? const TrackerConfig().correctionAfter
+    : second;
+
+/// Films [script]'s scores: each for 4 s, a correction for 8 s (it waits
+/// [TrackerConfig.correctionAfter], and a corrected board stays up at least
+/// a rally).
+void film(Camera cam) {
+  for (final (type, score) in script) {
+    cam.show(
+      score,
+      Duration(seconds: type == ScoreEventType.correction ? 8 : 4),
+    );
+  }
+}
+
 List<Expected> summary(List<ScoreEvent> events) => [
   for (final e in events) (e.type, e.score),
 ];
@@ -231,7 +257,10 @@ void main() {
     for (var i = 0; i < cam.events.length; i++) {
       final e = cam.events[i];
       expect(e.previous, i == 0 ? null : scores[i - 1]);
-      expect(e.confidence, greaterThanOrEqualTo(0.95));
+      // The share of the confirming frames that read the score surely.
+      expect(e.confidence, inInclusiveRange(0.5, 1.0));
+      expect(e.uncertain, isFalse);
+      expect(e.reverts, isNull);
       expect(e.playerAOnLeft, isTrue);
       expect(e.timing.framesConfirmed, greaterThanOrEqualTo(10));
       if (i > 0) cam.expectTimely(e, i);
@@ -241,18 +270,29 @@ void main() {
       cam.events.first.timing.confirmedAt.difference(cam.shownAt.first),
       lessThanOrEqualTo(const Duration(milliseconds: 1500)),
     );
+    // The board always showed the confirmed score.
+    expect(cam.statuses, isEmpty);
   });
 
   test('the scripted set: exact events with noisy readings', () {
     for (var seed = 1; seed <= 5; seed++) {
       final cam = Camera(seed: seed);
-      for (final (_, score) in script) {
-        cam.show(score);
-      }
+      film(cam);
       expect(summary(cam.events), script, reason: 'seed $seed');
       for (var i = 1; i < cam.events.length; i++) {
-        cam.expectTimely(cam.events[i], i);
+        final hold = holdFor(cam.events[i].type);
+        cam.expectTimely(
+          cam.events[i],
+          i,
+          min: hold,
+          max: hold + const Duration(milliseconds: 500),
+        );
       }
+      // The correction came 4 s after the point it takes back.
+      final correction = cam.events[9];
+      expect(correction.type, ScoreEventType.correction);
+      expect(correction.reverts, cam.events[8].sequence);
+      expect(cam.events.where((e) => e.reverts != null), [correction]);
     }
   });
 
@@ -261,18 +301,17 @@ void main() {
       test('${misread.name}: no wrong event, no missed change', () {
         for (var seed = 1; seed <= 10; seed++) {
           final cam = Camera(seed: seed, misreadRate: 0.1, misread: misread);
-          for (final (_, score) in script) {
-            cam.show(score);
-          }
+          film(cam);
           expect(summary(cam.events), script, reason: 'seed $seed');
           for (var i = 1; i < cam.events.length; i++) {
             // A misread can hide the first frame of a change, or show the
             // next value a frame early.
+            final hold = holdFor(cam.events[i].type);
             cam.expectTimely(
               cam.events[i],
               i,
-              min: const Duration(milliseconds: 800),
-              max: const Duration(seconds: 3),
+              min: hold - const Duration(milliseconds: 200),
+              max: hold * 2 + second,
               estimate: const Duration(milliseconds: 350),
             );
           }
@@ -290,9 +329,7 @@ void main() {
               misread: misread,
               interval: Duration(microseconds: 1000000 ~/ fps),
             );
-            for (final (_, score) in script) {
-              cam.show(score);
-            }
+            film(cam);
             expect(
               summary(cam.events),
               script,
@@ -322,15 +359,19 @@ void main() {
           isEmpty,
         );
         expect(cam.tracker.confirmed, s(5, 3, 1, 0));
+        // Nothing seen says nothing against the score.
+        expect(cam.tracker.uncertain, isFalse);
         final after = cam.show(s(7, 3, 1, 0), const Duration(seconds: 6));
 
         expect(summary(after), [(ScoreEventType.resync, s(7, 3, 1, 0))]);
-        // An illegal-looking jump waits resyncAfter, like the validator.
+        expect(after.single.uncertain, isFalse);
+        expect(cam.tracker.uncertain, isFalse);
+        // Two points play can explain: the jump waits playableJumpAfter.
         cam.expectTimely(
           after.single,
           1,
-          min: const Duration(seconds: 3),
-          max: const Duration(milliseconds: 3500),
+          min: second,
+          max: const Duration(milliseconds: 1500),
           estimate: Duration.zero,
         );
         // The change happened somewhere behind the players.
@@ -365,6 +406,8 @@ void main() {
       cam.show(s(5, 3, 1, 0));
       cam.hide(const Duration(seconds: 30), asUnreadable: true);
       expect(cam.show(s(5, 3, 1, 0), const Duration(seconds: 10)), isEmpty);
+      // A hidden board is no reason to doubt the score.
+      expect(cam.statuses, isEmpty);
     });
 
     test('with misreads around it', () {
@@ -394,10 +437,12 @@ void main() {
             leftSets: Camera._peak(1, 0.9),
           ),
         );
-        if (e != null) hiddenRight.add(e);
+        if (e != null && e.type != ScoreEventType.status) hiddenRight.add(e);
       }
       // The right side may have scored too: 6-3 is not certain.
       expect(hiddenRight, isEmpty);
+      // No frame reads the whole board: too little to doubt 5-3.
+      expect(cam.tracker.uncertain, isFalse);
       final e = cam.show(s(6, 3, 1, 0)).single;
       expect(e.type, ScoreEventType.point);
     });
@@ -475,26 +520,92 @@ void main() {
       cam.show(s(10, 9, 0, 0));
       final e = cam.show(s(0, 0, 1, 0)).single;
       expect(e.type, ScoreEventType.resync);
-      // Off the rules, so it is only believed after a few frames.
+      // Off the rules, but play can explain it (a point missed, then the
+      // reset): it waits playableJumpAfter.
       cam.expectTimely(
         e,
         1,
-        min: const Duration(seconds: 3),
-        max: const Duration(seconds: 4),
+        min: second,
+        max: const Duration(seconds: 2),
         estimate: const Duration(milliseconds: 500),
       );
     });
   });
 
-  test('correction: 5-3 -> 6-3 -> 5-3', () {
-    final cam = Camera();
-    cam.show(s(5, 3, 0, 0));
-    cam.show(s(6, 3, 0, 0));
-    final e = cam.show(s(5, 3, 0, 0)).single;
-    expect(e.type, ScoreEventType.correction);
-    expect(e.side, BoardSide.left);
-    expect(e.previous, s(6, 3, 0, 0));
-    cam.expectTimely(e, 2);
+  group('correction', () {
+    test('5-3 -> 6-3 -> 5-3 undoes the point', () {
+      final cam = Camera();
+      cam.show(s(5, 3, 0, 0));
+      final point = cam.show(s(6, 3, 0, 0)).single;
+      final e = cam.show(s(5, 3, 0, 0), const Duration(seconds: 6)).single;
+      expect(e.type, ScoreEventType.correction);
+      expect(e.side, BoardSide.left);
+      expect(e.previous, s(6, 3, 0, 0));
+      expect(e.reverts, point.sequence);
+      // A misread digit looks the same: corrections wait correctionAfter.
+      cam.expectTimely(
+        e,
+        2,
+        min: const TrackerConfig().correctionAfter,
+        max: const Duration(milliseconds: 3500),
+      );
+      expect(e.toJson()['reverts'], point.sequence);
+    });
+
+    test('long after the point: still waits, undoes nothing', () {
+      final cam = Camera();
+      cam.show(s(5, 3, 0, 0));
+      cam.show(s(6, 3, 0, 0), const Duration(seconds: 25));
+      final e = cam.show(s(5, 3, 0, 0), const Duration(seconds: 6)).single;
+      expect(e.type, ScoreEventType.correction);
+      expect(e.reverts, isNull);
+      cam.expectTimely(
+        e,
+        2,
+        min: const TrackerConfig().correctionAfter,
+        max: const Duration(milliseconds: 3500),
+      );
+    });
+
+    test('read unsurely: never confirmed', () {
+      final cam = Camera(unsureRate: 1);
+      cam.show(s(5, 3, 0, 0));
+      cam.show(s(6, 3, 0, 0), const Duration(seconds: 25));
+      expect(cam.show(s(5, 3, 0, 0), const Duration(seconds: 20)), isEmpty);
+      expect(cam.tracker.confirmed, s(6, 3, 0, 0));
+    });
+
+    test('with the cards mirrored: held like a jump play cannot explain', () {
+      final cam = Camera();
+      cam.show(s(2, 4, 0, 0));
+      // 4-1 is 1-4 (the left side losing a point) mirrored.
+      expect(
+        cam.show(s(4, 1, 0, 0), const Duration(milliseconds: 7800)),
+        isEmpty,
+      );
+      final e = cam.show(s(4, 1, 0, 0), const Duration(seconds: 2)).single;
+      expect(e.type, ScoreEventType.correction);
+      expect(e.mirrored, isTrue);
+    });
+  });
+
+  group('a point with the cards mirrored', () {
+    test('waits playableJumpAfter', () {
+      final cam = Camera();
+      cam.show(s(4, 3, 2, 2));
+      // 5-3, and the players change ends at 5 in the deciding set.
+      final e = cam.show(s(3, 5, 2, 2)).single;
+      expect(e.type, ScoreEventType.point);
+      expect(e.mirrored, isTrue);
+      expect(e.playerAOnLeft, isFalse);
+      cam.expectTimely(e, 1);
+    });
+
+    test('read unsurely: never confirmed', () {
+      final cam = Camera(unsureRate: 1);
+      cam.show(s(4, 3, 2, 2));
+      expect(cam.show(s(3, 5, 2, 2), const Duration(seconds: 20)), isEmpty);
+    });
   });
 
   test('a point shown for less than a second is never confirmed', () {
@@ -601,14 +712,14 @@ void main() {
     });
   });
 
-  test('a jump play explains waits resyncAfter', () {
+  test('a jump play explains waits playableJumpAfter', () {
     final cam = Camera();
     cam.show(s(1, 3, 0, 0));
     expect(
-      cam.show(s(3, 3, 0, 0), const Duration(milliseconds: 2800)),
+      cam.show(s(3, 3, 0, 0), const Duration(milliseconds: 800)),
       isEmpty,
     );
-    final e = cam.show(s(3, 3, 0, 0), const Duration(seconds: 2)).single;
+    final e = cam.show(s(3, 3, 0, 0), second).single;
     expect(e.type, ScoreEventType.resync);
   });
 
@@ -654,6 +765,24 @@ void main() {
     final cam = Camera(unsureRate: 1);
     cam.show(s(9, 7, 0, 0));
     expect(cam.show(s(1, 1, 0, 0), const Duration(seconds: 20)), isEmpty);
+    // But the board no longer shows 9-7, which the scanner can say.
+    final status = cam.statuses.single;
+    expect(status.uncertain, isTrue);
+    expect(status.score, s(9, 7, 0, 0));
+    expect(status.previous, s(9, 7, 0, 0));
+    expect(status.confidence, lessThan(0.1));
+    expect(status.sequence, 2);
+    // Once nearly all of the 4 s of 9-7 have left the 15 s window.
+    final after = status.timing.confirmedAt.difference(cam.shownAt[1]);
+    expect(after, greaterThanOrEqualTo(second * 12));
+    expect(after, lessThanOrEqualTo(second * 15));
+    expect(status.toJson()['uncertain'], isTrue);
+
+    // The board shows 9-7 again: confirmed again, still no change.
+    expect(cam.show(s(9, 7, 0, 0)), isEmpty);
+    expect(cam.statuses.map((e) => e.uncertain), [true, false]);
+    expect(cam.statuses.last.sequence, 3);
+    expect(cam.tracker.uncertain, isFalse);
   });
 
   test('frames far apart: points in between are believable', () {

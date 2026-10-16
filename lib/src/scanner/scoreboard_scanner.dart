@@ -210,7 +210,7 @@ class _Panel extends StatelessWidget {
             child: ListView(
               children: [
                 if (scanning) ...[
-                  _ScoreView(score: c.score),
+                  _ScoreView(score: c.score, uncertain: c.scoreUncertain),
                   const SizedBox(height: 4),
                   _PendingView(controller: c),
                 ] else ...[
@@ -371,9 +371,12 @@ class _TextFoundView extends StatelessWidget {
 }
 
 class _ScoreView extends StatelessWidget {
-  const _ScoreView({required this.score});
+  const _ScoreView({required this.score, required this.uncertain});
 
   final BoardScore? score;
+
+  /// The board no longer shows [score].
+  final bool uncertain;
 
   @override
   Widget build(BuildContext context) {
@@ -391,6 +394,7 @@ class _ScoreView extends StatelessWidget {
           style: text.displayMedium?.copyWith(
             fontWeight: FontWeight.w700,
             fontFeatures: figures,
+            color: uncertain ? Colors.amberAccent : null,
           ),
         ),
         if (s.hasSets)
@@ -416,9 +420,10 @@ class _PendingView extends StatelessWidget {
     final style = Theme.of(context).textTheme.bodySmall;
     final pending = controller.pending;
     if (pending.isEmpty) {
+      final uncertain = controller.scoreUncertain;
       return Text(
-        strings.boardMatches,
-        style: style,
+        uncertain ? strings.scoreUnconfirmed : strings.boardMatches,
+        style: uncertain ? style?.copyWith(color: Colors.amberAccent) : style,
         textAlign: TextAlign.center,
       );
     }
@@ -461,15 +466,20 @@ class _EventTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = _StringsScope.of(context);
     final style = Theme.of(context).textTheme.bodySmall;
-    final warn = event.type == ScoreEventType.resync;
+    final status = event.type == ScoreEventType.status;
+    final warn =
+        event.type == ScoreEventType.resync || (status && event.uncertain);
     final side = event.side;
+    final what = status
+        ? strings.statusChange(event.uncertain)
+        : strings.eventType(event.type);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
         children: [
           Expanded(
             child: Text(
-              '${strings.eventType(event.type)}'
+              '$what'
               '${side == null ? '' : ' ${strings.side(side)}'}  ${event.score}',
               style: style?.copyWith(color: warn ? Colors.amberAccent : null),
             ),

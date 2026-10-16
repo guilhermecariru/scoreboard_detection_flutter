@@ -2,8 +2,13 @@
 // benchmark run (example/lib/benchmark.dart, counters.bin), so tracker
 // settings can be compared without the phone:
 //
-//   RUN=<run dir> OUT=<dir> [RESYNC_AFTER=3] [CONFIRM_P=0.95] \
+//   RUN=<run dir> OUT=<dir> [CONFIRM_P=0.999] [PLAYABLE_AFTER=1] \
 //   flutter test tool/train/replay_tracker_test.dart
+//
+// Other knobs (seconds or numbers, defaults from TrackerConfig and
+// ValidatorConfig): CONFIRM_AFTER, UNLIKELY_AFTER, CORRECTION_AFTER,
+// REVERT_WITHIN, SURE_READING, SURE_SHARE, FRAME_MISREAD, COUNTER_MISREAD,
+// EVIDENCE_EVERY, SUPPORT_WINDOW, MIN_SUPPORT, SUPPORT_GRACE.
 //
 // Writes OUT/frames.tsv and OUT/events.jsonl like the benchmark, for
 // tool/train/score_record.py.
@@ -33,13 +38,18 @@ void main() {
     const v = ValidatorConfig();
     const t = TrackerConfig();
     final validator = ValidatorConfig(
-      resyncAfter: seconds('RESYNC_AFTER', v.resyncAfter),
       confirmAfter: seconds('CONFIRM_AFTER', v.confirmAfter),
     );
     final tracking = TrackerConfig(
       confirmProbability: number('CONFIRM_P') ?? t.confirmProbability,
       frameMisreadRate: number('FRAME_MISREAD') ?? t.frameMisreadRate,
+      playableJumpAfter: seconds('PLAYABLE_AFTER', t.playableJumpAfter),
       unlikelyJumpAfter: seconds('UNLIKELY_AFTER', t.unlikelyJumpAfter),
+      correctionAfter: seconds('CORRECTION_AFTER', t.correctionAfter),
+      revertWithin: seconds('REVERT_WITHIN', t.revertWithin),
+      supportWindow: seconds('SUPPORT_WINDOW', t.supportWindow),
+      minSupport: number('MIN_SUPPORT') ?? t.minSupport,
+      supportGrace: seconds('SUPPORT_GRACE', t.supportGrace),
       evidenceEvery: seconds('EVIDENCE_EVERY', t.evidenceEvery),
       sureReading: number('SURE_READING') ?? t.sureReading,
       sureShare: number('SURE_SHARE') ?? t.sureShare,
@@ -55,7 +65,9 @@ void main() {
     final data = ByteData.sublistView(bytes);
     final epoch = DateTime.utc(2000);
     Directory(out).createSync(recursive: true);
-    final frames = StringBuffer('video_ms\tphase\treading\tconfirmed\tread_ms\n');
+    final frames = StringBuffer(
+      'video_ms\tphase\treading\tconfirmed\tread_ms\tuncertain\n',
+    );
     final events = StringBuffer();
     for (var at = 0; at + record <= bytes.length; at += record) {
       final ms = data.getInt32(at, Endian.little);
@@ -87,10 +99,15 @@ void main() {
             'type': e.type.name,
             'score': '${e.score}',
             'previous': e.previous == null ? null : '${e.previous}',
+            'uncertain': e.uncertain,
+            'reverts': e.reverts,
           }),
         );
       }
-      frames.writeln('$ms\tscanning\t\t${tracker.confirmed ?? ''}\t0');
+      frames.writeln(
+        '$ms\tscanning\t\t${tracker.confirmed ?? ''}\t0\t'
+        '${tracker.uncertain ? 1 : 0}',
+      );
       if (debugFrom != null && ms >= debugFrom && ms <= debugTo! &&
           ms % 1000 == 0) {
         final top = tracker.hypotheses.take(3).map(

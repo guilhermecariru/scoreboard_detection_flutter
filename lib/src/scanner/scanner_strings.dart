@@ -41,9 +41,11 @@ class ScannerStrings {
     required this.readingBoard,
     required this.sets,
     required this.boardMatches,
+    required this.scoreUnconfirmed,
     required this.checking,
     required this.statsLine,
     required this.eventType,
+    required this.statusChange,
     required this.side,
     required this.tutorial,
     required this.skip,
@@ -76,10 +78,17 @@ class ScannerStrings {
   final String readingBoard;
   final String Function(int? left, int? right) sets;
   final String boardMatches;
+
+  /// The board no longer shows the score on screen.
+  final String scoreUnconfirmed;
   final String Function(BoardScore score, int frames, double seconds) checking;
   final String Function(double fps, int readMs, int frameMs, int? lastChangeMs)
   statsLine;
   final String Function(ScoreEventType type) eventType;
+
+  /// A [ScoreEventType.status] event: the score became unconfirmed, or was
+  /// confirmed again.
+  final String Function(bool uncertain) statusChange;
   final String Function(BoardSide side) side;
 
   /// Setup tutorial steps: (title, body).
@@ -118,6 +127,8 @@ class ScannerStrings {
     readingBoard: 'Reading the board…',
     sets: (l, r) => 'Sets $l – $r',
     boardMatches: 'Board matches the score.',
+    scoreUnconfirmed:
+        'Can\'t confirm this score: the board reads differently.',
     checking: (score, frames, seconds) =>
         'Checking $score · $frames frames · ${seconds.toStringAsFixed(1)} s',
     statsLine: (fps, read, frame, last) =>
@@ -132,7 +143,9 @@ class ScannerStrings {
       ScoreEventType.setsUpdate => 'sets updated',
       ScoreEventType.sideSwap => 'ends changed',
       ScoreEventType.resync => 'resync',
+      ScoreEventType.status => 'status',
     },
+    statusChange: (uncertain) => uncertain ? 'unconfirmed' : 'confirmed again',
     side: (s) => s == BoardSide.left ? 'left' : 'right',
     tutorial: const [
       (
@@ -197,6 +210,9 @@ class ScannerStrings {
     readingBoard: 'A ler o marcador…',
     sets: (l, r) => 'Sets $l – $r',
     boardMatches: 'O marcador corresponde ao resultado.',
+    scoreUnconfirmed:
+        'Não é possível confirmar este resultado: o marcador mostra outra '
+        'coisa.',
     checking: (score, frames, seconds) =>
         'A confirmar $score · $frames imagens · '
         '${seconds.toStringAsFixed(1).replaceAll('.', ',')} s',
@@ -212,7 +228,10 @@ class ScannerStrings {
       ScoreEventType.setsUpdate => 'sets atualizados',
       ScoreEventType.sideSwap => 'troca de lado',
       ScoreEventType.resync => 'ressincronização',
+      ScoreEventType.status => 'estado',
     },
+    statusChange: (uncertain) =>
+        uncertain ? 'por confirmar' : 'confirmado de novo',
     side: (s) => s == BoardSide.left ? 'esq.' : 'dir.',
     tutorial: const [
       (

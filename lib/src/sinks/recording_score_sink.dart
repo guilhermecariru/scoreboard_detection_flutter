@@ -11,9 +11,10 @@ import 'score_sink.dart';
 /// simulation of production.
 ///
 /// Each scanning session gets two files in [directory]:
-/// - `match_<Lisbon date and time>.csv`: one row per change, for a
-///   spreadsheet (see [csvColumns]).
-/// - the same name with `.jsonl`: one line per change with the Lisbon time
+/// - `match_<Lisbon date and time>.csv`: one row per event (a change, or
+///   the score becoming unconfirmed or confirmed again), for a spreadsheet
+///   (see [csvColumns]).
+/// - the same name with `.jsonl`: one line per event with the Lisbon time
 ///   it would be sent and the exact payload.
 ///
 /// Rows are written as they happen, so a match survives the app being
@@ -41,6 +42,8 @@ class RecordingScoreSink implements ScoreSink {
     'detection_delay_ms',
     'confidence',
     'ends_changed',
+    'uncertain',
+    'reverts',
     'session',
   ];
 
@@ -77,6 +80,8 @@ class RecordingScoreSink implements ScoreSink {
         '${event.timing.estimatedLatency.inMilliseconds}',
         event.confidence.toStringAsFixed(2),
         event.mirrored ? 'yes' : 'no',
+        event.uncertain ? 'yes' : 'no',
+        n(event.reverts) ?? '',
         sessionId,
       ];
       _csv!.writeAsStringSync(

@@ -303,6 +303,10 @@ class ScoreboardScannerController extends ChangeNotifier {
   BoardScore? get score =>
       _useTracker ? _tracker.confirmed : _validator.confirmed;
 
+  /// The board no longer shows [score]: it reads as something else
+  /// ([ScoreTracker.uncertain]). Only with the counter reader.
+  bool get scoreUncertain => _useTracker && _tracker.uncertain;
+
   /// Scores waiting to be confirmed, most advanced first.
   List<TrackedScore> get pending => _useTracker
       ? _tracker.pending

@@ -24,7 +24,10 @@ Reports:
   confirmed score on screen was the true score, give or take TOL seconds;
 - points: each true score, shown by the app or missed;
 - wrong updates: scores the app sent that were never true nearby, and how
-  long each stayed on screen;
+  long each stayed on screen (status events, which repeat the score, are
+  left out);
+- unconfirmed: when frames.tsv has the uncertain column, the share of the
+  wrong-score and right-score time the app flagged the score as uncertain;
 - games: whether each game's final score was recorded.
 """
 import json
@@ -169,6 +172,7 @@ def main():
 
     # Shown right: every frame in the match where the truth is known.
     right = wrong = unknown_n = blank = 0
+    flagged = {True: 0, False: 0}
     wrong_runs, cur = [], None
     for f in frames:
         t = int(f[0]) / 1000
@@ -190,6 +194,8 @@ def main():
             else:
                 cur = [t, t, f[3]]
                 wrong_runs.append(cur)
+        if verdict is not None and len(f) > 5 and f[5] == "1":
+            flagged[bool(verdict)] += 1
     known = right + wrong
     print("Match on screen from %s to %s" % (clock(match_from), clock(last)))
     print("  confirmed score right %.1f%% of the time (%d of %d frames; %d frames truth unknown, %d before the first score)" % (
@@ -199,9 +205,13 @@ def main():
     for a, b, s in wrong_runs:
         if b - a >= 2:
             print("    %s  %5.1f s  showed %s" % (clock(a), b - a + 0.1, s))
+    if frames and len(frames[0]) > 5:
+        statuses = sum(1 for e in events if e.get("type") == "status")
+        print("  flagged unconfirmed: %.1f%% of the wrong-score time, %.1f%% of the right-score time; %d status events" % (
+            100 * flagged[False] / max(1, wrong), 100 * flagged[True] / max(1, right), statuses))
 
     # Updates sent.
-    sent = [(e["videoMs"] / 1000, e["type"], e["score"]) for e in events]
+    sent = [(e["videoMs"] / 1000, e["type"], e["score"]) for e in events if e.get("type") != "status"]
     bad = []
     for t, typ, score in sent:
         if t < match_from:

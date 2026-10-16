@@ -9,6 +9,8 @@ ScoreEvent event(
   ScoreEventType type,
   BoardScore score, {
   BoardScore? previous,
+  bool uncertain = false,
+  int? reverts,
 }) => ScoreEvent(
   sequence: sequence,
   type: type,
@@ -18,6 +20,8 @@ ScoreEvent event(
   mirrored: false,
   playerAOnLeft: true,
   confidence: 0.87,
+  uncertain: uncertain,
+  reverts: reverts,
   timing: ScoreTiming(
     changedAfter: DateTime.utc(2026, 10, 3, 17),
     firstSeenAt: DateTime.utc(2026, 10, 3, 17, 0, 0, 100),
@@ -78,14 +82,26 @@ void main() {
       sessionId: 's1',
     );
     sink.add(
-      event(3, ScoreEventType.resync, start, previous: one),
+      event(3, ScoreEventType.correction, start, previous: one, reverts: 2),
+      sessionId: 's1',
+    );
+    sink.add(
+      event(4, ScoreEventType.status, start, previous: start, uncertain: true),
       sessionId: 's1',
     );
 
     final files = RecordingScoreSink.recordings(dir);
     expect(files, hasLength(1));
     final rows = RecordingScoreSink.readRows(files.single);
-    expect(rows.map((r) => r['change']), ['sync', 'point', 'resync']);
+    expect(rows.map((r) => r['change']), [
+      'sync',
+      'point',
+      'correction',
+      'status',
+    ]);
+    expect(rows.map((r) => r['uncertain']), ['no', 'no', 'no', 'yes']);
+    expect(rows.map((r) => r['reverts']), ['', '', '2', '']);
+    expect(rows.last['session'], 's1');
     expect(rows[1]['left_points'], '1');
     expect(rows[1]['side'], 'left');
     expect(rows[1]['previous_board'], '0-0 (0-0)');
@@ -100,8 +116,11 @@ void main() {
         .readAsLinesSync()
         .map((l) => jsonDecode(l) as Map<String, dynamic>)
         .toList();
-    expect(jsonl, hasLength(3));
+    expect(jsonl, hasLength(4));
     expect((jsonl[1]['payload'] as Map)['type'], 'point');
+    expect((jsonl[1]['payload'] as Map)['uncertain'], false);
+    expect((jsonl[2]['payload'] as Map)['reverts'], 2);
+    expect((jsonl[3]['payload'] as Map)['uncertain'], true);
     expect((jsonl[1]['payload'] as Map)['sessionId'], 's1');
     expect(jsonl[1]['sentLisbon'], matches(RegExp(r'[+]0[01]:00$')));
   });

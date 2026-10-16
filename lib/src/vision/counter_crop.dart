@@ -28,8 +28,8 @@ Uint8List counterCrop(
 
 /// Whether glare has washed out a [counterCrop] or [counterCropYuv] crop:
 /// the middle, where the digits are, is an almost even bright patch. The
-/// reader tends to name a digit anyway; such a counter is better left
-/// unread.
+/// reader tends to name a digit anyway; unless it is sure of it
+/// ([washedOutTrust]), such a counter is better left unread.
 ///
 /// The darkest tenth of the middle (a quarter of the crop each way from
 /// the centre) is at least [minDark] and the brightest tenth at most
@@ -58,6 +58,37 @@ bool washedOut(Uint8List crop, {int minDark = 165, int maxContrast = 75}) {
 
   final dark = percentile(0.1), bright = percentile(0.9);
   return dark >= minDark && bright - dark <= maxContrast;
+}
+
+/// A washed-out counter ([washedOut]) is still read when the counter reader
+/// gives one number at least this probability. Chosen on the synthetic
+/// validation crops washedOut flags (939 of 4,287): readings this sure were
+/// right 293 times and wrong 4 times, against 349 and 32 at 0.5. On the
+/// synthetic test crops: 259 right, 2 wrong. On real ABM-CFEA crops it
+/// keeps 16 of the 41 right readings the check used to drop, and lets 1 of
+/// its 5 wrong ones through.
+const washedOutTrust = 0.9;
+
+/// Gives "cannot read" (the last class) to every crop glare has washed out
+/// ([washedOut]) unless the reader gave one number at least
+/// [washedOutTrust]. [probabilities] are the reader's, one list per crop.
+/// Returns how many crops were washed out.
+int dropWashedOut(List<Uint8List> crops, List<Float32List> probabilities) {
+  var washed = 0;
+  for (var i = 0; i < crops.length; i++) {
+    if (!washedOut(crops[i])) continue;
+    washed++;
+    final p = probabilities[i];
+    final unreadable = p.length - 1;
+    var top = 0.0;
+    for (var k = 0; k < unreadable; k++) {
+      if (p[k] > top) top = p[k];
+    }
+    if (top < washedOutTrust) {
+      probabilities[i] = Float32List(p.length)..[unreadable] = 1;
+    }
+  }
+  return washed;
 }
 
 /// [counterCrop] in colour: Y, U and V planes one after the other
