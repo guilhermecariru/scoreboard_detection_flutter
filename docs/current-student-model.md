@@ -9,14 +9,24 @@ has the highest readable synthetic validation accuracy among the three
 students in the archived comparison. This is the evidence behind the
 project's current-best selection; no public scoreboard benchmark is recorded.
 
+**Bundled since 17 October 2026:** the same network fine-tuned so that a
+counter hidden by a player reads as unreadable
+([hidden-counter fine-tune](evaluation/hidden-counter-finetune.md)). The
+architecture, size, input and output are unchanged. The table below lists
+both the original and the fine-tuned artifacts. The training, distillation
+and evaluation sections describe the original student the fine-tune
+started from.
+
 ## Model identity and artifacts
 
 | Property | Current value |
 | --- | --- |
 | Architecture metadata | `arch=repvit`, `width=32`, `grey=false` |
 | Parameters in the training model | 2,636,129, including unfused branches and batch-normalization parameters |
-| Training checkpoint | [student_repvit32.pt](../.ml/models/counters/pod_runs/student_repvit32.pt) |
-| Exported student | [student_repvit32_fp16.tflite](../.ml/models/counters/student_repvit32_fp16.tflite) |
+| Training checkpoint (original) | [student_repvit32.pt](../.ml/models/counters/pod_runs/student_repvit32.pt) |
+| Exported student (original) | [student_repvit32_fp16.tflite](../.ml/models/counters/student_repvit32_fp16.tflite) |
+| Fine-tuned checkpoint (bundled) | [epoch_3.pt](../.ml/models/counters/ft_hidden_b/epoch_3.pt) |
+| Fine-tuned export (bundled) | [student_repvit32_hidden_fp16.tflite](../.ml/models/counters/ft_hidden_b/student_repvit32_hidden_fp16.tflite) |
 | Flutter asset | [counter_reader.tflite](../assets/counter_reader.tflite) |
 | Export size | 5,336,332 bytes / 5.09 MiB |
 | Stored weights | FP16; input and output tensors are FP32 |
@@ -24,13 +34,20 @@ project's current-best selection; no public scoreboard benchmark is recorded.
 | Output | `[4, 41]`, softmax probabilities |
 | Classes | indices 0-39 are counter values; index 40 is unreadable |
 
-The exported student and Flutter asset have identical SHA-256 checksums:
+The fine-tuned export and the Flutter asset have identical SHA-256
+checksums:
+
+```text
+b23858ea3166fd0272469ac281b89392ddeea836653a5400cb87ff488b978d78
+```
+
+The original export, bundled until 17 October 2026, has this checksum:
 
 ```text
 bb7ecf4f24dadcb6d17d298ae28bc6b07ced7f21c189f1779a52a49b3d56f65e
 ```
 
-The training checkpoint's SHA-256 checksum is:
+The original training checkpoint's SHA-256 checksum is:
 
 ```text
 8c1cc64d76c6cbe3365bb56b7a57b7e8e483aded180d9dfb5b8575a0718c0d57

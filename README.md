@@ -26,6 +26,13 @@ recorded comparison: **91.25%**, with **90.91%** on the synthetic test set.
 These are per-counter crop results; confirmed match scores also depend on
 calibration, glare handling and tracking over time.
 
+Since 17 October 2026 the bundled weights are this student fine-tuned to
+answer "unreadable" when a player hides a counter. On the real held-out
+boards ([test sets v2](docs/evaluation/test-sets-v2.md)) it answers
+unreadable on 94.8% of hidden counters (44.0% before) and reads 98.52% of
+visible counters right (98.93% before). See
+[the fine-tune](docs/evaluation/hidden-counter-finetune.md).
+
 See the [current student model documentation](docs/current-student-model.md)
 for the architecture, checkpoints, training and distillation recipe,
 comparisons on real boards, export commands and limitations. The original
