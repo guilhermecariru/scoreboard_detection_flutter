@@ -1,0 +1,50 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep080_03583.png	butterfly_grey	80	yes	0	yes	no	CROP_OFFCENTRE	-	right sets crop centred on 00 pair; neighbour 1 of 11 at left edge and 13 at right; label 0 matches boards
+ep081_03588.png	butterfly_grey	81	yes	0	yes	no	CROP_OFFCENTRE	-	same geometry as ep080; right sets crop fills with neighbouring 11 and 13; model read 1; label 0 matches boards
+ep082_03687.png	butterfly_grey	82	yes	2	unsure	no	CLEAR_MISREAD	-	right points crop clearly 2 (model 3 at 0.24); during board shows 1 while label 2 and after board show 2
+ep083_03691.png	butterfly_grey	83	yes	2	yes	no	CLEAR_MISREAD	-	right points 2 clear in crop and during board; model read 3 at 0.28
+ep084_03697.png	butterfly_grey	84	yes	2	yes	no	CLEAR_MISREAD	-	right points 2 clear in crop and during board; model read 3 at 0.22
+ep085_03828.png	butterfly_grey	85	yes	6,4	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	points crops cut at bottom edge; 6 and 4 readable and match during board; model said unreadable and 1
+ep086_03834.png	butterfly_grey	86	no	-,-,-,-	no	yes	BOARD_LOST	LABEL_WRONG	all four crops show grey texture and no digits; during board clear 6 and 4; points right label 5 while board shows 4 at 3831-3840
+ep087_03842.png	butterfly_grey	87	no	-,-,?	yes	no	BOARD_LOST	OCCLUDED	crops 1 and 3 dark blurred texture with no digits; counter 4 only partial strokes; during board clear 6 1 0 5; network guessed digits
+ep088_03850.png	butterfly_grey	88	yes	6,5	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	6 and 5 sit low in crops and clipped at bottom edge but readable; during board 6 5 1 0 matches labels
+ep089_03854.png	butterfly_grey	89	yes	6,5	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	6 and 5 clipped at bottom edge of crops, still readable; during board 6 5 1 0 matches labels; model unreadable x2
+ep090_03867.png	butterfly_grey	90	yes	6,6	unsure	no	CROP_OFFCENTRE	CLEAR_MISREAD	both 6s clipped at crop bottom but readable; right crop shows 6 while during straightened board shows 5 (label 6)
+ep091_03873.png	butterfly_grey	91	yes	6,6,0	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	6s clipped at bottom edge (counters 1 and 2), sets 0 box clipped at top (counter 4); all readable; during board matches labels
+ep092_03889.png	butterfly_grey	92	yes	6	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	right 6 readable but clipped at crop bottom; counter 1 crop shows 7 while straightened boards show 6 (not WRONG)
+ep093_03981.png	butterfly_grey	93	no	-,-,-,-	no	no	OCCLUDED	LABEL_WRONG	all four crops show a hand or arm over the board; during board clear 10 1 0 7; label 11 leads board 10 by about 3 s; network guessed digits from the hand
+ep094_03984.png	butterfly_grey	94	partly	?,?,?,?	yes	no	CROP_OFFCENTRE	BOARD_LOST	crops sit low: only BUT text and tops of strokes visible, digits cut at top edge; during board 11 1 0 7 matches labels; network guesses from partial strokes
+ep095_04036.png	butterfly_grey	95	yes	1	yes	no	TENS_DIGIT	CROP_OFFCENTRE	sets-left box reads 1 with neighbouring 0 box in crop; network answered 10; during board sets 1 0 matches label
+ep096_04093.png	butterfly_grey	96	yes	0,0,2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	crops clearly show 0, 0 and 2 with neighbouring sets boxes in frame; during labels 1 0 0 2 match; network read 4, 4 and unreadable
+ep097_04101.png	butterfly_grey	97	yes	0,0,2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	points-right 0 and sets 0 and 2 clear in crops with neighbouring boxes and digits in frame; during labels match board; network answered 4 three times
+ep098_04221.png	butterfly_grey	98	partly	4,3,?,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	digits clipped at bottom edge of all four crops and upscaled; 4 and 3 still readable; during board 4 0 2 3 matches labels; network said 1 and 2
+ep099_04228.png	butterfly_grey	99	partly	4,3,?,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	same clipped and upscaled crops as ep098; digits cut at bottom edge; during board 4 0 2 3 matches labels
+ep100_04239.png	butterfly_grey	100	partly	4,4,?,2	unsure	no	CROP_OFFCENTRE	-	counter 2 crop shows the left 4 again; right points is 3 on straightened and phone pictures but label and crop say 4; digits clipped at bottom
+ep101_04327.png	butterfly_grey	101	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	sets-right 2 clearly visible in centre; sets-left 0 box and points 5 card at the edges; during board 7 0 2 5 matches labels; model unreadable at 0.27
+ep102_04341.png	butterfly_grey	102	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	same geometry as ep101; sets-right 2 clearly visible in centre; during board 7 0 2 5 matches labels; model unreadable at 0.24
+ep103_04347.png	butterfly_grey	103	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	same geometry as ep101; sets-right 2 clearly visible in centre; during board 7 0 2 5 matches labels; model unreadable at 0.26
+ep104_04391.png	butterfly_grey	104	partly	8,6,?,2	yes	no	CROP_OFFCENTRE	OCCLUDED	digits clipped at crop bottom so top halves look like 0; dark diagonal object crosses sets-left box in during board; labels 8 6 0 2 match board
+ep105_04411.png	butterfly_grey	105	partly	9,6,?,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	digits clipped at crop bottom so top loops read as 0 and 2; during board 9 0 2 6 matches labels
+ep106_04417.png	butterfly_grey	106	partly	10,6,?,2	unsure	no	CROP_OFFCENTRE	TENS_DIGIT	counter 1 crop shows 10 but straightened boards show 9 (label 10); digits clipped at crop bottom; network read 1 for 10 and 0 for 2
+ep107_04454.png	butterfly_grey	107	no	-,-,-,-	unsure	no	BOARD_LOST	BLUR_LOWRES	crops show smooth blurred grey surface with no digits; during board 10 0 2 7 while labels say 11 7 0 2; 11 only shows at 4461; network guessed 2 for a blank crop
+ep108_04554.png	butterfly_grey	108	yes	0,2	yes	no	CLEAR_MISREAD	-	points-right 0 and sets-left 2 clear in their crops; straightened boards show only the sets boxes; labels match crops; network said unreadable and 0
+ep109_04568.png	butterfly_grey	109	yes	0,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	crops zoomed and blurry, 2 clipped at top edge; 0 and 2 still readable; during board 1 0 2 1 matches labels; network unreadable twice
+ep110_04602.png	butterfly_grey	110	partly	2,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	2s in both WRONG crops clipped at bottom edge and blurred; labels 2 and sets 2 match board; network read 0 and 3
+ep111_04605.png	butterfly_grey	111	partly	2,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	same clipped and blurred 2s as ep110; labels 2 1 2 1 match board at 4608; network read 0 twice
+ep112_04621.png	butterfly_grey	112	partly	3,2	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	3 and sets 2 clipped at bottom edge so lower bowls missing; during board 3 2 1 1 matches labels; network read 2 and 0
+ep113_04641.png	butterfly_grey	113	yes	2	unsure	no	CLEAR_MISREAD	-	points-right crop clearly 2 (model 4 at 0.19); straightened boards show 1 at 4638-4644 while label and crop say 2
+ep114_04657.png	butterfly_grey	114	yes	2	yes	no	CLEAR_MISREAD	-	2 clear in crop and during/after boards; model read 4 at 0.20; left crop shows 4 while straightened boards show 3
+ep115_04661.png	butterfly_grey	115	partly	2	yes	no	CROP_OFFCENTRE	-	counter 1 crop is shifted right and shows the sets-left 2 box; points 4 lies outside the crop; during board 4 2 1 2 matches labels
+ep116_04671.png	butterfly_grey	116	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	sets-left 2 clear in centre of crop; neighbouring 4 stroke at left edge; during board has a dark object on the right side; network unreadable at 0.25
+ep117_04786.png	butterfly_grey	117	partly	7,3	unsure	no	CROP_OFFCENTRE	-	counter 1 crop clearly 7 but straightened and phone pictures show 6 (label 7); both digits clipped at bottom edge of crops; 3 read as 2 when cut
+ep118_04796.png	butterfly_grey	118	partly	7,3	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	7 and 3 clipped at bottom edge of crops and blurred; straightened board 7 2 1 3 matches labels; network read 1 and 2
+ep119_04801.png	butterfly_grey	119	partly	7,3	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	same clipped and blurred 7 and 3 as ep118; straightened board 7 2 1 3 matches labels; network read 1 and 2
+ep120_04818.png	butterfly_grey	120	partly	8,3	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	8 and 3 clipped at crop bottom so the top loop of the 8 reads as 0; straightened board 8 2 1 3 matches labels; network said 0 and 2
+ep121_04825.png	butterfly_grey	121	partly	8,4	unsure	no	CROP_OFFCENTRE	-	8 and 4 clipped at crop bottom; crop and label say 4 while straightened and phone pictures show 3; 8 top loop read as 0
+ep122_04836.png	butterfly_grey	122	partly	8,4	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	8 and 4 clipped at crop bottom (8 top loop reads as 0); straightened board 8 2 1 4 matches labels; network read 0 and unreadable
+ep123_04848.png	butterfly_grey	123	yes	9	no	yes	LABEL_WRONG	-	label 1 for points left matches neither board (8 in straightened and phone pictures) nor crop (clear 9); network 9 is what the crop shows
+ep124_04851.png	butterfly_grey	124	yes	9	no	yes	LABEL_WRONG	-	label 1 for points left vs board 8 (straightened and phone pictures) and crop 9; network 9 is what the crop shows; a hand or arm enters frame by 4856
+ep125_04883.png	butterfly_grey	125	partly	?,-,?,?	unsure	yes	CROP_OFFCENTRE	-	crops sit too low: only bottoms of digits and dark background visible; during and after boards show 9 2 1 5 while label says 10
+ep126_04889.png	butterfly_grey	126	partly	10,5,2	unsure	no	CROP_OFFCENTRE	TENS_DIGIT	counter 1 crop clearly shows 10 but network said unreadable; 5 and 2 clipped at crop bottom; during board still 9 while label and crop say 10 (board 10 by 4892)
+ep127_04908.png	butterfly_grey	127	partly	10,6	yes	no	CROP_OFFCENTRE	TENS_DIGIT	10 and 6 cut at crop bottom with lower halves missing; during board 10 2 1 6 matches labels; network unreadable and 2
+ep128_04914.png	butterfly_grey	128	partly	10,6,2	yes	no	CROP_OFFCENTRE	TENS_DIGIT	10, 6 and 2 cut at crop bottom with lower halves missing; during board 10 2 1 6 matches labels; network unreadable, 2 and 0

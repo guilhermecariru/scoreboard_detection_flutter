@@ -1,0 +1,51 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep030_00889.png	butterfly_grey	30	no	-,-,-,-	yes	no	BOARD_LOST	-	Crops show cloth and lower board edge, no digits; during board reads 6, 0 2, 11, matching labels.
+ep031_00895.png	butterfly_grey	31	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	Right sets card reads clearly 2 in crop and during board; neighbouring digits fill the crop.
+ep032_00911.png	butterfly_grey	32	no	2,1?,2	yes	no	CROP_OFFCENTRE	BOARD_LOST	Crops show right sets card 2 and a stray 1, not the points counters; counter 2 read 1 confidently.
+ep033_01049.png	butterfly_grey	33	yes	0	no	yes	LABEL_WRONG	-	Both points cards read 0 0 in crop and during board; label 1 for counter 1 not shown.
+ep034_01054.png	butterfly_grey	34	yes	0	no	yes	LABEL_WRONG	-	Same as ep033: both cards read 0 0 in crop and board for frames 1051-1066; label 1 persists.
+ep035_01066.png	butterfly_grey	35	yes	0	no	yes	LABEL_WRONG	-	Both cards read 0 0 in crop and board; label 1 wrong; app footage also shows 0-0.
+ep036_01075.png	butterfly_grey	36	yes	0	no	yes	LABEL_WRONG	-	Both cards read 0 0 in crop and board across frames 1072-1088; label 1 for counter 1 unsupported.
+ep037_01190.png	butterfly_grey	37	no	2	yes	yes	CROP_OFFCENTRE	-	Crop shows left points 2 and sets 0 0, not right points; right 2 clearly visible on board.
+ep038_01273.png	butterfly_grey	38	partly	3?,7?	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	Both digits cut at crop bottom edge; top parts read 3 and 7, network said 2 and 1.
+ep039_01297.png	butterfly_grey	39	partly	5?	yes	unsure	CROP_OFFCENTRE	-	Top of 5 visible, bottom bowl cut off at crop bottom edge; 0 card neighbours it.
+ep040_01344.png	butterfly_grey	40	partly	8,8	unsure	no	CROP_OFFCENTRE	-	Both 8s cut at crop bottom edge; during board shows left 7 but 3s-after shows 8 (label may lead flip).
+ep041_01347.png	butterfly_grey	41	partly	8?,0?	yes	unsure	OCCLUDED	-	A diagonal grey object (likely hand or arm) covers lower digits; during board labels match.
+ep042_01356.png	butterfly_grey	42	partly	8?,8?	yes	no	CROP_OFFCENTRE	CLEAR_MISREAD	Both 8s cut at crop bottom edge; top loops and waist read 8, network said unreadable and 0.
+ep043_01882.png	butterfly_grey	43	yes	9,7	yes	no	CROP_OFFCENTRE	-	Network answers match the neighbouring sets cards (0 and 1); the points digits 9 and 7 are clear.
+ep044_01920.png	butterfly_grey	44	partly	-,9,?	yes	no	OCCLUDED	CROP_OFFCENTRE	Hand or arm covers the counters in three crops; during board reads 9 0 1 8, labels match.
+ep045_01946.png	butterfly_grey	45	yes	0,1	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Sets digits 0 and 1 are visible and centred in their crops; network said unreadable for both.
+ep046_01956.png	butterfly_grey	46	yes	0,1	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Same as ep045: sets 0 and 1 visible and centred in their crops; network said unreadable for both.
+ep047_01960.png	butterfly_grey	47	partly	-	yes	yes	OCCLUDED	-	Dark wedge covers counter 2 in crop, 8 hidden; during board shows 8, grey object at bottom left.
+ep048_01967.png	butterfly_grey	48	partly	1?,1	yes	yes	CROP_OFFCENTRE	-	Crops 1 and 3 shifted right onto the sets 1 card; 9 and 0 missing or cut.
+ep049_01980.png	butterfly_grey	49	no	-,-,8?	yes	no	BOARD_LOST	CROP_OFFCENTRE	Crops 1, 3 and 4 show dark area and card edges only; during board reads 9 0 1 8.
+ep050_02046.png	butterfly_grey	50	no	-,-,-,-	yes	no	BOARD_LOST	-	All four crops show a dark object and white edges, no digits; during board reads 11 0 1 9.
+ep051_02058.png	butterfly_grey	51	yes	11,0,?	yes	no	TENS_DIGIT	CLEAR_MISREAD	Points 11 read as 1; sets 0 clear but read unreadable; sets 1 cut at crop top.
+ep052_02082.png	butterfly_grey	52	no	-,-	yes	no	OCCLUDED	-	Grey object (hand or sleeve) covers counters 2 and 4; during board reads 11 0 1 9.
+ep053_02148.png	butterfly_grey	53	yes	0	yes	no	CLEAR_MISREAD	-	Left points 0 clearly visible and centred in crop and during board; network said unreadable.
+ep054_02159.png	butterfly_grey	54	yes	0	yes	no	CLEAR_MISREAD	-	Left points 0 clearly visible in crop and during board; network said unreadable.
+ep055_02163.png	butterfly_grey	55	yes	0	yes	no	CLEAR_MISREAD	-	Left points 0 visible in crop and during board, bottom edge near cut; network said unreadable.
+ep056_02174.png	butterfly_grey	56	yes	0	yes	no	CLEAR_MISREAD	-	Left points 0 clearly visible in crop and during board; network said unreadable.
+ep057_02185.png	butterfly_grey	57	yes	0,3	unsure	no	CLEAR_MISREAD	-	Crop 2 shows 3 (during board 2, 3s-after 3; label 3 may lead); left 0 visible but read unreadable.
+ep058_02200.png	butterfly_grey	58	yes	0	yes	no	CLEAR_MISREAD	-	Left points 0 clearly visible in crop and during board; network said unreadable.
+ep059_02334.png	butterfly_grey	59	yes	1	yes	no	CLEAR_MISREAD	OCCLUDED	Right sets 1 is readable in crop, with a hand or towel edge beside it; during board labels match.
+ep060_02433.png	butterfly_grey	60	yes	10	yes	no	TENS_DIGIT	-	Right points 10 fully visible in crop and board; network read only the units digit 0.
+ep061_02564.png	butterfly_grey	61	partly	0?,-,-,-	yes	unsure	OCCLUDED	-	Crops 2-4 show grey object (hand or towel) over counters; during board still clear, labels match.
+ep062_02572.png	butterfly_grey	62	partly	-,-,-	yes	no	OCCLUDED	-	Grey object covers crops 1, 3 and 4; right points 0 clear in crop 2; during board clear.
+ep063_02576.png	butterfly_grey	63	no	0	yes	yes	CROP_OFFCENTRE	-	Crop 2 shows left 0 and sets 2 1, not the right 0 which is clear on the board.
+ep064_02629.png	butterfly_grey	64	no	-	yes	yes	OCCLUDED	-	Round grey object (hand or towel) covers the right points counter in crop 2; during board reads 1.
+ep065_02711.png	butterfly_grey	65	no	-,-	yes	no	BOARD_LOST	CROP_OFFCENTRE	Crops 3 and 4 show the FAV logo, not the sets cards; crops sit low on the board.
+ep066_02896.png	butterfly_grey	66	no	2 1	yes	yes	CROP_OFFCENTRE	-	Crop shifted right onto sets 2 1; left 11 missing; during board reads 11 6 2 1.
+ep067_02904.png	butterfly_grey	67	no	-,-,-,-	yes	no	OCCLUDED	-	Arm or sleeve covers the whole board; no digits in any crop; 3s-after board reads 11 6 2 1.
+ep068_03257.png	butterfly_grey	68	yes	4	yes	no	CLEAR_MISREAD	-	Right points 4 clear and centred in crop and during board; network read 1.
+ep069_03261.png	butterfly_grey	69	yes	4	yes	no	CLEAR_MISREAD	-	Right points 4 clear in crop and during board, labels match; network read 1.
+ep070_03340.png	butterfly_grey	70	yes	7	yes	no	CLEAR_MISREAD	-	Right points 7 clear in crop and during board; network read 1.
+ep071_03347.png	butterfly_grey	71	yes	7	yes	no	CLEAR_MISREAD	-	Same as ep070: right points 7 clear in crop and during board; network read 1.
+ep072_03403.png	butterfly_grey	72	yes	0	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Sets right 0 visible in crop and during board; network said unreadable (same in neighbouring frames).
+ep073_03501.png	butterfly_grey	73	partly	1?,0?	no	unsure	CROP_OFFCENTRE	LABEL_WRONG	Board shows 10 (label 11 leads flip); digits cut at crop bottom, sets 0 cut in crop 4.
+ep074_03539.png	butterfly_grey	74	partly	1?,-,1?,-	yes	no	OCCLUDED	CROP_OFFCENTRE	Dark object (sleeve or hand) fills crops 2-4; crop 1 cuts off first 1 of 11; board clear.
+ep075_03550.png	butterfly_grey	75	no	-,-,-,-	yes	no	BOARD_LOST	OCCLUDED	All four crops show dark diagonal object and no digits; straightened board is clear, labels match.
+ep076_03553.png	butterfly_grey	76	no	-,-,-,-	yes	no	OCCLUDED	-	Hand and sleeve fill all four crops; 3s-after board fully covered; during board labels match.
+ep077_03563.png	butterfly_grey	77	yes	13	yes	no	CLEAR_MISREAD	-	Right points 13 visible and centred in crop; during board shows 13; network read 12.
+ep078_03574.png	butterfly_grey	78	yes	0	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	Sets right 0 clear and centred; left points 1 at crop edge; network read 1.
+ep079_03579.png	butterfly_grey	79	no	-,-,-,-	yes	yes	BOARD_LOST	CROP_OFFCENTRE	Crops sit below the counters, showing BUTTERFLY letters and cloth; during board clear, labels match.

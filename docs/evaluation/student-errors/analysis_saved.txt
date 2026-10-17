@@ -1,0 +1,515 @@
+
+=== abm: 3145 crops, 3145 readable, 0 unreadable
+  cut 0.00: right  95.04%  wrong  3.31% ( 104)  not read  1.65%
+  cut 0.50: right  94.31%  wrong  2.83% (  89)  not read  2.86%
+  cut 0.70: right  93.80%  wrong  2.45% (  77)  not read  3.75%
+  cut 0.80: right  93.04%  wrong  2.26% (  71)  not read  4.71%
+  cut 0.90: right  90.17%  wrong  1.65% (  52)  not read  8.17%
+  cut 0.95: right  82.35%  wrong  0.99% (  31)  not read 16.66%
+  washedOut flags 70 crops (2.23%): of those, readable labels 70, model right on 41, wrong 5
+  with washedOut: right  93.74%  wrong  3.15% (99)  not read  3.12%
+  top confusions (true->pred: count, mean conf):
+      7 -> 1     22  conf 0.68
+      0 -> 1     19  conf 0.89
+      0 -> 7     18  conf 0.96
+      0 -> 11    14  conf 0.92
+      0 -> U     12  conf 0.58
+      4 -> U     12  conf 0.79
+      8 -> U     11  conf 0.60
+      5 -> 3      6  conf 0.63
+      9 -> U      5  conf 0.52
+      0 -> 6      5  conf 0.96
+      5 -> U      4  conf 0.51
+      0 -> 9      4  conf 0.94
+     11 -> 1      3  conf 0.46
+      7 -> U      2  conf 0.71
+      6 -> U      2  conf 0.61
+      4 -> 1      2  conf 0.62
+      0 -> 8      2  conf 0.97
+      3 -> 5      2  conf 0.96
+      2 -> U      1  conf 0.97
+     11 -> U      1  conf 0.95
+      9 -> 1      1  conf 0.49
+     10 -> U      1  conf 0.62
+      2 -> 0      1  conf 0.19
+      6 -> 0      1  conf 0.42
+     10 -> 16     1  conf 0.36
+  readable error families: {'single digit swapped': 66, 'readable -> unreadable': 52, 'off by one (flip?)': 19, 'single digit read as other two-digit': 14, 'two-digit lost its tens (e.g. 11->1)': 3, 'two-digit, units wrong': 1, 'two-digit read as other single digit': 1}
+  role points: readable 3145, right 95.04%, wrong 104, not read 52
+  by true value: value n right% wrong notread
+      0  1030  92.82%   62   12
+      1   126 100.00%    0    0
+      2   173  98.84%    1    1
+      3   250  98.80%    3    0
+      4   242  94.21%    2   12
+      5   233  95.71%    6    4
+      6   199  98.49%    1    2
+      7   171  85.96%   22    2
+      8   222  95.05%    0   11
+      9   186  96.24%    2    5
+     10   163  98.16%    2    1
+     11    61  93.44%    3    1
+     12    79  98.73%    0    1
+     13    10 100.00%    0    0
+  confidence of wrong numbers: <.5 15 | .5-.7 12 | .7-.8 6 | .8-.9 19 | .9-.95 21 | .95-.99 31 | >=.99 0
+  error seconds 121 in 51 episodes; episode length: 1s 29, 2-5s 19, 6-30s 3, >30s 0
+     3726- 3744 ( 19s)  34 errors [(('0', '1'), 17), (('0', '7'), 17)]
+     5804- 5810 (  7s)   6 errors [(('5', 'U'), 3), (('5', '3'), 3)]
+     5842- 5845 (  4s)   4 errors [(('8', 'U'), 4)]
+     5856- 5860 (  5s)   5 errors [(('9', 'U'), 5)]
+     6792- 6798 (  7s)   7 errors [(('4', 'U'), 6), (('4', '1'), 1)]
+     6809- 6813 (  5s)   5 errors [(('4', 'U'), 5)]
+     6930- 6933 (  4s)   4 errors [(('7', '1'), 4)]
+     6947- 6951 (  5s)   4 errors [(('8', 'U'), 4)]
+     9838- 9842 (  5s)  10 errors [(('0', '11'), 5), (('0', '6'), 5)]
+    12322-12326 (  5s)   4 errors [(('7', '1'), 4)]
+    12330-12333 (  4s)   4 errors [(('7', '1'), 4)]
+    13094-13098 (  5s)   4 errors [(('7', '1'), 4)]
+
+=== abm_clean: 2235 crops, 2235 readable, 0 unreadable
+  cut 0.00: right  96.24%  wrong  1.92% (  43)  not read  1.83%
+  cut 0.50: right  95.21%  wrong  1.25% (  28)  not read  3.53%
+  cut 0.70: right  94.50%  wrong  0.72% (  16)  not read  4.79%
+  cut 0.80: right  93.42%  wrong  0.45% (  10)  not read  6.13%
+  cut 0.90: right  89.40%  wrong  0.36% (   8)  not read 10.25%
+  cut 0.95: right  78.61%  wrong  0.18% (   4)  not read 21.21%
+  washedOut flags 58 crops (2.60%): of those, readable labels 58, model right on 31, wrong 5
+  with washedOut: right  94.85%  wrong  1.70% (38)  not read  3.45%
+  top confusions (true->pred: count, mean conf):
+      7 -> 1     22  conf 0.68
+      4 -> U     12  conf 0.79
+      8 -> U     11  conf 0.60
+      5 -> 3      6  conf 0.63
+      9 -> U      5  conf 0.52
+      5 -> U      4  conf 0.51
+     11 -> 1      3  conf 0.46
+      7 -> U      2  conf 0.71
+      6 -> U      2  conf 0.61
+      4 -> 1      2  conf 0.62
+      3 -> 5      2  conf 0.96
+      0 -> U      1  conf 0.96
+      2 -> U      1  conf 0.97
+     11 -> U      1  conf 0.95
+      9 -> 1      1  conf 0.49
+      0 -> 7      1  conf 0.86
+     10 -> U      1  conf 0.62
+      2 -> 0      1  conf 0.19
+      6 -> 0      1  conf 0.42
+     10 -> 16     1  conf 0.36
+      3 -> 7      1  conf 0.42
+      9 -> 5      1  conf 0.57
+     10 -> 1      1  conf 0.24
+     12 -> U      1  conf 0.97
+  readable error families: {'readable -> unreadable': 41, 'single digit swapped': 38, 'two-digit lost its tens (e.g. 11->1)': 3, 'two-digit, units wrong': 1, 'two-digit read as other single digit': 1}
+  role points: readable 2235, right 96.24%, wrong 43, not read 41
+  by true value: value n right% wrong notread
+      0   120  98.33%    1    1
+      1   126 100.00%    0    0
+      2   173  98.84%    1    1
+      3   250  98.80%    3    0
+      4   242  94.21%    2   12
+      5   233  95.71%    6    4
+      6   199  98.49%    1    2
+      7   171  85.96%   22    2
+      8   222  95.05%    0   11
+      9   186  96.24%    2    5
+     10   163  98.16%    2    1
+     11    61  93.44%    3    1
+     12    79  98.73%    0    1
+     13    10 100.00%    0    0
+  confidence of wrong numbers: <.5 15 | .5-.7 12 | .7-.8 6 | .8-.9 2 | .9-.95 4 | .95-.99 4 | >=.99 0
+  error seconds 80 in 37 episodes; episode length: 1s 22, 2-5s 13, 6-30s 2, >30s 0
+     4874- 4876 (  3s)   2 errors [(('7', '1'), 2)]
+     5118- 5120 (  3s)   3 errors [(('11', '1'), 3)]
+     5804- 5810 (  7s)   6 errors [(('5', 'U'), 3), (('5', '3'), 3)]
+     5842- 5845 (  4s)   4 errors [(('8', 'U'), 4)]
+     5856- 5860 (  5s)   5 errors [(('9', 'U'), 5)]
+     6792- 6798 (  7s)   7 errors [(('4', 'U'), 6), (('4', '1'), 1)]
+     6809- 6813 (  5s)   5 errors [(('4', 'U'), 5)]
+     6930- 6933 (  4s)   4 errors [(('7', '1'), 4)]
+     6947- 6951 (  5s)   4 errors [(('8', 'U'), 4)]
+    12322-12326 (  5s)   4 errors [(('7', '1'), 4)]
+    12330-12333 (  4s)   4 errors [(('7', '1'), 4)]
+    13094-13098 (  5s)   4 errors [(('7', '1'), 4)]
+
+=== butterfly_grey: 9120 crops, 9120 readable, 0 unreadable
+  cut 0.00: right  93.16%  wrong  2.94% ( 268)  not read  3.90%
+  cut 0.50: right  91.39%  wrong  1.13% ( 103)  not read  7.48%
+  cut 0.70: right  90.29%  wrong  0.77% (  70)  not read  8.95%
+  cut 0.80: right  89.12%  wrong  0.61% (  56)  not read 10.26%
+  cut 0.90: right  87.35%  wrong  0.54% (  49)  not read 12.12%
+  cut 0.95: right  64.81%  wrong  0.45% (  41)  not read 34.74%
+  washedOut flags 12 crops (0.13%): of those, readable labels 12, model right on 0, wrong 0
+  with washedOut: right  93.16%  wrong  2.94% (268)  not read  3.90%
+  top confusions (true->pred: count, mean conf):
+      0 -> U    130  conf 0.64
+      1 -> U     58  conf 0.72
+      5 -> U     37  conf 0.76
+      1 -> 0     35  conf 0.94
+      2 -> 0     32  conf 0.29
+      0 -> 1     26  conf 0.43
+      7 -> U     25  conf 0.89
+     11 -> U     24  conf 0.82
+      2 -> U     22  conf 0.60
+      6 -> U     21  conf 0.59
+      3 -> 2     20  conf 0.63
+      2 -> 1     13  conf 0.30
+      8 -> 0     12  conf 0.64
+      4 -> 1     12  conf 0.48
+      2 -> 3     11  conf 0.23
+      8 -> U     10  conf 0.58
+     11 -> 1      9  conf 0.51
+      7 -> 1      9  conf 0.40
+      0 -> 4      7  conf 0.38
+      4 -> U      7  conf 0.56
+      9 -> U      7  conf 0.73
+      2 -> 4      7  conf 0.38
+      3 -> U      6  conf 0.93
+     10 -> U      6  conf 0.63
+      0 -> 2      5  conf 0.37
+  readable error families: {'readable -> unreadable': 356, 'single digit swapped': 122, 'off by one (flip?)': 111, 'two-digit lost its tens (e.g. 11->1)': 10, 'two-digit, units wrong': 9, 'two-digit read as other single digit': 8, 'single digit read as other two-digit': 6, 'single digit gained a tens (e.g. 1->11)': 2}
+  role points: readable 4646, right 92.08%, wrong 177, not read 191
+  role sets: readable 4474, right 94.28%, wrong 91, not read 165
+  by true value: value n right% wrong notread
+      0  2221  92.21%   43  130
+      1  2185  95.10%   49   58
+      2  1361  93.61%   65   22
+      3   593  95.45%   21    6
+      4   287  92.33%   15    7
+      5   432  90.28%    5   37
+      6   477  93.29%   11   21
+      7   318  88.68%   11   25
+      8   380  93.68%   14   10
+      9   256  94.53%    7    7
+     10   203  94.58%    5    6
+     11   352  88.64%   16   24
+     12    14 100.00%    0    0
+     13    41  78.05%    6    3
+  confidence of wrong numbers: <.5 165 | .5-.7 33 | .7-.8 14 | .8-.9 7 | .9-.95 8 | .95-.99 41 | >=.99 0
+  error seconds 279 in 129 episodes; episode length: 1s 69, 2-5s 49, 6-30s 11, >30s 0
+        6-   14 (  9s)  10 errors [(('0', 'U'), 8), (('0', '8'), 2)]
+       27-   31 (  5s)   7 errors [(('0', 'U'), 6), (('0', '2'), 1)]
+       82-   88 (  7s)  12 errors [(('0', 'U'), 7), (('0', '1'), 4), (('0', '4'), 1)]
+      332-  338 (  7s)  19 errors [(('5', 'U'), 4), (('3', 'U'), 4), (('0', 'U'), 4)]
+      474-  479 (  6s)  16 errors [(('9', 'U'), 4), (('7', 'U'), 4), (('1', 'U'), 4)]
+      522-  527 (  6s)  20 errors [(('11', 'U'), 5), (('7', 'U'), 5), (('0', 'U'), 5)]
+      872-  881 ( 10s)  10 errors [(('2', '1'), 7), (('10', '19'), 3)]
+     1054- 1063 ( 10s)  10 errors [(('1', '0'), 10)]
+     1066- 1072 (  7s)   7 errors [(('1', '0'), 7)]
+     1075- 1085 ( 11s)  11 errors [(('1', '0'), 11)]
+     4605- 4611 (  7s)  14 errors [(('2', '0'), 11), (('2', '5'), 2), (('2', '3'), 1)]
+     4621- 4630 ( 10s)  14 errors [(('3', '2'), 7), (('2', '0'), 6), (('2', '3'), 1)]
+
+=== test: 4200 crops, 2844 readable, 1356 unreadable
+  cut 0.00: right  92.51%  wrong  2.22% (  63)  not read  5.27%  | unreadable guessed  5.46% (74)
+  cut 0.50: right  91.70%  wrong  1.55% (  44)  not read  6.75%  | unreadable guessed  4.79% (65)
+  cut 0.70: right  89.56%  wrong  1.02% (  29)  not read  9.42%  | unreadable guessed  2.43% (33)
+  cut 0.80: right  88.47%  wrong  0.56% (  16)  not read 10.97%  | unreadable guessed  1.18% (16)
+  cut 0.90: right  84.85%  wrong  0.25% (   7)  not read 14.91%  | unreadable guessed  0.59% (8)
+  cut 0.95: right  63.57%  wrong  0.07% (   2)  not read 36.36%  | unreadable guessed  0.15% (2)
+  washedOut flags 795 crops (18.93%): of those, readable labels 350, model right on 304, wrong 15
+  with washedOut: right  81.82%  wrong  1.69% (48)  not read 16.49%
+  top confusions (true->pred: count, mean conf):
+      3 -> U     20  conf 0.69
+      1 -> U     18  conf 0.71
+      2 -> U     17  conf 0.70
+      0 -> U     13  conf 0.59
+      4 -> U     13  conf 0.75
+      U -> 2     11  conf 0.64
+      U -> 1     10  conf 0.68
+      U -> 3      8  conf 0.68
+      U -> 0      7  conf 0.65
+     16 -> U      5  conf 0.70
+     10 -> U      5  conf 0.79
+      U -> 4      5  conf 0.68
+      8 -> U      5  conf 0.81
+     21 -> U      5  conf 0.68
+      7 -> U      5  conf 0.84
+     28 -> U      4  conf 0.55
+      5 -> U      4  conf 0.87
+     24 -> U      4  conf 0.72
+      1 -> 2      3  conf 0.65
+     13 -> U      3  conf 0.59
+     11 -> U      3  conf 0.54
+     27 -> U      3  conf 0.58
+      1 -> 7      3  conf 0.78
+     20 -> U      3  conf 0.57
+      U -> 27     3  conf 0.50
+  readable error families: {'readable -> unreadable': 150, 'two-digit, units wrong': 27, 'off by one (flip?)': 12, 'single digit swapped': 9, 'two-digit, tens wrong': 8, 'single digit read as other two-digit': 2, 'two-digit lost its tens (e.g. 11->1)': 2, 'two-digit read as other single digit': 2, 'single digit gained a tens (e.g. 1->11)': 1}
+  role points: readable 1902, right 93.11%, wrong 47, not read 84
+  role sets: readable 942, right 91.30%, wrong 16, not read 66
+  by true value: value n right% wrong notread
+      0   224  92.86%    3   13
+      1   255  89.80%    8   18
+      2   267  92.51%    3   17
+      3   263  90.11%    6   20
+      4   256  94.14%    2   13
+      5    50  92.00%    0    4
+      6    54  94.44%    1    2
+      7    78  93.59%    0    5
+      8    68  91.18%    1    5
+      9    59  96.61%    0    2
+     10    60  86.67%    3    5
+     11    62  91.94%    2    3
+     12    53  94.34%    2    1
+     13    66  89.39%    4    3
+     14    66  96.97%    0    2
+     15    55  98.18%    0    1
+     16    53  88.68%    1    5
+     17    43  97.67%    0    1
+     18    66  93.94%    3    1
+     19    63  87.30%    6    2
+     20    69  91.30%    3    3
+     21    56  91.07%    0    5
+     22    69  91.30%    4    2
+     23    60  95.00%    2    1
+     24    52  88.46%    2    4
+     25    68  94.12%    2    2
+     26    70 100.00%    0    0
+     27    63  92.06%    2    3
+     28    62  90.32%    2    4
+     29    52 100.00%    0    0
+     30    62  93.55%    1    3
+      U  1356  94.54%   74    0
+  confidence of wrong numbers: <.5 19 | .5-.7 15 | .7-.8 13 | .8-.9 9 | .9-.95 5 | .95-.99 2 | >=.99 0
+
+=== val: 4287 crops, 2860 readable, 1427 unreadable
+  cut 0.00: right  91.75%  wrong  2.76% (  79)  not read  5.49%  | unreadable guessed  6.10% (87)
+  cut 0.50: right  90.91%  wrong  1.85% (  53)  not read  7.24%  | unreadable guessed  5.68% (81)
+  cut 0.70: right  88.67%  wrong  1.12% (  32)  not read 10.21%  | unreadable guessed  3.78% (54)
+  cut 0.80: right  86.68%  wrong  0.80% (  23)  not read 12.52%  | unreadable guessed  2.94% (42)
+  cut 0.90: right  83.57%  wrong  0.35% (  10)  not read 16.08%  | unreadable guessed  1.05% (15)
+  cut 0.95: right  62.73%  wrong  0.10% (   3)  not read 37.17%  | unreadable guessed  0.42% (6)
+  washedOut flags 939 crops (21.90%): of those, readable labels 417, model right on 353, wrong 17
+  with washedOut: right  79.41%  wrong  2.17% (62)  not read 18.43%
+  top confusions (true->pred: count, mean conf):
+      1 -> U     29  conf 0.69
+      4 -> U     22  conf 0.69
+      U -> 3     18  conf 0.74
+      2 -> U     17  conf 0.70
+      U -> 1     16  conf 0.75
+      3 -> U     16  conf 0.74
+      U -> 2      7  conf 0.85
+      U -> 4      7  conf 0.62
+     15 -> U      7  conf 0.62
+      0 -> U      7  conf 0.72
+      2 -> 1      5  conf 0.78
+     21 -> U      5  conf 0.66
+     11 -> U      4  conf 0.80
+     14 -> U      4  conf 0.76
+     28 -> U      4  conf 0.76
+      U -> 28     4  conf 0.70
+     24 -> U      4  conf 0.64
+      8 -> U      4  conf 0.71
+      1 -> 7      4  conf 0.78
+      U -> 0      4  conf 0.85
+     12 -> U      3  conf 0.73
+      U -> 27     3  conf 0.77
+      1 -> 0      3  conf 0.71
+     10 -> U      3  conf 0.69
+     23 -> U      3  conf 0.60
+  readable error families: {'readable -> unreadable': 157, 'single digit swapped': 24, 'two-digit, units wrong': 15, 'off by one (flip?)': 12, 'two-digit read as other single digit': 11, 'two-digit lost its tens (e.g. 11->1)': 7, 'two-digit, tens wrong': 5, 'single digit gained a tens (e.g. 1->11)': 4, 'single digit read as other two-digit': 1}
+  role points: readable 1913, right 92.52%, wrong 60, not read 83
+  role sets: readable 947, right 90.18%, wrong 19, not read 74
+  by true value: value n right% wrong notread
+      0   230  96.09%    2    7
+      1   260  83.85%   13   29
+      2   268  91.04%    7   17
+      3   257  92.61%    3   16
+      4   272  90.81%    3   22
+      5    61  95.08%    1    2
+      6    68  97.06%    0    2
+      7    83  93.98%    3    2
+      8    76  90.79%    3    4
+      9    55  98.18%    1    0
+     10    52  92.31%    1    3
+     11    57  84.21%    5    4
+     12    69  89.86%    4    3
+     13    60  95.00%    2    1
+     14    69  89.86%    3    4
+     15    71  84.51%    4    7
+     16    72  94.44%    2    2
+     17    64  96.88%    1    1
+     18    67  94.03%    2    2
+     19    44  90.91%    2    2
+     20    62  91.94%    3    2
+     21    60  88.33%    2    5
+     22    52  96.15%    1    1
+     23    75  93.33%    2    3
+     24    48  89.58%    1    4
+     25    50  96.00%    1    1
+     26    48  95.83%    1    1
+     27    50  88.00%    3    3
+     28    52  90.38%    1    4
+     29    51  94.12%    2    1
+     30    57  96.49%    0    2
+      U  1427  93.90%   87    0
+  confidence of wrong numbers: <.5 26 | .5-.7 21 | .7-.8 9 | .8-.9 13 | .9-.95 7 | .95-.99 3 | >=.99 0
+
+=== yt_-6OLhz2Vejs: 464 crops, 464 readable, 0 unreadable
+  cut 0.00: right  96.34%  wrong  1.94% (   9)  not read  1.72%
+  cut 0.50: right  96.34%  wrong  0.00% (   0)  not read  3.66%
+  cut 0.70: right  95.91%  wrong  0.00% (   0)  not read  4.09%
+  cut 0.80: right  95.69%  wrong  0.00% (   0)  not read  4.31%
+  cut 0.90: right  95.04%  wrong  0.00% (   0)  not read  4.96%
+  cut 0.95: right  48.06%  wrong  0.00% (   0)  not read 51.94%
+  washedOut flags 0 crops (0.00%): of those, readable labels 0, model right on 0, wrong 0
+  with washedOut: right  96.34%  wrong  1.94% (9)  not read  1.72%
+  top confusions (true->pred: count, mean conf):
+      7 -> U      7  conf 0.47
+      3 -> 4      2  conf 0.15
+      3 -> 1      2  conf 0.25
+      3 -> U      1  conf 0.58
+      3 -> 0      1  conf 0.19
+      3 -> 14     1  conf 0.18
+      7 -> 1      1  conf 0.29
+      7 -> 5      1  conf 0.48
+      7 -> 2      1  conf 0.29
+  readable error families: {'readable -> unreadable': 8, 'single digit swapped': 6, 'off by one (flip?)': 2, 'single digit read as other two-digit': 1}
+  role points: readable 464, right 96.34%, wrong 9, not read 8
+  by true value: value n right% wrong notread
+      3   232  96.98%    6    1
+      7   232  95.69%    3    7
+  confidence of wrong numbers: <.5 9 | .5-.7 0 | .7-.8 0 | .8-.9 0 | .9-.95 0 | .95-.99 0 | >=.99 0
+  error seconds 14 in 7 episodes; episode length: 1s 5, 2-5s 1, 6-30s 1, >30s 0
+       58-   58 (  1s)   1 errors [(('7', 'U'), 1)]
+       98-   98 (  1s)   1 errors [(('3', 'U'), 1)]
+      141-  141 (  1s)   1 errors [(('3', '0'), 1)]
+      165-  171 (  7s)  10 errors [(('7', 'U'), 4), (('3', '4'), 2), (('3', '14'), 1)]
+      176-  176 (  1s)   1 errors [(('3', '1'), 1)]
+      221-  222 (  2s)   2 errors [(('7', 'U'), 1), (('7', '2'), 1)]
+      247-  247 (  1s)   1 errors [(('7', 'U'), 1)]
+
+=== yt_PK1UiwEmrgc: 1966 crops, 1966 readable, 0 unreadable
+  cut 0.00: right  89.11%  wrong  6.82% ( 134)  not read  4.07%
+  cut 0.50: right  88.05%  wrong  3.05% (  60)  not read  8.90%
+  cut 0.70: right  87.59%  wrong  1.68% (  33)  not read 10.73%
+  cut 0.80: right  87.13%  wrong  1.12% (  22)  not read 11.75%
+  cut 0.90: right  86.52%  wrong  0.71% (  14)  not read 12.77%
+  cut 0.95: right  73.80%  wrong  0.25% (   5)  not read 25.94%
+  washedOut flags 6 crops (0.31%): of those, readable labels 6, model right on 1, wrong 4
+  with washedOut: right  89.06%  wrong  6.61% (130)  not read  4.32%
+  top confusions (true->pred: count, mean conf):
+      0 -> U     35  conf 0.75
+      0 -> 1     23  conf 0.56
+      2 -> U     16  conf 0.72
+      1 -> U     13  conf 0.77
+      2 -> 0      8  conf 0.59
+      2 -> 1      8  conf 0.39
+     11 -> U      8  conf 0.66
+     11 -> 1      7  conf 0.61
+      1 -> 2      7  conf 0.58
+      8 -> 1      6  conf 0.53
+      0 -> 2      6  conf 0.61
+      1 -> 0      6  conf 0.57
+      8 -> U      5  conf 0.50
+      8 -> 0      5  conf 0.43
+      1 -> 4      4  conf 0.75
+      1 -> 6      4  conf 0.53
+      0 -> 3      4  conf 0.44
+      1 -> 10     3  conf 0.92
+      0 -> 6      3  conf 0.24
+      8 -> 2      3  conf 0.37
+     11 -> 2      3  conf 0.36
+      0 -> 4      3  conf 0.55
+      9 -> 0      3  conf 0.39
+      9 -> 6      2  conf 0.37
+      9 -> 1      2  conf 0.59
+  readable error families: {'readable -> unreadable': 80, 'single digit swapped': 66, 'off by one (flip?)': 47, 'single digit read as other two-digit': 7, 'two-digit lost its tens (e.g. 11->1)': 7, 'two-digit read as other single digit': 6, 'single digit gained a tens (e.g. 1->11)': 1}
+  role points: readable 1358, right 87.78%, wrong 112, not read 54
+  role sets: readable 608, right 92.11%, wrong 22, not read 26
+  by true value: value n right% wrong notread
+      0   677  88.77%   41   35
+      1   272  84.93%   28   13
+      2   467  92.93%   17   16
+      3    24 100.00%    0    0
+      4    13 100.00%    0    0
+      5     7 100.00%    0    0
+      6    24  87.50%    2    1
+      7     5  60.00%    2    0
+      8   160  83.12%   22    5
+      9    80  86.25%    9    2
+     10     5 100.00%    0    0
+     11   231  90.91%   13    8
+     12     1 100.00%    0    0
+  confidence of wrong numbers: <.5 74 | .5-.7 27 | .7-.8 11 | .8-.9 8 | .9-.95 9 | .95-.99 5 | >=.99 0
+  error seconds 125 in 54 episodes; episode length: 1s 15, 2-5s 37, 6-30s 2, >30s 0
+      182-  189 (  8s)   8 errors [(('1', '6'), 3), (('1', '7'), 2), (('1', '19'), 1)]
+      536-  542 (  7s)  10 errors [(('8', '1'), 2), (('8', '0'), 2), (('2', 'U'), 2)]
+      573-  577 (  5s)  14 errors [(('2', 'U'), 4), (('11', 'U'), 3), (('2', '1'), 2)]
+      591-  594 (  4s)  10 errors [(('2', '0'), 3), (('8', '6'), 1), (('2', '1'), 1)]
+      620-  623 (  4s)   8 errors [(('11', 'U'), 3), (('8', 'U'), 2), (('11', '9'), 1)]
+      812-  815 (  4s)   6 errors [(('0', '1'), 3), (('0', 'U'), 2), (('0', '3'), 1)]
+      839-  842 (  4s)   4 errors [(('0', '1'), 2), (('0', '3'), 1), (('0', 'U'), 1)]
+      918-  921 (  4s)   6 errors [(('1', 'U'), 2), (('0', 'U'), 1), (('0', '2'), 1)]
+     1003- 1006 (  4s)   3 errors [(('1', '2'), 2), (('1', '4'), 1)]
+     1025- 1028 (  4s)   7 errors [(('0', '1'), 1), (('1', '0'), 1), (('0', 'U'), 1)]
+     1038- 1041 (  4s)   3 errors [(('0', 'U'), 2), (('1', '6'), 1)]
+     1121- 1125 (  5s)  10 errors [(('11', '1'), 2), (('0', 'U'), 2), (('1', 'U'), 2)]
+
+=== yt_UofYbd1f5Xw: 640 crops, 640 readable, 0 unreadable
+  cut 0.00: right  75.94%  wrong 12.66% (  81)  not read 11.41%
+  cut 0.50: right  74.38%  wrong  5.00% (  32)  not read 20.62%
+  cut 0.70: right  73.75%  wrong  2.66% (  17)  not read 23.59%
+  cut 0.80: right  72.66%  wrong  1.25% (   8)  not read 26.09%
+  cut 0.90: right  72.66%  wrong  0.78% (   5)  not read 26.56%
+  cut 0.95: right  65.47%  wrong  0.47% (   3)  not read 34.06%
+  washedOut flags 1 crops (0.16%): of those, readable labels 1, model right on 1, wrong 0
+  with washedOut: right  75.78%  wrong 12.66% (81)  not read 11.56%
+  top confusions (true->pred: count, mean conf):
+      1 -> U     24  conf 0.74
+      0 -> U     23  conf 0.70
+      0 -> 2      9  conf 0.47
+      2 -> U      9  conf 0.70
+     10 -> 1      7  conf 0.52
+     10 -> U      7  conf 0.54
+      1 -> 0      7  conf 0.54
+      1 -> 2      5  conf 0.52
+     10 -> 0      4  conf 0.64
+      5 -> U      4  conf 0.90
+      8 -> 0      4  conf 0.27
+      2 -> 1      3  conf 0.47
+      3 -> U      3  conf 0.84
+      8 -> 2      3  conf 0.39
+      0 -> 1      2  conf 0.77
+      2 -> 0      2  conf 0.26
+     10 -> 6      2  conf 0.17
+      1 -> 4      2  conf 0.71
+      5 -> 1      2  conf 0.51
+      8 -> 6      2  conf 0.65
+      9 -> 2      2  conf 0.31
+      8 -> U      2  conf 0.55
+      3 -> 1      1  conf 0.45
+     10 -> 16     1  conf 0.79
+      0 -> 22     1  conf 0.51
+  readable error families: {'readable -> unreadable': 73, 'single digit swapped': 40, 'off by one (flip?)': 19, 'two-digit read as other single digit': 12, 'single digit read as other two-digit': 4, 'two-digit lost its tens (e.g. 11->1)': 4, 'two-digit, units wrong': 2}
+  role points: readable 320, right 74.69%, wrong 58, not read 23
+  role sets: readable 320, right 77.19%, wrong 23, not read 50
+  by true value: value n right% wrong notread
+      0   177  77.40%   17   23
+      1   158  74.68%   16   24
+      2    76  78.95%    7    9
+      3    34  88.24%    1    3
+      4     1 100.00%    0    0
+      5    18  44.44%    6    4
+      6    24  91.67%    2    0
+      7     1 100.00%    0    0
+      8    41  68.29%   11    2
+      9    24  83.33%    3    1
+     10    63  61.90%   17    7
+     11    14 100.00%    0    0
+     12     9  88.89%    1    0
+  confidence of wrong numbers: <.5 49 | .5-.7 15 | .7-.8 9 | .8-.9 3 | .9-.95 2 | .95-.99 2 | >=.99 1
+  error seconds 54 in 14 episodes; episode length: 1s 6, 2-5s 4, 6-30s 4, >30s 0
+       13-   13 (  1s)   4 errors [(('3', '1'), 1), (('0', '2'), 1), (('0', 'U'), 1)]
+       67-   67 (  1s)   1 errors [(('10', '16'), 1)]
+      107-  115 (  9s)  22 errors [(('0', 'U'), 8), (('0', '2'), 5), (('2', '0'), 2)]
+      134-  136 (  3s)   8 errors [(('0', 'U'), 5), (('3', 'U'), 2), (('0', '2'), 1)]
+      295-  298 (  4s)   8 errors [(('10', '1'), 2), (('0', '2'), 1), (('8', '9'), 1)]
+      301-  301 (  1s)   2 errors [(('10', '6'), 1), (('0', 'U'), 1)]
+      359-  359 (  1s)   3 errors [(('12', '1'), 1), (('10', '0'), 1), (('0', 'U'), 1)]
+      410-  415 (  6s)  17 errors [(('1', 'U'), 3), (('1', '0'), 3), (('0', 'U'), 2)]
+      568-  577 ( 10s)  28 errors [(('1', 'U'), 8), (('5', 'U'), 4), (('0', 'U'), 3)]
+      783-  786 (  4s)   8 errors [(('1', '0'), 2), (('8', '1'), 1), (('1', '4'), 1)]
+      821-  824 (  4s)  13 errors [(('1', 'U'), 4), (('8', 'U'), 2), (('8', '0'), 1)]
+     1144- 1154 ( 11s)  32 errors [(('2', 'U'), 7), (('1', 'U'), 6), (('10', '1'), 4)]

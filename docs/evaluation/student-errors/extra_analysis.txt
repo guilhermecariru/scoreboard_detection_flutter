@@ -1,0 +1,40 @@
+### student (deployed FP16) vs teacher, real test sets
+abm              n  3145 | student wrong-or-unread  156 teacher  203 | both  139 (same answer  110) | student only   17 | teacher only   64
+abm_clean        n  2235 | student wrong-or-unread   84 teacher  132 | both   68 (same answer   59) | student only   16 | teacher only   64
+butterfly_grey   n  9120 | student wrong-or-unread  624 teacher  535 | both  490 (same answer  344) | student only  134 | teacher only   45
+yt_-6OLhz2Vejs   n   464 | student wrong-or-unread   17 teacher   20 | both   17 (same answer    9) | student only    0 | teacher only    3
+yt_PK1UiwEmrgc   n  1966 | student wrong-or-unread  214 teacher  235 | both  198 (same answer  104) | student only   16 | teacher only   37
+yt_UofYbd1f5Xw   n   640 | student wrong-or-unread  154 teacher  164 | both  147 (same answer   80) | student only    7 | teacher only   17
+
+### yt sets restricted to tracker quality >= 0.7 (board found)
+yt_-6OLhz2Vejs   q>=0.0: n   464 (100% of set) right  96.34% wrong    9 unread    8 wrong>=0.9 0
+yt_-6OLhz2Vejs   q>=0.7: n   438 (94% of set) right  99.77% wrong    0 unread    1 wrong>=0.9 0
+yt_PK1UiwEmrgc   q>=0.0: n  1966 (100% of set) right  89.11% wrong  134 unread   80 wrong>=0.9 14
+yt_PK1UiwEmrgc   q>=0.7: n  1140 (58% of set) right  99.04% wrong    8 unread    3 wrong>=0.9 3
+yt_UofYbd1f5Xw   q>=0.0: n   640 (100% of set) right  75.94% wrong   81 unread   73 wrong>=0.9 5
+yt_UofYbd1f5Xw   q>=0.7: n   436 (68% of set) right  99.08% wrong    4 unread    0 wrong>=0.9 0
+abm              q>=0.0: n  3145 (100% of set) right  95.04% wrong  104 unread   52 wrong>=0.9 52
+abm              q>=0.7: n  3145 (100% of set) right  95.04% wrong  104 unread   52 wrong>=0.9 52
+
+### bicubic (dataset) vs bilinear (phone-style) cut, same frames, student checkpoint
+yt_-6OLhz2Vejs   pairs  464 (q>=0.7: 438) bicubic right 96.34% | bilinear right 96.34%  [q>=0.7: 99.77% vs 99.77%]
+yt_PK1UiwEmrgc   pairs 1884 (q>=0.7: 1139) bicubic right 92.68% | bilinear right 92.78%  [q>=0.7: 99.12% vs 99.03%]
+yt_UofYbd1f5Xw   pairs  565 (q>=0.7: 436) bicubic right 85.31% | bilinear right 84.96%  [q>=0.7: 99.08% vs 98.85%]
+abm              bicubic right 95.04% | bilinear right 94.43% (n 3144)
+
+### confidence calibration on real readable crops (all real test sets pooled, deployed model)
+  number answers with conf 0.00-0.50: n   374  actually right  50.53%
+  number answers with conf 0.50-0.70: n   163  actually right  71.78%
+  number answers with conf 0.70-0.80: n   152  actually right  85.53%
+  number answers with conf 0.80-0.90: n   264  actually right  96.21%
+  number answers with conf 0.90-0.95: n  2770  actually right  99.46%
+  number answers with conf 0.95-1.01: n  9245  actually right  99.51%
+  unreadable answers: n 401 (on crops labelled readable)
+
+### phone run (device) per value, seconds with tracker quality >= 0.7, outside glare stretch
+  n 2610 right 93.6% wrong 2.6% unread 3.8%
+  by label: 0:162/98%  1:108/96%  2:198/100%  3:459/92%  4:369/99%  5:126/76%  6:135/100%  7:234/82%  8:207/97%  9:180/100%  10:252/93%  11:153/83%  12:27/100%
+  confusions: [((7, 1), 32), ((5, 40), 30), ((3, 40), 28), ((11, 40), 14), ((10, 0), 10), ((7, 40), 9), ((11, 1), 6), ((10, 40), 5), ((1, 40), 4), ((0, 40), 3)]
+  quality 0.50-0.60 outside glare: n 342 right 29.2% unread 48.5%
+  quality 0.60-0.65 outside glare: n 3996 right 38.3% unread 40.1%
+  quality 0.65-0.70 outside glare: n 396 right 86.1% unread 3.0%

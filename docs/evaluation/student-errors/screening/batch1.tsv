@@ -1,0 +1,27 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep000_03678.png	abm	0	no	-,-	unsure	yes	BOARD_LOST	OCCLUDED	Tracker box above board on player; crops show red blur, no digits; after-frame reads 8 7
+ep001_03726.png	abm	1	yes	1?,7	no	unsure	LABEL_WRONG	TENS_DIGIT	Board shows 11 and 7 in all three frames; label 0 0 looks like stream reset before flip
+ep002_03749.png	abm	2	partly	?	yes	unsure	CROP_OFFCENTRE	BLUR_LOWRES	Counter 1 digits faint pink, pushed to crop right edge; model unreadable; label 0 plausible
+ep003_03821.png	abm	3	no	-	unsure	yes	BOARD_LOST	-	Tracker box sits on player head; crop shows face and hair, no board; board only in footage
+ep004_04177.png	abm	4	no	-	unsure	yes	BOARD_LOST	-	Tracker box on seated man head; crop shows hair and face; board visible only in footage
+ep005_04482.png	abm	5	no	-	unsure	yes	BOARD_LOST	-	Tracker box on player head; crop shows hair and face; board not in frame; label 11 unverifiable
+ep006_04874.png	abm	6	yes	07	yes	no	CLEAR_MISREAD	-	Counter 2 clearly shows 07, with a bold 7 at right; model says 1 at 0.53
+ep007_04940.png	abm	7	no	-	unsure	no	BOARD_LOST	-	Tracker box is on wall above board; crop shows a head; model guessed 1 without digits
+ep008_05118.png	abm	8	yes	11	yes	no	TENS_DIGIT	CROP_OFFCENTRE	Board reads 11 in all frames; crop shows 11 with neighbour digits at right; model dropped one 1
+ep009_05676.png	abm	9	partly	0?	yes	unsure	BLUR_LOWRES	DARK	Player shirt covers board edge in footage; counter 2 faint, blurry, low contrast; labels 0 0 agree
+ep010_05800.png	abm	10	yes	05	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 2 reads 5 in all frames with flat top bar; model said 3 at 0.39; crop blurry
+ep011_05804.png	abm	11	yes	05	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 2 clearly shows 5 with flat top in before, during and after frames; model said 3 at 0.49
+ep012_05830.png	abm	12	yes	7?	yes	unsure	GLARE	BLUR_LOWRES	Counter 2 card washed pale pink-white; 7 faint at right in crop; during straightened board reads 07
+ep013_05842.png	abm	13	yes	?	yes	unsure	GLARE	BLUR_LOWRES	Counter 2 card washed out; only a partial right stroke visible; during board reads 0 8 faintly
+ep014_05856.png	abm	14	partly	?	yes	unsure	GLARE	BLUR_LOWRES	Counter 2 crop washed pale pink; loop shape at top faint; during straightened board suggests 9
+ep015_05874.png	abm	15	yes	7,?	no	unsure	LABEL_WRONG	GLARE	Counter 1 flipped 0 to 7 before this frame; label still 0; counter 2 blurred and washed out
+ep016_06470.png	abm	16	yes	06	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 2 shows a clear 6 with loop in during and after frames; model unreadable at 0.39
+ep017_06778.png	abm	17	no	-	unsure	no	BOARD_LOST	OCCLUDED	Board not in footage at this frame; tracker box on player head; crop shows a hand or arm on wall
+ep018_06792.png	abm	18	partly	?	unsure	unsure	GLARE	BLUR_LOWRES	Counter 2 card washed out to white; digits faint; player torso sits beside board in footage
+ep019_06809.png	abm	19	yes	?	yes	unsure	GLARE	BLUR_LOWRES	Counter 2 card white and washed; faint strokes may be 4; model unreadable at 0.85
+ep020_06825.png	abm	20	partly	?	yes	unsure	GLARE	BLUR_LOWRES	Player back covers board in footage; counter 2 crop washed white with faint strokes; model unreadable at 0.88
+ep021_06926.png	abm	21	yes	07	yes	no	CLEAR_MISREAD	-	Counter 2 shows 07 with clear 7 (top bar and diagonal); before and after frames agree; model said 1
+ep022_06930.png	abm	22	yes	07	yes	no	CLEAR_MISREAD	-	Counter 2 clearly 07, 7 with top bar; labels 8 7 agree; model said 1 at 0.66
+ep023_06947.png	abm	23	partly	?	yes	unsure	GLARE	BLUR_LOWRES	Counter 2 crop pink-washed, 8 faint in during and before frames; model unreadable at 0.61; label 8 plausible
+ep024_06962.png	abm	24	yes	8?	yes	unsure	BLUR_LOWRES	GLARE	Counter 2 reads 08 faintly with two loops visible; crop blurry and pale; model unreadable 0.48, next 8 0.46
+ep025_07727.png	abm	25	no	-	yes	yes	BOARD_LOST	-	Tracker box sits on empty wall, not the board; crop shows a head; board at bottom reads zeros after

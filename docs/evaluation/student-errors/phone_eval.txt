@@ -1,0 +1,30 @@
+reading classes seen: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 20, 40]
+
+== Mac copy of phone pipeline (abm_all chunks, 1/s): 694 counter readings
+  cut 0.0: right  55.48%  wrong 16.14% (112)  not read 28.39%
+  cut 0.8: right  50.58%  wrong  2.31% (16)  not read 47.12%
+  cut 0.9: right  47.84%  wrong  1.30% (9)  not read 50.86%
+  top confusions: 7->U 34, 10->U 24, 3->U 21, 1->U 19, 11->U 17, 4->U 13, 6->U 13, 10->0 13, 5->U 11, 2->U 11, 0->U 10, 12->U 10, 9->U 8, 7->1 7
+  by label: 0:32/50%  1:45/47%  2:40/65%  3:72/67%  4:62/61%  5:36/50%  6:60/57%  7:110/60%  8:31/84%  9:25/40%  10:75/35%  11:66/53%  12:21/38%  13:16/62%  14:3/100%
+
+== phone's own run (new_abm counters.bin, frames within 0.4 s of a labelled second): 10116 counter readings
+  cut 0.0: right  62.36%  wrong 12.56% (1271)  not read 25.08%
+  cut 0.8: right  56.42%  wrong  2.26% (229)  not read 41.32%
+  cut 0.9: right  51.46%  wrong  0.75% (76)  not read 47.79%
+  top confusions: 4->U 341, 7->U 303, 5->U 265, 10->U 254, 3->U 237, 10->0 212, 2->U 186, 11->U 178, 1->U 170, 7->1 169, 6->U 164, 9->U 122, 8->U 115, 0->U 104
+  by label: 0:747/79%  1:630/65%  2:693/69%  3:1107/74%  4:1197/63%  5:576/44%  6:864/69%  7:1143/54%  8:783/84%  9:459/56%  10:963/39%  11:594/52%  12:189/43%  13:144/61%  14:27/100%
+  seconds covered: 562 (3471-6987)
+
+== dataset crops (abm.npz, bicubic) on the seconds the Mac copy covers: 164 counter readings
+  cut 0.0: right  96.34%  wrong  2.44% (4)  not read  1.22%
+  cut 0.8: right  94.51%  wrong  0.00% (0)  not read  5.49%
+  cut 0.9: right  91.46%  wrong  0.00% (0)  not read  8.54%
+  top confusions: 7->1 2, 11->1 2, 8->U 1, 7->U 1
+  by label: 0:8/100%  1:1/100%  2:16/100%  3:27/100%  4:26/100%  5:11/100%  6:13/100%  7:25/88%  8:7/86%  9:3/100%  10:11/100%  11:13/85%  12:3/100%
+
+== dataset crops on the seconds the phone run covers: 406 counter readings
+  cut 0.0: right  89.66%  wrong  3.20% (13)  not read  7.14%
+  cut 0.8: right  79.80%  wrong  0.25% (1)  not read 19.95%
+  cut 0.9: right  71.18%  wrong  0.25% (1)  not read 28.57%
+  top confusions: 4->U 10, 8->U 9, 7->1 6, 5->3 4, 9->U 4, 5->U 3, 7->U 2, 11->1 2, 6->U 1, 4->1 1
+  by label: 0:37/100%  1:21/100%  2:33/100%  3:60/100%  4:51/78%  5:29/76%  6:25/96%  7:40/80%  8:44/80%  9:24/83%  10:26/100%  11:13/85%  12:3/100%

@@ -1,0 +1,45 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep000_00099.png	yt_PK1UiwEmrgc	0	partly	?	yes	no	OCCLUDED	-	Arm covers right half of counter 2; crop shows only a digit sliver.
+ep001_00114.png	yt_PK1UiwEmrgc	1	yes	10	no	yes	LABEL_WRONG	CROP_OFFCENTRE	Board shows 10 in during and after frames; label says 1. Neighbouring red 1 at crop edge.
+ep002_00182.png	yt_PK1UiwEmrgc	2	no	-	unsure	no	OCCLUDED	-	Black shirt covers counter 2 fully; no digit visible, model answered 7 at 0.43.
+ep003_00254.png	yt_PK1UiwEmrgc	3	no	-	yes	no	OCCLUDED	-	Hand and face cover counter 2 in during frame; after board shows 0 there.
+ep004_00358.png	yt_PK1UiwEmrgc	4	no	-,-,-	yes	no	OCCLUDED	-	Person's dark shirt and arm cover counters 1, 3, 4; counter 2 visible. Counter 4 crop catches neighbour 6.
+ep005_00366.png	yt_PK1UiwEmrgc	5	no	-	unsure	no	OCCLUDED	CROP_OFFCENTRE	Shoulder and arm cover counter 2 in during frame; crop shows only neighbour red 2.
+ep006_00477.png	yt_PK1UiwEmrgc	6	no	1?,-,-,-	yes	no	OCCLUDED	BOARD_LOST	Player's black shirt covers board; tracker box on shirt. Counter 1 shows only a sliver of the 11.
+ep007_00485.png	yt_PK1UiwEmrgc	7	no	-	yes	no	OCCLUDED	-	Dark arm and shirt cover counter 2 (label 8) in during frame; after board shows 8 there.
+ep008_00500.png	yt_PK1UiwEmrgc	8	no	-,-	yes	no	OCCLUDED	-	Dark sleeve covers counters 2 and 4; counter 3 visible; before and after boards match labels.
+ep009_00510.png	yt_PK1UiwEmrgc	9	no	?,-,-	yes	no	OCCLUDED	CROP_OFFCENTRE	Forearm and paddle cover counters 1, 3, 4; only counter 2 (8) visible. Labels match before and after.
+ep010_00523.png	yt_PK1UiwEmrgc	10	no	-	yes	no	OCCLUDED	-	Person's shoulder covers counter 2 (label 8) in during frame; crop is mostly dark shirt.
+ep011_00536.png	yt_PK1UiwEmrgc	11	no	-	yes	no	OCCLUDED	CROP_OFFCENTRE	Shirt covers counter 2 (label 8) from lower right; crop shows only a neighbouring red 2.
+ep012_00550.png	yt_PK1UiwEmrgc	12	no	-	yes	no	OCCLUDED	CROP_OFFCENTRE	Grey arm covers counter 2 (label 8) at right; crop shows only the neighbouring red 2.
+ep013_00573.png	yt_PK1UiwEmrgc	13	no	-,?,-	yes	no	OCCLUDED	CROP_OFFCENTRE	Player shirt and hand cover counters 1-3 in during frame; before and after boards match labels.
+ep014_00591.png	yt_PK1UiwEmrgc	14	no	1?,-,-,-	yes	no	OCCLUDED	-	Player blue shirt, forearm and paddle hand cover the board; only edge of counter 1 card visible.
+ep015_00620.png	yt_PK1UiwEmrgc	15	no	?,-	yes	yes	OCCLUDED	-	Player blue sleeve and forearm cover counters 1 and 2; before board shows 11 and 8.
+ep016_00674.png	yt_PK1UiwEmrgc	16	no	?,-	yes	no	OCCLUDED	-	Blue shirt covers both counters; only a white card edge in counter 1 crop. Before and after show 0.
+ep017_00700.png	yt_PK1UiwEmrgc	17	no	-,-	yes	yes	OCCLUDED	-	Player blue shirt and arm cover both counters; crops show no digit. Before and after show 0 0.
+ep018_00715.png	yt_PK1UiwEmrgc	18	no	-	yes	no	OCCLUDED	-	Player head and face cover counter 2 in during frame; before board shows 0 there.
+ep019_00740.png	yt_PK1UiwEmrgc	19	no	-,-	no	no	OCCLUDED	LABEL_WRONG	Blue shirt covers board in during frame; before and after show 1 on left card, label 0.
+ep020_00746.png	yt_PK1UiwEmrgc	20	no	-,-	no	yes	OCCLUDED	LABEL_WRONG	Forearm and blue shirt cover both counters; network correctly says unreadable. Label 0 vs board 1 before, 2 after.
+ep021_00771.png	yt_PK1UiwEmrgc	21	partly	?,-	no	yes	OCCLUDED	CROP_OFFCENTRE	Arm covers board; counter 1 shows 2 at left edge, crop is skin. Label 0 vs board 2-3.
+ep022_00798.png	yt_PK1UiwEmrgc	22	no	-	no	no	OCCLUDED	LABEL_WRONG	Blue shirt covers counter 1 big card; crop shows neighbouring 0 card. Board 3 before, 5 after; label 0.
+ep023_00812.png	yt_PK1UiwEmrgc	23	no	-,-	no	yes	OCCLUDED	LABEL_WRONG	Hand and sleeve cover both counters; crops unreadable. Board shows 5 for counter 1 before and after; label 0.
+ep024_00828.png	yt_PK1UiwEmrgc	24	no	-,?	no	no	OCCLUDED	LABEL_WRONG	Blue shirt covers both counters; counter 2 crop mostly shows neighbouring red 0. Board 5 before and after; label 0.
+ep025_00839.png	yt_PK1UiwEmrgc	25	no	-	no	yes	OCCLUDED	LABEL_WRONG	White garment covers counter 1 in during frame; board shows 5 before, 7 after; label 0.
+ep026_00853.png	yt_PK1UiwEmrgc	26	no	-	unsure	yes	OCCLUDED	-	Hand covers the board in the during frame; crop shows blue shirt and skin, no digit.
+ep027_00864.png	yt_PK1UiwEmrgc	27	no	-	unsure	no	OCCLUDED	-	Blue shirt covers counter 2 in during frame; crop is only shirt. Counter 1 board 8-9, label 0.
+ep028_00887.png	yt_PK1UiwEmrgc	28	no	-,-	unsure	yes	OCCLUDED	-	Forearm and shirt cover the whole board; before board shows 10 with label 0; after flips to 0.
+ep029_00907.png	yt_PK1UiwEmrgc	29	no	?,-	unsure	no	OCCLUDED	-	Hoodie covers both counters; counter 1 shows 0 before and 1 after, label 0 stays; flip timing unclear.
+ep030_00918.png	yt_PK1UiwEmrgc	30	no	-,-	no	no	OCCLUDED	DARK	Dark shirt covers whole board; crops near-black. Counter 1 shows 1 before and after; label 0.
+ep031_00946.png	yt_PK1UiwEmrgc	31	no	-	unsure	yes	OCCLUDED	CROP_OFFCENTRE	Arm and dark shirt cover counter 2; crop shows neighbouring red card. Counter 1 board 2 then 3, label 0.
+ep032_00958.png	yt_PK1UiwEmrgc	32	partly	?	no	no	OCCLUDED	LABEL_WRONG	Hoodie covers counter 1; during board shows 4 at its edge. Before 3, after 4; label stays 0.
+ep033_00964.png	yt_PK1UiwEmrgc	33	no	-	unsure	no	OCCLUDED	CROP_OFFCENTRE	Dark shirt covers counter 2 card in during frame; crop shows neighbouring red 0 only.
+ep034_00981.png	yt_PK1UiwEmrgc	34	no	-,-	no	no	OCCLUDED	LABEL_WRONG	Striped shirt covers board; counter 2 said 4 at 0.99 with no digit visible. Counter 1 board 4, label 0.
+ep035_00996.png	yt_PK1UiwEmrgc	35	no	-	unsure	no	OCCLUDED	CROP_OFFCENTRE	White hoodie covers counter 2 card; crop shows only neighbouring red 0 and a seam.
+ep036_01003.png	yt_PK1UiwEmrgc	36	no	-	unsure	no	OCCLUDED	CROP_OFFCENTRE	Dark shirt covers counter 2 card; crop shows neighbouring red 0 and dark shirt only.
+ep037_01012.png	yt_PK1UiwEmrgc	37	partly	-,-	no	no	OCCLUDED	LABEL_WRONG	Dark shirt and arm cover board; crops show no digit. Counter 1 board 5 before and after; label 0.
+ep038_01025.png	yt_PK1UiwEmrgc	38	no	?	unsure	no	OCCLUDED	DARK	Player dark shirt covers the board; counter 2 crop is nearly black with faint shapes.
+ep039_01038.png	yt_PK1UiwEmrgc	39	no	-	no	yes	OCCLUDED	LABEL_WRONG	Dark shirt covers counter 1 big card; crop shows neighbouring red 1. Board 6 before and after; label 0.
+ep040_01121.png	yt_PK1UiwEmrgc	40	no	?,-,-,-	yes	no	OCCLUDED	TENS_DIGIT	Dark striped shirt covers board; counter 1 may show half of 11. After board matches labels.
+ep041_01136.png	yt_PK1UiwEmrgc	41	no	-,?,-,-	yes	no	OCCLUDED	-	Dark shirt covers the whole board; before and after show 11 0 1 9, labels match.
+ep042_01150.png	yt_PK1UiwEmrgc	42	no	-	yes	no	OCCLUDED	CROP_OFFCENTRE	Grey arm covers counter 2 (9) on the right; crop shows neighbouring red 1 and arm.
+ep043_01164.png	yt_PK1UiwEmrgc	43	no	-,-	yes	no	OCCLUDED	-	Arm and shirt cover counters 1 and 3; before board matches labels 11 and 0.

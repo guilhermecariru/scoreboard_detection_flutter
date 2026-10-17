@@ -1,0 +1,28 @@
+fixed outline centre px [722.  336.5] size 48.0 34.0
+board centre distance from the fixed outline (px in 1280x720; board is ~44 px wide):
+    3-   6 px no glare       n   180 ( 1.8%)  right  77.2%  wrong   1.1%  unread  21.7%  | tracker q mean 0.73
+    3-   6 px glare stretch  n   720 ( 7.1%)  right  58.9%  wrong   5.3%  unread  35.8%  | tracker q mean 0.72
+    6-  15 px no glare       n  4410 (43.6%)  right  74.6%  wrong  10.4%  unread  15.0%  | tracker q mean 0.69
+    6-  15 px glare stretch  n  1908 (18.9%)  right  73.6%  wrong   9.2%  unread  17.2%  | tracker q mean 0.69
+   15-  40 px no glare       n   108 ( 1.1%)  right  50.9%  wrong  13.0%  unread  36.1%  | tracker q mean 0.62
+   15-  40 px glare stretch  n    36 ( 0.4%)  right  83.3%  wrong   0.0%  unread  16.7%  | tracker q mean 0.64
+   40-1000 px no glare       n  2664 (26.3%)  right  35.2%  wrong  21.7%  unread  43.1%  | tracker q mean 0.63
+   40-1000 px glare stretch  n    90 ( 0.9%)  right  30.0%  wrong   7.8%  unread  62.2%  | tracker q mean 0.65
+on-board (<6 px), no glare: n 180 right 77.2%
+  by label: 0:90/93%  2:27/100%  3:27/100%  5:36/3%
+  confusions: [((5, 40), 33), ((0, 40), 6), ((5, 1), 2)]
+on-board (<6 px), glare stretch: n 720 right 58.9% unread 35.8%
+  confusions: [((5, 40), 99), ((8, 40), 75), ((9, 40), 44), ((7, 1), 25), ((7, 40), 18), ((0, 40), 9), ((3, 40), 9), ((2, 40), 4)]
+home position (<15 px) outside glare, by tracker quality:
+  q 0.50-0.60 n   342 right  29.2% wrong  22.2% unread  48.5%  seconds 19
+  q 0.60-0.65 n  1494 right  48.2% wrong  20.1% unread  31.7%  seconds 83
+  q 0.65-0.70 n   360 right  89.2% wrong  10.0% unread   0.8%  seconds 20
+  q 0.70-0.75 n  1044 right  94.0% wrong   3.4% unread   2.6%  seconds 58
+  q 0.75-0.80 n  1080 right  97.1% wrong   0.8% unread   2.0%  seconds 60
+  q 0.80-1.01 n   252 right 100.0% wrong   0.0% unread   0.0%  seconds 14
+  low-q home seconds sample: [3476, 3549, 3586, 3646, 3874, 3977, 4002, 4223, 4283, 4365, 4454, 4494, 4525, 4556, 4711, 4715, 4787, 4869, 4923, 4953, 4970, 5016, 5020, 5085, 5122, 5795]
+  confusions low-q home: [((10, 40), 101), ((7, 40), 84), ((3, 40), 83), ((5, 40), 82), ((1, 40), 54), ((4, 40), 47), ((11, 40), 46), ((10, 0), 40), ((12, 40), 40), ((9, 40), 37)]
+camera moved (>=15 px)       readings  2898  errors  1848 (49% of all phone errors)  right 36.2%
+glare stretch, home          readings  2628  errors   800 (21% of all phone errors)  right 69.6%
+home, tracker q<0.65         readings  1854  errors  1027 (27% of all phone errors)  right 44.6%
+home, q>=0.65                readings  2736  errors   133 (3% of all phone errors)  right 95.1%

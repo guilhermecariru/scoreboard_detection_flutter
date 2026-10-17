@@ -1,0 +1,33 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep026_07749.png	abm	26	no	-	yes	yes	BOARD_LOST	OCCLUDED	Crop is wall and a head; tracker box sits above the board; board seen only in footage and 3 s after
+ep027_08023.png	abm	27	yes	11,8	no	yes	LABEL_WRONG	-	Board reads 11 and 08 in during and 3 s-after frames; labels say 0 0
+ep028_08029.png	abm	28	yes	11,8	no	yes	LABEL_WRONG	-	During board reads 11 and 08; labels say 0 0 here and in the 3 s-after frame
+ep029_08032.png	abm	29	partly	00?	yes	unsure	MID_FLIP	BLUR_LOWRES	Counter 1 mid-flip from 11 to 00; faint washed card, network says unreadable at 0.27
+ep030_08048.png	abm	30	no	-,-	yes	no	BOARD_LOST	OCCLUDED	Man walks past board; crops show his shirt. Counter 2 reads 1 at 0.96 with no digits
+ep031_08996.png	abm	31	yes	02	no	no	LABEL_WRONG	BLUR_LOWRES	Board reads 02 in during and 3 s-after frames; label 0 is wrong, network said unreadable
+ep032_09695.png	abm	32	partly	6	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	Counter 1 is 6 at crop left edge; neighbour pink 0 fills the crop and was read as 0
+ep033_09755.png	abm	33	yes	7	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 1 clearly shows 7 (labels 7 5 match board); network read 1 at 0.56
+ep034_09838.png	abm	34	yes	11,6	no	yes	LABEL_WRONG	-	Board reads 11 and 6 (also 3 s before); labels 0 0 are wrong; both answers match the board
+ep035_09845.png	abm	35	yes	11,1	no	yes	LABEL_WRONG	-	During board reads 11 and 01; labels 0 0 wrong; board read 6 at 9842
+ep036_11383.png	abm	36	partly	1?	yes	unsure	OCCLUDED	-	Counter 2 units partly hidden by dark object at right edge; net says 16 at 0.36
+ep037_11570.png	abm	37	partly	?	yes	no	OCCLUDED	-	A walking person's arm or head covers counter 1 left side; net reads 7 at 0.42
+ep038_11598.png	abm	38	yes	5,3	no	yes	LABEL_WRONG	-	Board shows 5 and 3 (also 3 s before); labels 3 5 are swapped; network right on both
+ep039_12189.png	abm	39	partly	?	yes	no	OCCLUDED	-	Arm covers counter 1; the 4 is clear before and after, network read partial 4 as 1
+ep040_12322.png	abm	40	yes	7	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 1 clearly reads 7 in 3 s-before and during frames; network says 1 at 0.72
+ep041_12330.png	abm	41	yes	7	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 1 clearly reads 7 in during and 3 s-after frames; network says 1 at 0.78
+ep042_12404.png	abm	42	yes	9,11	no	yes	LABEL_WRONG	-	Board reads 9 and 11 in during and 3 s-before frames; labels 0 0 wrong; network correct
+ep043_13068.png	abm	43	no	-	yes	yes	OCCLUDED	-	Man's arm and torso cover counter 1 (6 in 3 s before/after); unreadable is a fair answer
+ep044_13094.png	abm	44	yes	7	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 1 clearly reads 7 (labels 7 6 match board); network says 1 at 0.73
+ep045_13245.png	abm	45	yes	02	no	no	LABEL_WRONG	BLUR_LOWRES	Counter 1 reads 02 in during and after frames, labels stay 0 0; network said unreadable
+ep046_13503.png	abm	46	no	-	unsure	yes	BOARD_LOST	OCCLUDED	Tracker box is on a standing player; board only at the frame bottom edge; crop shows wall
+ep047_13590.png	abm	47	yes	7	yes	no	CLEAR_MISREAD	BLUR_LOWRES	Counter 1 clearly reads 7 (labels 7 9 match board); network says 1 at 0.60
+ep048_13685.png	abm	48	partly	9?	yes	unsure	OCCLUDED	-	Player arm covers right side of counter 2; the 9 is partly hidden; network reads 5 at 0.57
+ep049_13711.png	abm	49	partly	1?	yes	unsure	OCCLUDED	-	Hand covers the units 0 of counter 2 (board reads 10 before and after); net reads 1 at 0.24
+ep050_13837.png	abm	50	no	-	unsure	yes	BOARD_LOST	OCCLUDED	Crop shows a player's head; tracker box on his torso; board only at lower left, partly hidden
+ep000_00058.png	yt_-6OLhz2Vejs	0	no	-	yes	yes	OCCLUDED	-	Player head covers counter 1 (7 visible 3 s before and after); unreadable is fair
+ep001_00098.png	yt_-6OLhz2Vejs	1	no	-	yes	yes	OCCLUDED	CROP_OFFCENTRE	Arm covers counter 2 (3 visible 3 s before and after); crop also takes in counter 1 7
+ep002_00141.png	yt_-6OLhz2Vejs	2	no	-	yes	no	BOARD_LOST	-	Crop is on the player jersey; board sits at the box right edge in footage; no digit visible
+ep003_00165.png	yt_-6OLhz2Vejs	3	no	-,-	yes	no	OCCLUDED	-	Player head covers both counters (7 3 before and after); network reads 14 for counter 2 from a head
+ep004_00176.png	yt_-6OLhz2Vejs	4	no	-	yes	no	OCCLUDED	CROP_OFFCENTRE	Head and shoulder cover counter 2; crop mostly shows counter 1 7; network reads 1 at 0.27
+ep005_00221.png	yt_-6OLhz2Vejs	5	no	-	yes	no	OCCLUDED	CROP_OFFCENTRE	Shoulder hides counter 1 (7 in 3 s before/after); only neighbour 3 visible; network reads 2 at 0.29
+ep006_00247.png	yt_-6OLhz2Vejs	6	no	-	yes	yes	OCCLUDED	CROP_OFFCENTRE	Player hair and shoulder cover counter 1 (7 in 3 s before/after); unreadable is fair

@@ -1,0 +1,51 @@
+image	board_in_frame	box_on_board	occluded	crops_show_counter	crop_shows	model_ok	cause	notes
+s03471.png	unsure	no	unsure	no/no	-/-	yes/yes	CAMERA_MOVED	box on player's torso by table; crops show only skin
+s03478.png	yes	partly	no	partly/yes	?/0	unsure/yes	CROP_OFFCENTRE	left counter cut at crop top edge; right 0 OK
+s03520.png	unsure	no	unsure	no/partly	-/?	no/no	CAMERA_MOVED	box on blank wall; board edge near teal player; left 1 is luck
+s03549.png	yes	partly	partly	no/partly	-/?	no/yes	OCCLUDED	player's head covers board; box half on board; left hidden by hair
+s03610.png	yes	partly	no	yes/no	6/-	yes/no	CROP_OFFCENTRE	box on left edge of board; right counter outside crop, shows shirt
+s03632.png	yes	no	no	partly/yes	?/5	yes/yes	CROP_OFFCENTRE	zoom box above board; crops show board; left counter cut off at crop edge
+s03647.png	yes	yes	partly	partly/no	?/-	no/no	OCCLUDED	board held at chest; hands and red shirt cover it; crops show shirt
+s03816.png	unsure	no	unsure	no/no	-/-	no/no	CAMERA_MOVED	box on blank wall above table; no board visible; crops show skin and dark
+s03820.png	unsure	no	no	partly/no	?/-	yes/yes	CAMERA_MOVED	box on player's chest; blue card near teal man right of box; crops mostly dark
+s03876.png	yes	no	partly	partly/yes	?/1	unsure/yes	OCCLUDED	zoom box on wall; red shirt covers left counter in crop; right 1 OK
+s03979.png	unsure	no	unsure	no/no	?/-	yes/yes	CAMERA_MOVED	box on green bat in player's hand; board not visible in crops
+s03980.png	yes	no	partly	no/partly	-/?	yes/yes	CAMERA_MOVED	box on wall above board; board lower-right behind player's red shirt
+s04174.png	unsure	no	unsure	no/no	-/-	yes/yes	CAMERA_MOVED	box on blank wall above teal man; board not visible; crops show skin and hair
+s04178.png	yes	no	no	yes/yes	1/2	yes/yes	OK	control; both right; zoom box above board yet crops show board digits
+s04253.png	unsure	no	unsure	no/no	-/-	no/yes	CAMERA_MOVED	box on wall above player; crops show red striped shirt; left 11 unsupported
+s04283.png	yes	yes	no	yes/yes	4/6	yes/yes	OK	control; board in box; both counters read 4 and 6
+s04309.png	unsure	no	unsure	no/no	-/-	no/no	CAMERA_MOVED	box on striped shirt; no board visible; crops show shirt stripes
+s04311.png	unsure	no	unsure	partly/no	?/-	unsure/no	CAMERA_MOVED	box on striped shirt; no board visible; left white shape unclear
+s04313.png	unsure	no	unsure	no/no	-/-	no/yes	CAMERA_MOVED	box on wall above player's head; crops show striped shirt; left 5 unsupported
+s04341.png	yes	yes	no	yes/yes	7/7	yes/yes	OK	control; board in box; both counters read 7
+s04349.png	unsure	no	unsure	no/no	-/-	yes/yes	CAMERA_MOVED	box on player's head and wall; board not visible; crops dark
+s04351.png	yes	no	partly	partly/yes	?/7	unsure/yes	CROP_OFFCENTRE	zoom box above board; crops show board; left 7 cut at top
+s04368.png	unsure	no	unsure	no/no	-/-	yes/yes	CAMERA_MOVED	box on wall above player's head; board not visible; crops dark
+s04393.png	yes	partly	no	yes/no	10/-	yes/yes	CROP_OFFCENTRE	zoom box looks above board yet crops show board; right counter off-crop
+s04394.png	unsure	no	unsure	no/no	-/-	no/yes	CAMERA_MOVED	box on wall above player's shirt; board likely lower at chest; left 11 unsupported
+s04395.png	yes	no	no	partly/yes	?/7	no/yes	CROP_OFFCENTRE	zoom box above board; crop cuts left counter at top; right 7 OK
+s04409.png	yes	yes	partly	partly/yes	10?/8	unsure/yes	OCCLUDED	box on board; player's hand covers lower-left of left counter
+s04436.png	yes	no	partly	yes/yes	10/10	no/yes	CLEAR_MISREAD	crops clearly show 10 and 10; zoom box on wall; zoom/crop mismatch?
+s04437.png	yes	no	no	yes/no	10?/-	no/no	TENS_DIGIT	zoom box on wall; left crop shows 10 read as 0; right counter off-crop
+s04471.png	unsure	no	no	partly/yes	?/11	unsure/yes	CROP_OFFCENTRE	zoom box on wall but crops show board; left 11 cut at top edge
+s04479.png	unsure	no	unsure	partly/no	?/-	no/yes	CAMERA_MOVED	box on striped shirt; no board visible; crops show shirt logo
+s04494.png	yes	yes	no	yes/yes	12/11	yes/yes	OK	control; board in box; both counters read 12 and 11
+s04512.png	yes	no	no	partly/yes	?/12	yes/yes	CROP_OFFCENTRE	zoom box on wall but crops show board; left digits cut at top
+s04524.png	yes	yes	no	yes/yes	13/12	yes/yes	OK	control; board in box; both counters read 13 and 12
+s04526.png	yes	yes	partly	partly/yes	?/12	yes/no	OCCLUDED	left hidden by player's head; right 12 clearly visible but read unreadable
+s04554.png	yes	yes	no	yes/yes	14/13	yes/yes	OK	control; board in box; both counters read 14 and 13
+s04555.png	yes	yes	no	yes/yes	14/13	yes/yes	OK	control; same board as 4554; both counters read right
+s04712.png	yes	partly	partly	partly/no	?/-	yes/yes	CROP_OFFCENTRE	box catches only board edge at left; hand covers; counters cut off
+s04742.png	yes	yes	no	yes/yes	2/4	yes/yes	OK	control; board in box; both counters read 2 and 4
+s04743.png	yes	partly	partly	yes/partly	2/?	yes/yes	OCCLUDED	board below box edge; right counter covered by player's arm; left 2 OK
+s04775.png	yes	no	partly	partly/yes	?/6	yes/yes	OCCLUDED	zoom box on wall; left counter covered by red shirt in crop; right 6 OK
+s04788.png	yes	partly	partly	no/no	-/-	yes/yes	OCCLUDED	green bat covers box; blue board edge at lower-left; counters not in crops
+s04790.png	yes	no	partly	partly/yes	?/6	yes/yes	OCCLUDED	zoom box on wall; left counter covered by red shirt in crop; right 06 OK
+s04879.png	yes	no	no	yes/yes	3/7	yes/yes	OK	control; both read right; zoom box above board yet crops show board digits
+s04901.png	yes	no	partly	partly/yes	?/7	yes/yes	OCCLUDED	zoom box on wall; red shirt covers left counter in crop; right 07 OK
+s04939.png	yes	no	partly	yes/partly	6/?	yes/unsure	OCCLUDED	zoom box on wall, board lower-left; right 9 partly covered by arm; model 8
+s04952.png	yes	yes	partly	yes/partly	7/?	yes/unsure	OCCLUDED	player's red shirt covers right counter; left 7 OK
+s04991.png	yes	yes	no	yes/yes	8/10	yes/yes	OK	control; board in box; both counters read 8 and 10
+s05019.png	yes	yes	partly	no/no	-/-	no/yes	OCCLUDED	box on board held at chest; hands cover counters; crops show no digits
+s05021.png	unsure	no	unsure	no/no	-/-	yes/yes	CAMERA_MOVED	box on player's arm and shirt; board not visible; crops show skin and shirt

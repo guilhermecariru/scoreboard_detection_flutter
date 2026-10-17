@@ -1,0 +1,44 @@
+image	dataset	episode	board_visible	crop_shows	label_ok	model_ok	cause	secondary	notes
+ep000_00013.png	yt_UofYbd1f5Xw	0	no	-,-,-,-	yes	no	BOARD_LOST	OCCLUDED	Crops show shirt and arm, not board; footage reads 3000. Unreadable for counter 3 is fair.
+ep001_00067.png	yt_UofYbd1f5Xw	1	partly	1?	yes	no	OCCLUDED	CROP_OFFCENTRE	Shirt covers right digit of counter 2 (label 10); crop shows 1 and red 2 neighbour.
+ep002_00107.png	yt_UofYbd1f5Xw	2	no	-,-,-,-	unsure	no	BOARD_LOST	-	Tracker box sits on black shirt; crops show no digits. Counter 2 guess 2 unsupported.
+ep003_00134.png	yt_UofYbd1f5Xw	3	no	-,-,-,-	yes	no	BOARD_LOST	-	Footage box is on board (reads 3000) but crops show dark shirt and arm. Counter 2 guess 2 unsupported.
+ep004_00295.png	yt_UofYbd1f5Xw	4	partly	1?	yes	no	OCCLUDED	CROP_OFFCENTRE	Units digit of 10 hidden by blue object; model read 14 at 0.38. After board shows 10.
+ep005_00359.png	yt_UofYbd1f5Xw	5	no	-,?,-	yes	no	BOARD_LOST	OCCLUDED	Tracker box mostly on shirt; crops show stripes, no digits. After board 12 0 0 10 matches labels.
+ep006_00410.png	yt_UofYbd1f5Xw	6	no	-,-,-,-	yes	no	OCCLUDED	-	Player's arm and shirt cover board; crops show dark fabric only. After board 2011 matches labels.
+ep007_00497.png	yt_UofYbd1f5Xw	7	no	-,-,-,-	unsure	no	OCCLUDED	-	Green sleeve and shirt cover board; box on shirt. Model says 3 for counter 1, no digit visible.
+ep008_00568.png	yt_UofYbd1f5Xw	8	no	?	unsure	no	OCCLUDED	-	Player arm and shirt cover right points; only a card sliver shows. After board shows 6, label 5 unverified.
+ep009_00783.png	yt_UofYbd1f5Xw	9	no	1 1 (neighbours)	unsure	no	CROP_OFFCENTRE	OCCLUDED	Crop shows sets 1 1 and e3e logo, not the 8; player shirt sits beside the board.
+ep010_00821.png	yt_UofYbd1f5Xw	10	no	-,-,-,-	unsure	no	BOARD_LOST	OCCLUDED	Tracker box sits on player's e3e shirt logo; crops show no digits. Board shows 9 at frame 830.
+ep011_00850.png	yt_UofYbd1f5Xw	11	no	-,-,-,-	yes	no	BOARD_LOST	DARK	Footage box shows 10 1 1 9 unobstructed; crops are near black, no digits. Before and after boards match labels.
+ep012_01144.png	yt_UofYbd1f5Xw	12	no	-,?	unsure	no	OCCLUDED	CROP_OFFCENTRE	Player's sleeve and arm cover counters 2-3; crop 3 may show neighbour's red 2. Label 10 unverified.
+ep000_00006.png	butterfly_grey	0	yes	5,6	no	no	LABEL_WRONG	CLEAR_MISREAD	Crops show 5 and 6 (after board 5 7); labels say 0 0. Model unreadable. Straightened during is phone.
+ep001_00021.png	butterfly_grey	1	yes	5,7	no	no	LABEL_WRONG	CLEAR_MISREAD	Board clearly shows 5 and 7 before, during and after; labels say 0 0. Model says unreadable.
+ep002_00027.png	butterfly_grey	2	partly	5?,?	no	no	LABEL_WRONG	CROP_OFFCENTRE	Straightened boards show 5 0 0 7 before, during, after; labels say 0 0. Crops cut off at edges.
+ep003_00066.png	butterfly_grey	3	partly	?,?	no	no	LABEL_WRONG	CROP_OFFCENTRE	Straightened during board shows 6 0 0 8; labels say 0 0. Crops are off-centre and cut the digits.
+ep004_00082.png	butterfly_grey	4	no	-,-	no	yes	LABEL_WRONG	CROP_OFFCENTRE	Crops show only dark blur, no digits. Straightened boards show 7 0 0 8 and labels say 0 0.
+ep005_00322.png	butterfly_grey	5	partly	5 and 1,5 and 1,1 and 0	yes	no	CROP_OFFCENTRE	TENS_DIGIT	Crops sit left of counters; neighbour sets cards fill them. Labels match board 5 1 0 3.
+ep006_00329.png	butterfly_grey	6	partly	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops are zoomed in: digits cut off and blurred. Straightened during board reads 5 1 0 3, matching labels.
+ep007_00332.png	butterfly_grey	7	no	-,-,-,-	yes	yes	BOARD_LOST	CROP_OFFCENTRE	Crops show grey blur and dark strokes, no digits; straightened boards read 5 1 0 3 with labels matching.
+ep008_00341.png	butterfly_grey	8	partly	5?,3?,0	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	Digits cut at crop bottom; model reads 4 for 5 and 2 for 3. Board reads 5 1 0 3.
+ep009_00351.png	butterfly_grey	9	no	?,?,?,?	yes	unsure	CROP_OFFCENTRE	BLUR_LOWRES	Crops heavily zoomed: only white blobs of digits, cut off. Board during reads 5 1 0 4, matching labels.
+ep010_00356.png	butterfly_grey	10	no	?,-,?,?	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in: white blobs and fragments; model guesses 17 and 4 unsupported. Board reads 5 1 0 4.
+ep011_00364.png	butterfly_grey	11	no	?,-,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in: blobs, no readable digits. Board during reads 5 1 0 5, matching labels.
+ep012_00373.png	butterfly_grey	12	no	?,-,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Same zoomed crops as neighbouring frames; during board reads 5 1 0 5, matching labels.
+ep013_00378.png	butterfly_grey	13	no	?,-,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in, blobs with no readable digits. During board reads 5 1 0 5, matching labels.
+ep014_00390.png	butterfly_grey	14	no	?,?,?,?	unsure	yes	CROP_OFFCENTRE	BOARD_LOST	Board cut off at bottom of straightened strips; crops show white blobs. Labels not checkable at this size.
+ep015_00394.png	butterfly_grey	15	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BOARD_LOST	Tracked board cut off in straightened strips; crops show blobs. App reads points 6-5, matching labels.
+ep016_00434.png	butterfly_grey	16	no	?,?,?,?	yes	no	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in, white blobs; model guesses 4 for counter 2. Board during reads 7 1 0 7.
+ep017_00461.png	butterfly_grey	17	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in: white blobs, no readable digits. Board during reads 8 1 0 7, matching labels.
+ep018_00474.png	butterfly_grey	18	no	?,?,?,?	unsure	yes	CROP_OFFCENTRE	BOARD_LOST	Straightened during strip is cut off; crops show white blobs only. Label 9 not checkable.
+ep019_00504.png	butterfly_grey	19	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Straightened board clearly reads 10 1 0 7, matching labels; crops are zoomed blobs with no digits.
+ep020_00513.png	butterfly_grey	20	partly	-,?	yes	no	OCCLUDED	CROP_OFFCENTRE	Hand covers board's left side; crop 1 shows skin and grey. After board reads 11 1 0 7.
+ep021_00517.png	butterfly_grey	21	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in: blobs with no readable digits. Straightened board clearly reads 11 1 0 7, labels match.
+ep022_00522.png	butterfly_grey	22	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops zoomed far in: blobs with no readable digits. Straightened during board reads 11 1 0 7, matching labels.
+ep023_00530.png	butterfly_grey	23	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BOARD_LOST	Straightened strips cut off; crops blobs. Strip shows 1 1 at left and app reads 11-7.
+ep024_00551.png	butterfly_grey	24	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BOARD_LOST	During straightened strip cut off; crops blobs. Before and after boards read 11 1 0 7, matching labels.
+ep025_00557.png	butterfly_grey	25	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops are blobs, no readable digits; board during reads 11 1 0 7, matching labels.
+ep026_00606.png	butterfly_grey	26	no	?,?,?,?	yes	yes	CROP_OFFCENTRE	BLUR_LOWRES	Crops are zoomed blobs, no readable digits. Straightened during board reads 0 0 2 0, matching labels.
+ep027_00612.png	butterfly_grey	27	no	-,0	yes	yes	CROP_OFFCENTRE	-	Crops shifted: counter 2 blank, counter 4 shows neighbour 0. After board 1 0 2 0 matches labels.
+ep028_00630.png	butterfly_grey	28	partly	?	yes	no	OCCLUDED	CROP_OFFCENTRE	Hand covers counter 2; model read the neighbouring sets 2. Board 2 0 2 0 matches labels.
+ep029_00872.png	butterfly_grey	29	yes	2	yes	no	CLEAR_MISREAD	CROP_OFFCENTRE	Sets 2 clearly visible in crop 4, read as 1 at 0.24. Labels match board 6 0 2 10.
