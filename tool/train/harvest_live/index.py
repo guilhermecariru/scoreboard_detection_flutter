@@ -21,6 +21,19 @@ BOARD = {
     "kFc8F84a-Yk": "ostroda_tibhar",
     "LJmujxJIvZA": "ostroda_tibhar",
     "UHDxH3Cj4GI": "joue_cornilleau_white",
+    # 2026-10-17 harvest: one stream per hall; maker where it can be read,
+    # else the cards' colour.
+    "H4itXuwbnUk": "bietigheim_blue",
+    "-cFcCO3UErg": "lemans_tibhar",
+    "lcT8mDtiXZY": "hilpoltstein_tibhar",
+    "ZgfcllAFTh4": "lugau_white",
+    # 2026-10-18 harvest: more Le Mans streams (same hall and board), and
+    # Bogoria Grodzisk's hall.
+    "Zol6pnfQzSI": "lemans_tibhar",
+    "fTKe5pxrN_s": "lemans_tibhar",
+    "A-s2r8Q_9eg": "lemans_tibhar",
+    "3ahdZ2Q8hIM": "lemans_tibhar",
+    "aPu9F5Xk2Wg": "grodzisk_tibhar",
 }
 DEFAULT_BOARD = "joue_stiga_black"  # every other stream: Joue-les-Tours hall
 

@@ -27,6 +27,11 @@ probabilities (knowledge distillation).
 Runs on CUDA (mixed precision) when there is a GPU, else Apple's MPS, else
 the CPU. Synthetic validation data (fonts never seen in training) picks the
 best epoch; test data (real boards) is only scored, never used to choose.
+
+With --stream N the training shards are read N at a time (in a new random
+order each epoch, the next group read while one trains) instead of all
+at once: tool/train/synth_v2.py's ten-times-larger set does not fit in
+memory (about 9.6 kB per crop).
 """
 import argparse
 import math
@@ -43,6 +48,10 @@ CLASSES = 41
 UNREADABLE = 40
 COLOUR_DROPOUT = 0.2  # share of training crops shown without colour
 GREY = False  # --grey: a brightness-only reader (a second opinion)
+# --relabel: other legibility limits (hidden, contrast, shape, smallest
+# digit in camera pixels) for shards that record their crops'
+# measurements (tool/train/synth_v2.py).
+RELABEL = None
 
 
 def files(pattern):
@@ -52,13 +61,54 @@ def files(pattern):
     return out
 
 
+def labels(d):
+    """A shard's labels, redrawn with the --relabel limits if it records
+    its crops' measurements (synth_v2.relabel): crops unreadable for
+    another reason (mid-flip, a decoy, ...) stay unreadable."""
+    if RELABEL is None or "shape" not in d.files:
+        return d["y"]
+    hidden, contrast, shape, min_px = (tuple(RELABEL) + (7.0,))[:4]
+    ok = (d["hidden"].astype(np.float32) <= hidden) & (d["contrast"].astype(np.float32) >= contrast) & \
+        (d["shape"].astype(np.float32) >= shape) & (d["counter_px"] >= min_px) & \
+        np.isin(d["why"], [0, 1, 2, 3, 9]) & (d["value"] >= 0)
+    return np.where(ok, d["value"].astype(np.int64), UNREADABLE)
+
+
 def load(pattern):
     xs, ys = [], []
     for p in files(pattern):
         d = np.load(p)
         xs.append(d["x"])
-        ys.append(d["y"])
+        ys.append(labels(d))
     return np.concatenate(xs), np.concatenate(ys)
+
+
+def stream_groups(pattern, group, real, real_share, seed):
+    """Training crops `group` shards at a time (for sets too big to hold):
+    the shards in a random order, each group's crops as uint8 tensors with
+    real crops mixed in at `real_share` of all crops. The next group is
+    read on a thread while this one trains. Shards still being written
+    (.tmp.npz) are skipped, so new ones join at the next epoch."""
+    from concurrent.futures import ThreadPoolExecutor
+    paths = [p for p in files(pattern) if not p.endswith(".tmp.npz")]
+    np.random.default_rng(seed).shuffle(paths)
+    chunks = [paths[i:i + group] for i in range(0, len(paths), group)]
+
+    def read(k):
+        x, y = load(",".join(chunks[k]))
+        if real is not None and real_share > 0:
+            n = int(round(len(y) * real_share / (1 - real_share)))
+            idx = np.random.default_rng(seed * 100003 + k).integers(0, len(real[1]), n)
+            x, y = np.concatenate([x, real[0][idx]]), np.concatenate([y, real[1][idx]])
+        return torch.from_numpy(x), torch.from_numpy(y)
+
+    with ThreadPoolExecutor(1) as pool:
+        ahead = pool.submit(read, 0) if chunks else None
+        for k in range(len(chunks)):
+            xy = ahead.result()
+            if k + 1 < len(chunks):
+                ahead = pool.submit(read, k + 1)
+            yield xy
 
 
 def to_input(x):
@@ -412,12 +462,20 @@ def main():
                     help="train for this long (learning rate fitted to it) instead of --epochs")
     ap.add_argument("--grow", action="store_true",
                     help="at each epoch, add training shards that appeared since (data still being made)")
+    ap.add_argument("--stream", type=int, default=0,
+                    help="read the training shards this many at a time instead of all at once "
+                         "(sets bigger than memory); new shards join at each epoch")
+    ap.add_argument("--relabel", default="",
+                    help="hidden,contrast,shape[,smallest digit px]: other legibility limits for shards "
+                         "that record them (synth_v2.py; its defaults are 0.25,0.6,0.3,7)")
     ap.add_argument("--teacher", default="")
     ap.add_argument("--alpha", type=float, default=0.7, help="share of the teacher in the loss")
     ap.add_argument("--temperature", type=float, default=3.0)
     args = ap.parse_args()
-    global GREY
+    global GREY, RELABEL
     GREY = args.grey
+    if args.relabel:
+        RELABEL = tuple(float(v) for v in args.relabel.split(","))
 
     dev = torch.device("cuda" if torch.cuda.is_available() else
                        "mps" if torch.backends.mps.is_available() else "cpu")
@@ -425,12 +483,23 @@ def main():
     if cuda:
         torch.backends.cudnn.benchmark = True
     torch.manual_seed(0)
-    x_train, y_train = load(args.train)
-    if args.real_train and files(args.real_train):
-        xr, yr = load(args.real_train)
-        print("real training counters: %d (x%d)" % (len(yr), args.real_weight))
-        x_train = np.concatenate([x_train] + [xr] * args.real_weight)
-        y_train = np.concatenate([y_train] + [yr] * args.real_weight)
+    real, real_share = None, 0.0
+    if args.stream:
+        # Only the labels now; the crops a group of shards at a time.
+        y_train = np.concatenate([labels(np.load(p)) for p in files(args.train) if not p.endswith(".tmp.npz")])
+        if args.real_train and files(args.real_train):
+            real = load(args.real_train)
+            print("real training counters: %d (x%d)" % (len(real[1]), args.real_weight))
+            n_real = args.real_weight * len(real[1])
+            real_share = n_real / (len(y_train) + n_real)
+            y_train = np.concatenate([y_train] + [real[1]] * args.real_weight)
+    else:
+        x_train, y_train = load(args.train)
+        if args.real_train and files(args.real_train):
+            xr, yr = load(args.real_train)
+            print("real training counters: %d (x%d)" % (len(yr), args.real_weight))
+            x_train = np.concatenate([x_train] + [xr] * args.real_weight)
+            y_train = np.concatenate([y_train] + [yr] * args.real_weight)
     x_val, y_val = load(args.val)
     print("device %s; train %d crops (%d unreadable), val %d" % (
         dev, len(y_train), (y_train == UNREADABLE).sum(), len(y_val)), flush=True)
@@ -451,7 +520,9 @@ def main():
             flush=True)
         models.append(m)
     teacher = load_model(args.teacher, dev) if args.teacher else None
-    steps = args.epochs * (len(y_train) // args.batch)
+    # (A streamed epoch can be a few batches longer than this: whole
+    # batches per group, real crops rounded per group.)
+    steps = args.epochs * (len(y_train) // args.batch + (len(files(args.train)) if args.stream else 0))
     opts = [torch.optim.AdamW(m.parameters(), lr=args.lr, weight_decay=5e-4) for m in models]
     if args.hours:
         # The schedule follows the clock: warm up for 3% of the time, then
@@ -468,20 +539,23 @@ def main():
         scheds = [torch.optim.lr_scheduler.OneCycleLR(o, max_lr=args.lr, total_steps=steps, pct_start=0.1)
                   for o in opts]
     scalers = [torch.amp.GradScaler("cuda", enabled=cuda) for _ in models]
-    xt, yt = torch.from_numpy(x_train), torch.from_numpy(y_train)
-    if cuda and not args.grow and xt.numel() < 0.6 * torch.cuda.mem_get_info()[0]:
+    if args.stream:
+        xt = yt = None
+        print("training set streamed, %d shards at a time" % args.stream, flush=True)
+    elif cuda and not args.grow and x_train.size < 0.6 * torch.cuda.mem_get_info()[0]:
         # The whole set on the GPU: batches are gathered there, and the
         # CPU (busy generating data) is not in the way.
-        xt, yt = xt.to(dev), yt.to(dev)
+        xt, yt = torch.from_numpy(x_train).to(dev), torch.from_numpy(y_train).to(dev)
         print("training set on the GPU", flush=True)
     else:
+        xt, yt = torch.from_numpy(x_train), torch.from_numpy(y_train)
         print("training set in memory; batches prepared ahead on the CPU", flush=True)
     best = [(-1.0, None) for _ in models]
     loaded = set(files(args.train))
     for epoch in range(args.epochs):
         if args.hours and time.time() - start_time > args.hours * 3600:
             break
-        if args.grow and epoch > 0:
+        if args.grow and epoch > 0 and not args.stream:
             new = [f for f in files(args.train) if f not in loaded and not f.endswith(".tmp.npz")]
             if new:
                 xn, yn = load(",".join(new))
@@ -491,38 +565,46 @@ def main():
                 print("added %d shards: %d crops now" % (len(new), len(yt)), flush=True)
         for m in models:
             m.train()
-        t0, totals = time.time(), [0.0] * len(models)
-        perm = torch.randperm(len(yt), device=xt.device)
-        for xb, yb in batches(xt, yt, perm, args.batch, dev):
-            if args.hours and time.time() - start_time > args.hours * 3600:
+        t0, totals, n_batches = time.time(), [0.0] * len(models), 0
+        groups = stream_groups(args.train, args.stream, real, real_share, epoch) if args.stream else [(xt, yt)]
+        out_of_time = False
+        for xs, ys in groups:
+            perm = torch.randperm(len(ys), device=xs.device)
+            for xb, yb in batches(xs, ys, perm, args.batch, dev):
+                if args.hours and time.time() - start_time > args.hours * 3600:
+                    out_of_time = True
+                    break
+                xb = augment(to_input(xb))
+                if cuda:
+                    xb = xb.contiguous(memory_format=torch.channels_last)
+                soft = None
+                if teacher is not None:
+                    with torch.no_grad(), torch.autocast(dev.type, dtype=torch.bfloat16, enabled=cuda):
+                        soft = F.softmax(teacher(xb).float() / args.temperature, dim=1)
+                for k, m in enumerate(models):
+                    with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=cuda):
+                        logits = m(xb)
+                        loss = F.cross_entropy(logits.float(), yb, label_smoothing=0.05)
+                        if soft is not None:
+                            kd = F.kl_div(F.log_softmax(logits.float() / args.temperature, dim=1), soft,
+                                          reduction="batchmean") * args.temperature ** 2
+                            loss = (1 - args.alpha) * loss + args.alpha * kd
+                    opts[k].zero_grad(set_to_none=True)
+                    scalers[k].scale(loss).backward()
+                    scalers[k].step(opts[k])
+                    scalers[k].update()
+                    if args.hours or scheds[k].last_epoch < steps - 1:
+                        scheds[k].step()
+                    totals[k] += loss.detach()
+                n_batches += 1
+            if out_of_time:
                 break
-            xb = augment(to_input(xb))
-            if cuda:
-                xb = xb.contiguous(memory_format=torch.channels_last)
-            soft = None
-            if teacher is not None:
-                with torch.no_grad(), torch.autocast(dev.type, dtype=torch.bfloat16, enabled=cuda):
-                    soft = F.softmax(teacher(xb).float() / args.temperature, dim=1)
-            for k, m in enumerate(models):
-                with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=cuda):
-                    logits = m(xb)
-                    loss = F.cross_entropy(logits.float(), yb, label_smoothing=0.05)
-                    if soft is not None:
-                        kd = F.kl_div(F.log_softmax(logits.float() / args.temperature, dim=1), soft,
-                                      reduction="batchmean") * args.temperature ** 2
-                        loss = (1 - args.alpha) * loss + args.alpha * kd
-                opts[k].zero_grad(set_to_none=True)
-                scalers[k].scale(loss).backward()
-                scalers[k].step(opts[k])
-                scalers[k].update()
-                scheds[k].step()
-                totals[k] += loss.detach()
         readable = y_val != UNREADABLE
         for k, m in enumerate(models):
             probs = predict(m, x_val, dev)
             acc = (probs.argmax(1)[readable] == y_val[readable]).mean()
             print("epoch %2d  width %d  loss %.4f  val readable accuracy %.4f  (%.0fs)" % (
-                epoch + 1, widths[k], float(totals[k]) / max(1, len(perm) // args.batch), acc,
+                epoch + 1, widths[k], float(totals[k]) / max(1, n_batches), acc,
                 time.time() - t0), flush=True)
             if acc > best[k][0]:
                 best[k] = (acc, {n: v.detach().cpu().clone() for n, v in m.state_dict().items()})

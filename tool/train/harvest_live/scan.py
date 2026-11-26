@@ -13,7 +13,8 @@ line up with the overlay cells cut from the same frames.
 
 cfg.json (per stream, see refs/): {"ref": still png, "box": [x0,y0,x1,y1]
 (the board in the still), "region": [x0,y0,x1,y1] (the overlay's part of
-the 1280x720 frame), "reach": px}.
+the 1280x720 frame), "reach": px}. Videos of another size are scaled to
+1280x720 while decoding.
 
 Writes to <out dir>:
   seq/f_<n>.pgm   board crops, 200 px tall, only frames matched (q >= 0.6)
@@ -45,13 +46,14 @@ def main():
     template = ref[y0:y1, x0:x1].astype(np.float32)
     bw, bh = x1 - x0, y1 - y0
     reach = max(30, int(cfg.get("reach", bh)))
-    w, h = video_size(video)
-    if (w, h) != (1280, 720):
-        print("unexpected size", w, h)
-        sys.exit(2)
+    # Configs are in 1280x720 coordinates: other sizes are scaled to it while decoding.
+    vw, vh = video_size(video)
+    vf = "showinfo" if (vw, vh) == (1280, 720) else \
+        "scale=1280:720:flags=%s,showinfo" % ("area" if vw > 1280 else "bicubic")
+    w, h = 1280, 720
     rx0, ry0, rx1, ry1 = cfg["region"]
     proc = subprocess.Popen([FFMPEG, "-v", "info", "-threads", str(cfg.get("threads", 2)),
-                             "-skip_frame", "nokey", "-i", video, "-vf", "showinfo",
+                             "-skip_frame", "nokey", "-i", video, "-vf", vf,
                              "-fps_mode", "passthrough", "-f", "rawvideo",
                              "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
@@ -123,7 +125,7 @@ def main():
     log.close()
     np.savez_compressed(os.path.join(out, "colour.npz"), n=np.array(col_n, np.int32),
                         x=np.array(col_x, np.uint8).reshape(len(col_n), bh, bw, 3))
-    np.savez(os.path.join(out, "cells.npz"), n=np.array(cell_n, np.int32),
+    np.savez_compressed(os.path.join(out, "cells.npz"), n=np.array(cell_n, np.int32),
              region=np.array(region, np.uint8))
     print("%s: %d key frames to %d s, board matched in %d" % (os.path.basename(video), len(cell_n), n, matched))
 
